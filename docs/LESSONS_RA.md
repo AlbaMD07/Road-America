@@ -1,0 +1,13 @@
+# Road America: lessons
+
+Row form (constitution Part V): | n | what happened, with numbers | the rule, with the tool that enforces it |
+
+| n | What happened | Rule |
+|---|---|---|
+| 1 | LilSki's `side_l.csv` / `side_r.csv` are space-separated and of unequal length (2,440 / 2,438 rows); Aragón's reader assumed commas and paired rows by index | parse either separator; pair each left row with its nearest right row (`prepare_inputs.py`) |
+| 2 | Aragón's note "the edge files' z is negated" was checked on Fenryr's files only | measure it: the sign whose edges lie nearest the AI line (here −1: 4.7 m median against 79 m) (`prepare_inputs.py` prints both) |
+| 3 | LilSki's physics kerbs are `land.kn5`'s `01CURB*` (surfaces.ini key CURB, 73 meshes); `phy.kn5`'s `01KERB` (a key surfaces.ini doesn't have) is 6 apex pads. Read from `phy.kn5` alone: 6 runs, 103 m; with `land.kn5`: 31 runs, 2,329 m | look for physics names (`^\d+[A-Z]+`) in **every** kn5, not just the physics file (`prepare_inputs.py physics`) |
+| 4 | Aragón's chain (KMT route4/route5) reads the user's Autopolis 1.1.5 package; it is not in the game-files collection, so nothing past the geometry can be assembled | Phase 0's file list for an AC port on Aragón's chain: Bahrain's files, the AI library, the database **and Autopolis 1.1.5** (or KMT H86 for Dubai's chain) (`source/GAME_FILES.md`) |
+| 5 | This environment reaches no map or imagery server (Overpass refused), so the length (−1.17 % against the official 6,515 m) can't be settled from imagery | record the gap and its likely cause (the official figure is a measured line; laser-scanned sims list ~6.46 km); menus show the official length, pace and ERS the measured lap (`docs/reviews/RA_SOURCE.md`) |
+| 6 | The ground collision was 1,179 cells with sawtooth kerbs (game limit ~1,024; KMT H41), 1,057 with no walls at all: a 6.4 km track spread over 1.4 × 1.8 km. The cells are vertex-bound (659 a cell); sawtooth kerbs kept 42.7 k faces. A coarser run-off grid changed nothing (the collision decimates by fraction). Flat kerbs: 969 | measure the cell count before adding walls on a long track; kerb profile follows the source's physics (LilSki's: median 7 mm over the road, p95 4.4 cm, no ridges → flat) (`roadamerica.yaml`, `geometry.sh` prints the count) |
+| 7 | Copying Aragón's tools by name rename (aragonm → roadame, paul_ricard → texas_nat) leaves every Fenryr material name, Aragón corner merge and mirror hook in place | a copied tool is "not adapted" until read and listed in `tools/roadam/README.md`; Road America is clockwise with the pits on the right (as Bahrain), so Aragón's mirror hooks (`f1garages` side flip, `sceneaudit` mirrored pit set, `specfix`) must come **out**, not be renamed |

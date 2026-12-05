@@ -1,0 +1,18 @@
+{
+ "_doc": "Track codes in the user's gamedatabases.2025.bin (17 Nov 2026), KMT's career kit (track_recode.survey), 5 Dec 2026. datasets = TrackData sets holding the code; weekends = career weekends naming it. The owner column is from the sibling projects' notes.",
+ "texas_nat":       {"datasets": 1,  "weekends": 0, "statId": 23, "owner": "free (EA's dormant COTA national slot) - CHOSEN"},
+ "hanoi":           {"datasets": 6,  "weekends": 0, "statId": 8,  "owner": "free (dormant)"},
+ "suzuka_east":     {"datasets": 1,  "weekends": 0, "statId": 24, "owner": "free (dormant)"},
+ "bahrain_pad":     {"datasets": 1,  "weekends": 0, "statId": 21, "owner": "free (dormant)"},
+ "silverstone_int": {"datasets": 2,  "weekends": 0, "statId": 22, "owner": "free (dormant)"},
+ "bahrain24":       {"datasets": 0,  "weekends": 0, "statId": 35, "owner": "the user's Sepang (KMT docs/reviews/SEPANG.md)"},
+ "portimao":        {"datasets": 18, "weekends": 1, "statId": 28, "owner": "Portimao kit (KMT)"},
+ "sochi":           {"datasets": 17, "weekends": 0, "statId": 18, "owner": "Sochi kit (KMT)"},
+ "paul_ricard":     {"datasets": 0,  "weekends": 1, "statId": 1,  "owner": "MotorLand Aragon"},
+ "miami24":         {"datasets": 0,  "weekends": 0, "statId": 38, "owner": "Dubai Autodrome"},
+ "imola24":         {"datasets": 0,  "weekends": 0, "statId": 37, "owner": "Kuwait Motor Town"},
+ "melbourne24":     {"datasets": 0,  "weekends": 0, "statId": 34, "owner": "Mugello"},
+ "suzuka24":        {"datasets": 0,  "weekends": 0, "statId": 36, "owner": "Autopolis"},
+ "imola_prototype": {"datasets": 0,  "weekends": 0, "statId": 33, "owner": "Istanbul"},
+ "delhi":           {"datasets": 0,  "weekends": 0, "statId": null, "owner": "Delhi (own code, Swofty-made row; no row in this database)"}
+}
