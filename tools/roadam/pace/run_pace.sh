@@ -74,6 +74,9 @@ ROUND=build $P/ar_build.py > "$WK/build.log" 2>&1
 log "6 race build (zones, overtake points, pit, sound, tyres, packages)"
 [ -f "$WK/stockdb.json" ] || $PY ../audit/community/sepang/dbdump.py "$WK/stockdb.json" > /dev/null
 [ -f "$WK/pkgratio.json" ] || $PY ../audit/community/sepang/pkgratio.py "$WK/stockdb.json" "$WK/pkgratio.json" > /dev/null
+for f in stockdb.json pkgratio.json; do                     # seeded for the next build and make_swofty (work/pace)
+    [ -z "$PACE_SEED" ] || { mkdir -p "$PACE_SEED"; [ -f "$PACE_SEED/$f" ] || cp "$WK/$f" "$PACE_SEED/"; }
+done
 $P/ar_race.py > "$WK/race.log" 2>&1
 $P/ar_ers.py "$WK/race/package/roadame.erp" "$WK/race_build.json" > "$WK/ers.log"; tail -1 "$WK/ers.log"
 

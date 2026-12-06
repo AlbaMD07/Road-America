@@ -25,6 +25,12 @@ log() { echo "[$(date +%H:%M:%S)] $*"; }
 # since they were made: the caller's responsibility; for a code-only change after the lighting stage)
 # EA's garage set behind LilSki's pit boxes (values explained at garage_boxes.py below; set here: BUILD_FROM skips that block)
 GAR_FIRST=840; GAR_PITCH=15; GAR_LAT=6.95
+# BUILD_FROM=manifest: the finished stages up to the seat fix are reused (h_<tag>/seat/package, the only stage copy
+# next_stage keeps); the manifest, lint and gates run again (for a failure after the seat fix)
+if [ "${BUILD_FROM:-}" = manifest ]; then
+    H="$W/h_$TAG"; prev="$H/seat/package"
+    [ -f "$prev/roadame.erp" ] || { echo "BUILD_FROM=manifest: no $prev/roadame.erp" >&2; exit 1; }
+else
 if [ "${BUILD_FROM:-}" != assemble ]; then
 log "geometry"
 $PY tools/roadam/prepare_inputs.py third_party_private/ra_ac work/inputs_v1 > "$W/prepare.log"
@@ -277,6 +283,7 @@ next_stage "$H/boards/package"
 PYTHONPATH="$PYTHONPATH:$R/../Dubai-Autodrome/tools/dubai" $K seat_fix "$prev" "$GD" "$H/seat/package" speedtrees \
     > "$H/seat.log" 2>&1 || { tail -3 "$H/seat.log"; exit 1; }
 next_stage "$H/seat/package"
+fi   # BUILD_FROM=manifest
 
 log "manifest: Aragón's values (route3 wrote KMT's); then the database-checked values win where both set one"
 $PY "$R/tools/roadam/manifest_aragon.py" "$prev" "$GD" > "$H/manifest.log"
@@ -284,7 +291,7 @@ $PY "$R/tools/roadam/career/apply_manifest.py" "$prev" "$R/tracks/road_america/m
     --db "$R/third_party_private/db/gamedatabases.2025.bin" >> "$H/manifest.log" 2>&1
 $PY "$R/tools/roadam/pace/ar_manifest.py" "$prev" "$H/pace" >> "$H/manifest.log"   # ERS block + difficulty slider
 # the crowd in EA's United States colours (austin's row), Dubai's tool, never edited; the copy slot's were Bahrain's
-$PY "$R/../Dubai-Autodrome/tools/dubai/crowd_colours.py" "$prev" "$R/work/pace/stockdb.json" austin >> "$H/manifest.log"
+$PY "$R/../Dubai-Autodrome/tools/dubai/crowd_colours.py" "$prev" "$H/pace/stockdb.json" austin >> "$H/manifest.log"
 
 [ "${BUILD_UNTIL:-}" = "lint" ] && { log "stop before lint (BUILD_UNTIL)"; exit 0; }
 log "lint"
