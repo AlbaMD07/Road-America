@@ -411,7 +411,55 @@ def _drop_nodes(k) -> int:
     return n
 
 
+# R3 (lesson 27): LilSki's physics has a second ROAD surface on each bridge that carries a service road over the track
+# (01ROAD.* decks 4.5-5.1 m above the race road at Sargento, Corvette and Speedville).  KMT's lift fields compare the
+# TOP surface of each ground (h1.max() - h2.max()), so over those bridges his "ground" was the deck and the field read
+# -5 m; smoothed over 6 m it pulled the bridges themselves (and the ad banners) 0.9-1.7 m down onto the road.  His
+# surface nearest our ground is compared instead: identical where his ground has one layer (everywhere but under
+# overpasses).  Applied as a source edit when the modules load (the Kuwait toolchain is not edited).
+NEAREST_EDITS = {
+    "terraingen.acexport": ("d[i, j], w[i, j] = h1.max() - h2.max(), 1.0",
+                            "d[i, j], w[i, j] = h1.max() - h2[np.argmin(np.abs(h2 - h1.max()))], 1.0"),
+    "terraingen.acprops": ("dys.append(h1.max() - h2.max())",
+                           "dys.append(h1.max() - h2[np.argmin(np.abs(h2 - h1.max()))])"),
+}
+
+
+class _NearestLoader(__import__("importlib.machinery").machinery.SourceFileLoader):
+    def get_data(self, path):
+        data = super().get_data(path)
+        if str(path).endswith(".py") and self.name in NEAREST_EDITS:
+            old, new = NEAREST_EDITS[self.name]
+            src = data.decode("utf-8")
+            if src.count(old) != 1:
+                raise RuntimeError(f"{self.name}: expected 1 x {old!r}: review tools/roadam/scenery/tg_run.py")
+            return src.replace(old, new).encode("utf-8")
+        return data
+
+    def path_stats(self, path):            # no bytecode cache for edited sources
+        raise OSError
+
+
+class _NearestFinder(__import__("importlib.abc").abc.MetaPathFinder):
+    def find_spec(self, fullname, path, target=None):
+        if fullname not in NEAREST_EDITS:
+            return None
+        import importlib.machinery
+        spec = importlib.machinery.PathFinder.find_spec(fullname, path)
+        if spec is not None and str(spec.origin).endswith(".py"):
+            spec.loader = _NearestLoader(fullname, spec.origin)
+        return spec
+
+
+def _install_nearest_ground():
+    if not any(isinstance(f, _NearestFinder) for f in sys.meta_path):
+        sys.meta_path.insert(0, _NearestFinder())
+    sys.dont_write_bytecode = True
+
+
 def install():
+    if os.environ.get("RA_NEAREST_GROUND", "1") != "0":
+        _install_nearest_ground()
     from egoformats.track import CFG
     CFG.setdefault("objects", {})
     CFG["objects"].setdefault("tower_xz", json.loads(os.environ.get(

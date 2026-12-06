@@ -81,6 +81,17 @@ def top_raster(tris, x0, z0, nx, nz):
     return H.reshape(nx, nz)
 
 
+# R3 (lesson 27): where his physics ground has two layers, the one nearest ours counts.  His bridges carry service
+# roads over the track (01ROAD.* decks 4.5-5.1 m above the race road at Sargento, Corvette and Speedville); taken as
+# ground, the TOP surface there was the deck, and the field lifted our verges under the bridges by up to 1.6 m (and
+# KMT's drape pulled the bridges themselves down).  Not "drop whatever lies over another layer": by the paddock
+# (s 5,637, 20 m out) his grass bank lies over his tunnel road (02ROAD, 6 m lower), and ours follows the grass.
+def bottom_raster(tris, x0, z0, nx, nz):
+    neg = tris.copy()
+    neg[:, :, 1] *= -1
+    return -top_raster(neg, x0, z0, nx, nz)
+
+
 def main(argv):
     tg, fn = Path(argv[1]), Path(argv[2])
     vis, col = tg / "Road America_visual.obj", tg / "Road America_collision.obj"
@@ -119,9 +130,13 @@ def main(argv):
     hi = np.maximum(his.reshape(-1, 3).max(0), allg.max(0)) + 40
     x0, z0 = lo[0], lo[2]
     nx, nz = int((hi[0] - lo[0]) / STEP) + 1, int((hi[2] - lo[2]) / STEP) + 1
-    Hp = top_raster(his, x0, z0, nx, nz)
+    Hp_top = top_raster(his, x0, z0, nx, nz)
+    Hp_low = bottom_raster(his, x0, z0, nx, nz)
     Hv = top_raster(vis_g, x0, z0, nx, nz)
     Ho = top_raster(ours, x0, z0, nx, nz)
+    two = np.isfinite(Hp_low) & np.isfinite(Ho) & (Hp_top - Hp_low > 2.0)     # two layers, not a slope
+    lower = two & (np.abs(Hp_low - Ho) < np.abs(Hp_top - Ho))
+    Hp = np.where(lower, Hp_low, Hp_top)
 
     def smooth_d(Hh):
         both = np.isfinite(Hh) & np.isfinite(Ho)
@@ -178,6 +193,7 @@ def main(argv):
         p.write_text("".join(lines))
         rep[p.name] = {"moved_vertices": int(len(move_v)), "dy_pct_1_50_99": np.percentile(dy, [1, 50, 99]).round(2).tolist(),
                        "dy_abs_max": round(float(np.abs(dy).max()), 2)}
+    rep["his_two_layer_cells_lower_taken"] = int(lower.sum())
     print(json.dumps(rep, indent=1))
     if len(argv) > 3:
         Path(argv[3]).write_text(json.dumps(rep, indent=1))
