@@ -199,7 +199,7 @@ for m in stocklayers camfix introcams pittriggers introflag wallscenes; do
     next_stage "$H/$m/package"
 done
 
-log "the stands: EA's crowd in Fenryr's seats (0.30, step 3; tools/roadam/crowd_seats.py), then Bahrain's sound and effects layers and race director (KMT ambience)"
+log "the stands: EA's crowd in LilSki's stands (0.30, step 3; tools/roadam/crowd_seats.py), then Bahrain's sound and effects layers and race director (KMT ambience)"
 $K crowd_seats "$prev" "$GD" "$H/crowd/package" > "$H/crowd.log" 2>&1 || { tail -3 "$H/crowd.log"; exit 1; }
 next_stage "$H/crowd/package"
 $K kuwaitpkg.ambience --base "$prev" --out "$H/ambience" --tag "$TAG" > "$H/ambience.log" 2>&1
@@ -262,7 +262,7 @@ $K eabarriers "$prev" "$GD" "$TRN" "$W/collision/walls/hybrid_collision.obj" "$R
     "$H/barriers/package" > "$H/barriers.log" 2>&1 || { tail -3 "$H/barriers.log"; exit 1; }
 next_stage "$H/barriers/package"
 
-log "EA's dressing: pit kit, recovery vehicles by the marshal posts (KMT dressing, its own trees off), EA trees at Fenryr's (0.32, step 4b)"
+log "EA's dressing: pit kit, recovery vehicles by the marshal posts (KMT dressing, its own trees off), EA trees at LilSki's (0.32, step 4b)"
 $K kuwaitpkg.dressing --base "$prev" --gamedata "$GD" --collision "$TRN" --terrain-erp "$W/terrain/roadame_terrain.erp" \
     --out "$H/dress" --tag "$TAG" > "$H/dress.log" 2>&1 || { tail -3 "$H/dress.log"; exit 1; }
 next_stage "$H/dress/package"

@@ -29,8 +29,9 @@ pit:
   wall_thickness_m: 1.2         # his wall: lane face ~3.5-4.1 m, the track's road from ~5.1 m
   wall_from_s_m: 529.0          # where his wall starts and ends (pit s 529-1,129), as Aragón 0.41
   wall_to_s_m: 1129.0
-  speed_limit_xy: [[366.287, 317.992], [370.491, -452.001]]   # pit s 390 (the lane clear of the race road) to 1,160
-                                #   (31 m past his wall's end; Bahrain ~100 m, Kyalami ~40 m past the last box)
+  speed_limit_xy: [[366.287, 317.992], [368.38, -402.34]]   # pit s 390 (the lane clear of the race road) to 1,111:
+                                #   20 m before the lane meets the race road (pit s 1,131, its wall ends 1,129; lesson 20)
+                                #   (was 1,160, past the merge: limited 2 m inside the race road; Bahrain ends before its merge)
   entry_xy: [373.42, 376.873]   # pit s 330: where the lane leaves the race road (his AI line rides it before)
   exit_xy: [371.259, -467.417]  # pit s 1,175: where it rejoins
 markings:
