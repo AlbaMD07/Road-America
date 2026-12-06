@@ -27,6 +27,6 @@ values replaced by Road America's measured ones, and moved to the "adapted" list
 | `pit_shift.py`, `functional.py`, garage values in `build_all.sh` | lessons 10-11 |
 | `scenery/hybrid_walls.py` / `build_walls.sh` | 8 m ribbon pieces (lesson 14) |
 | `career/aragon_values.py`, `career/menu_art.py`, `make_swofty.py`, `manifest_aragon.py`, `pace/ar_common.py`, `pace/ar_race.py` | Road America's names, laps (46), weather, sessions, ERS (9.14 MJ), own code (lessons 12-13) |
-| `brakeboards` corners, `crowd_colours.py` row | T1, T5, T8, T12, T14; `austin` |
+| `brakeboards` corners, `crowd_colours.py` row | T1, T5, T8, T12, T14; `texas` (EA's Austin; there is no `austin` row) |
 
 The rest (`markupfix`, `pit_merge`, `pit_space`, `prune_aragon`, `refill.py`) measure each track's own data and are used as they are.

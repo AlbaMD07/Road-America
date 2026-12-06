@@ -290,8 +290,8 @@ $PY "$R/tools/roadam/manifest_aragon.py" "$prev" "$GD" > "$H/manifest.log"
 $PY "$R/tools/roadam/career/apply_manifest.py" "$prev" "$R/tracks/road_america/manifest_aragon.json" \
     --db "$R/third_party_private/db/gamedatabases.2025.bin" >> "$H/manifest.log" 2>&1
 $PY "$R/tools/roadam/pace/ar_manifest.py" "$prev" "$H/pace" >> "$H/manifest.log"   # ERS block + difficulty slider
-# the crowd in EA's United States colours (austin's row), Dubai's tool, never edited; the copy slot's were Bahrain's
-$PY "$R/../Dubai-Autodrome/tools/dubai/crowd_colours.py" "$prev" "$H/pace/stockdb.json" austin >> "$H/manifest.log"
+# the crowd in EA's United States colours (texas: EA's Austin row, red / blue / black, bias 0.8), Dubai's tool, never edited; the copy slot's were Bahrain's
+$PY "$R/../Dubai-Autodrome/tools/dubai/crowd_colours.py" "$prev" "$H/pace/stockdb.json" texas >> "$H/manifest.log"
 
 [ "${BUILD_UNTIL:-}" = "lint" ] && { log "stop before lint (BUILD_UNTIL)"; exit 0; }
 log "lint"
