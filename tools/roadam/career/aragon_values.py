@@ -4,7 +4,7 @@
         [--fuel work/data/fuel_ratio.json] [--specialist work/data/specialist.json] [--pitloss work/data/pitloss.json]
 
 Reads (never writes) a copy of the user's gamedatabases.2025.bin, track.json ($TRACK_JSON's ship config,
-tracks/texas_nat/track.json), tracks/texas_nat/package.json and trackgen's gamedata, and writes into <out dir>:
+tracks/road_america/track.json), tracks/road_america/package.json and trackgen's gamedata, and writes into <out dir>:
 
   manifest_aragon.json   the package manifest's activation values for Aragón (EGO and Swofty: activation applies
                          them to the cloned Bahrain rows); applied by tools/roadam/career/apply_manifest.py
@@ -49,8 +49,8 @@ from egoformats.gamedb import GameDb, fnv1a64  # noqa: E402
 
 FROM = "bahrain"
 SPAIN_SESSIONS = "catalunya"
-TRACK = json.loads((ROOT / "tracks/texas_nat/track.json").read_text())
-PKG = json.loads((ROOT / "tracks/texas_nat/package.json").read_text())
+TRACK = json.loads((ROOT / "tracks/road_america/track.json").read_text())
+PKG = json.loads((ROOT / "tracks/road_america/package.json").read_text())
 GD = ROOT / "work/ra_v1/gamedata"
 L_OFFICIAL = float(PKG["official_length_m"])                      # 5,345
 L_GEOM = float(json.loads((GD / "track_data.json").read_text())["length_m"])   # 5,329.2
@@ -145,7 +145,7 @@ def main(argv) -> int:
         src[f"Track.{path}"] = {"value": str(value), "bahrain": T(path), "source": source}
 
     track("length_metres", int(L_OFFICIAL), "official GP layout length (FIA); trackgen geometry 5,329.2 m (-0.30%)")
-    track("numberOfCorners", int(PKG["corner_count"]), "official 17 turns (tracks/texas_nat/corners_official.csv)")
+    track("numberOfCorners", int(PKG["corner_count"]), "official 17 turns (tracks/road_america/corners_official.csv)")
     track("direction", "lng_direction_ccw", "anticlockwise (kuwaitpkg schema direction_values)")
     track("latitude", f"{PKG['latitude']:.5f}", "Fenryr's ui_track.json geotags 41 4' 42\" N")
     track("longitude", f"{PKG['longitude']:.5f}", "Fenryr's ui_track.json geotags 0 12' 27\" W")

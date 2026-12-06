@@ -4,7 +4,7 @@
 
 - **Received:** LilSki's AC Road America 1.0 and the user's game files (`data/source.json`).
 - **Decided:** ship code `texas_nat` (build code `roadame`); donor Bahrain; the method and tools of MotorLand Aragón
-  0.55 (the most recent AC port, whose chain builds from Bahrain's own files); names in `tracks/texas_nat/build.json`.
+  0.55 (the most recent AC port, whose chain builds from Bahrain's own files); names in `tracks/road_america/build.json`.
 - **Done (Phases 0-2, no package yet):** `docs/reviews/RA_SOURCE.md`. Geometry from LilSki's layout, his 31 kerb runs
   and his pit wall; trackgen road; the ground collision at 969 cells with 0 holes and 0 steps.
 - **Blocked:** the assembly needs the user's Autopolis 1.1.5 package (`source/GAME_FILES.md`).

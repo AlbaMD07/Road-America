@@ -1,5 +1,5 @@
 #!/bin/sh
-# MotorLand Aragón: the collision with Fenryr's barriers (private build: his wall positions come from his files).
+# Road America: the collision with LilSki's barriers (private build: his wall positions come from his files).
 #   sh tools/roadam/scenery/build_walls.sh <out dir> <trackgen collision OBJ> <visual OBJ> <gamedata> <TRN (trackgen's)>
 #        <aispline xml> <drape.npz (the terrain stage's, build_scenery.sh: <terrain>/align/drape.npz)>
 # From the repo root.  Writes <out>/walls (AC walls OBJ, hybrid OBJ, report) and <out>/roadame_terrain.trn,
@@ -13,10 +13,10 @@ FN="$R/third_party_private/ra_ac"
 . tools/roadam/env.sh
 export ARAGON_OBJ="$VOBJ" ARAGON_TRN="$TRN0"
 $PY tools/roadam/scenery/identity_alignment.py "$OUT/walls/alignment.json"
-# 1. his WALL physics (physics.kn5 01WALL*, and the tyre walls aragon.kn5 / gp.kn5 name 01WALL*), stood on our ground
+# 1. his WALL physics (LilSki: phy.kn5 01WALL*, his only physics walls; his tyres, armco and fences are visual), stood on our ground
 #    with the terrain's drape; none on our road or pit lane (Aragón keepout, tg_run.py)
 ( cd vendor/kuwait-f1-mod/tools/terraingen && $PY "$R/tools/roadam/scenery/tg_run.py" terraingen.acexport physics \
-    --kn5 "$FN/physics.kn5" "$FN/aragon.kn5" "$FN/gp.kn5" --alignment "$OUT/walls/alignment.json" --field "$DRAPE" \
+    --kn5 "$FN/phy.kn5" --alignment "$OUT/walls/alignment.json" --field "$DRAPE" \
     --keys WALL --keepout "$GD" --out "$OUT/walls/ac_walls.obj" > "$OUT/walls/export.log" 2>&1 )
 # 2. the barriers: trackgen's first-barrier walls go where his stand within 8 m behind them (0.24; was 3: 292 -> 185 rays of ours in front of his; 12-20 m let cars through openings in his barrier line, trackspace.reach FAIL) (and wherever they stand
 #    behind his, within 20 m); kept where his leave a way off our ground; all of them as ribbons on the reachable

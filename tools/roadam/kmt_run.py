@@ -1,4 +1,4 @@
-"""Run a KMT kuwaitpkg module for Aragón, with the edits Aragón's inputs need.
+"""Run a KMT kuwaitpkg module for Road America (Aragón's hooks, adapted), with the edits Aragón's inputs need.
 
     . tools/roadam/env.sh && cd vendor/kuwait-f1-mod/tools/package && $PY <repo>/tools/roadam/kmt_run.py <module> [args...]
 
@@ -9,10 +9,9 @@ run stops instead of silently doing something else.
 
 Edits:
   * every module: the archive name "kuwaitc.erp" is the build code's (roadame.erp).  15 modules hard-code it.
-  * route9 merges corner complexes by KMT's own corner numbers and asserts KMT's 20 corners.  Aragón's
-    (1-based, trackgen corners.csv): T7+T8 (87 m apart, the corkscrew), T11+T12 (100 m), T13+T14 (the hairpin
-    and the left after it, 99 m) merge; T16 (a 9-degree kink on the main straight) drops.  16 -> 12 corner
-    lines (Bahrain 11, Autopolis 14).
+  * route9 merges corner complexes by KMT's own corner numbers and asserts KMT's 20 corners.  Road America's 16
+    trackgen corners: T1 (pit-entry wiggle), T10, T11 (Kettle Bottoms kinks) and T16 (a kink before the line) drop,
+    nothing merges: 12 corner lines (Bahrain 11, Autopolis 14).
   * tsreach caps each volume at the half-way line to parts of the lap more than FAR_M (80 m) along it.  At
     Aragón's T13 hairpin (legs 32.7-40 m apart, 167 deg, R 11 m) the sections round the apex are within 80 m of
     both legs, so their volumes fanned over the other leg's ground (tools/roadam/ts_territory.py: 51 points).
@@ -23,29 +22,24 @@ Edits:
     471 m2 FAIL); WALL_MARGIN_M = $ARAGON_TS_WALL_MARGIN_M (default 5: 226 m2 WARN; the extra only reaches ground
     behind a wall).
   * camtrack.cameras anchors the TV cameras on Bahrain's 9 corner-start lines, matched in lap order to 9 corner
-    complexes (KMT's own labels).  Aragón's, spread round the lap as Bahrain's are: T1, T2-T3, T4-T5, T6,
-    T7-T8 (the corkscrew), T9-T10, T11-T12, T13-T14 (the hairpin), T15.
+    complexes (trackgen labels).  Road America's: T2 (official T1), T3, T4 (T5), T5 (T6), T6-T7 (T7-T8), T8 (the
+    Carousel), T9 (the Kink), T12 (Canada Corner), T14-T15 (Bill Mitchell Bend, T14).
   * groundseat.drawn_ground takes the first resource named *_terrain.idf?context=render; in Aragón's archive
     that is the outer terrain (the ring beyond the track), so nothing found the road (stocklayers: "no ground
     under the x-mode marking").  It skips "outer", as lint's own mesh loader does.
   * trackside: marshal posts only behind a wall (require_wall, as KMT's stands2 rebuilt them): the T13
     hairpin's inside has no barrier, and 3 posts stood on drivable run-off there (lint scene.drivable).
-  * sceneaudit: Bahrain runs clockwise with its pit lane on the driver's right, Aragón anticlockwise with it on
-    the left, so racescenes mirrors the pit set (flip): each pit board stands at its own garage but its nearest
-    neighbour board is 8 m behind instead of ahead, and RaceSuccess / RaceFail swap sides.  Accepted, as KMT
-    accepts its own layout differences.
+  * sceneaudit / f1garages: Aragón mirrored Bahrain's pit set (its pit lane is on the driver's left); Road America
+    runs clockwise with its pit lane on the driver's right, as Bahrain: no flip, nothing to accept (lesson 7).
   * flags: route3.flag() draws Kuwait's flag into the menu pictures and stocklayers paints it on the race-intro
-    waver; both draw Spain's instead (tools/roadam/aragon_flags.py), and the intro flag's own resources are
-    named for Aragón (context=roadame, *_esp_*), not Kuwait.
+    waver; both draw the United States flag instead (tools/roadam/us_flags.py), and the intro flag's own
+    resources are named for Road America (context=roadame, *_usa_*), not Kuwait.
   * route7, route10, route11 lay the track-acclimatisation programme (taprogram) on trackgen's 16 corners; they
-    read the official corner table instead (18 turns: the user chose the car-layout numbering) (tracks/texas_nat/corners_official.csv), so it matches the
-    manifest's numberOfCorners 18.  gamedata/corners.csv stays trackgen's (route9 and camtrack number by it).
+    read the official corner table instead (14 turns, tracks/road_america/corners_official.csv), so it matches the
+    manifest's numberOfCorners 14.  gamedata/corners.csv stays trackgen's (route9 and camtrack number by it).
   * colourfix paints the kerbs (red / yellow 1 m blocks) and the edge band from track.json as KMT's; it also
     turns the pit lane into Kuwait's light concrete, which Aragón's isn't: that step is skipped.  Its names
     follow Aragón's package (tracks/roadame/: assemble renamed Bahrain's terrain textures there).
-  * f1garages hard-codes KMT's pit building side ("game-frame left of travel for this track"); Aragón's building
-    is on the other side of its pit lane: placed as written, the pit boxes stood 3.9 m from the track's
-    centreline (on the circuit) instead of 24 m out where Fenryr's and trackgen's are.  The side is flipped.
   * route4: KMT's Autopolis was an earlier release (485,948,086 bytes); the user's is 1.1.5 (493,170,499),
     split into the same 25 MiB parts by tools/roadam/link_game_files.sh.  route4 writes each part into a
     bytearray slice, which grows past its size constant, so the whole archive is read either way; the constant
@@ -62,10 +56,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CODE = json.loads(Path(os.environ.get("TRACK_JSON") or ROOT / "tracks/texas_nat/build.json").read_text())["code"]
+CODE = json.loads(Path(os.environ.get("TRACK_JSON") or ROOT / "tracks/road_america/build.json").read_text())["code"]
 
-ARAGON_MERGE = [(7, 8), (11, 12), (13, 14)]
-ARAGON_DROP = [16]
+# Road America (trackgen corners.csv, 1-based): T1 (s 360, an 8.5 deg pit-entry wiggle on the main straight), T10 and
+# T11 (Kettle Bottoms kinks: 18 / 9 deg, R 350 / 295 m, flat) and T16 (22 deg kink before the line) lose their lines;
+# nothing merges (the closest pair, T13-T14, is 137 m apart).  16 -> 12 corner lines (Bahrain 11, Autopolis 14)
+ARAGON_MERGE: list = []
+ARAGON_DROP = [1, 10, 11, 16]
 
 
 def _autopolis_size() -> int:
@@ -94,8 +91,9 @@ EDITS: dict[str, list[tuple[str, str, object]]] = {
     "camtrack.cameras": [
         ('KUWAIT_COMPLEXES = [["T1"], ["T2"], ["T3", "T4", "T5"], ["T6"], ["T7"], ["T10", "T11"], ["T12", "T13"],\n'
          '                    ["T17", "T18"], ["T20"]]',
-         'KUWAIT_COMPLEXES = [["T1"], ["T2", "T3"], ["T4", "T5"], ["T6"], ["T7", "T8"], ["T9", "T10"], ["T11", "T12"],\n'
-         '                    ["T13", "T14"], ["T15"]]   # Aragon', 1),
+         'KUWAIT_COMPLEXES = [["T2"], ["T3"], ["T4"], ["T5"], ["T6", "T7"], ["T8"], ["T9"],\n'
+         '                    ["T12"], ["T14", "T15"]]   # Road America (trackgen labels)', 1),
+        # Road America's official T1, T3, T5, T6, T7-T8, the Carousel, the Kink, Canada Corner, Bill Mitchell Bend-T14
     ],
     "kuwaitpkg.groundseat": [
         ('if r.name.endswith("_terrain.idf?context=render")).split(".idf")[0]',
@@ -112,36 +110,28 @@ EDITS: dict[str, list[tuple[str, str, object]]] = {
          "                if not W.free(foot[1:], tol=0.45):\n                    continue\n"
          "                if not __import__('post_walled').members_walled(W, mats):\n                    continue\n", 1),
     ],
-    "kuwaitpkg.sceneaudit": [
-        ("ACCEPTED_PREFIX = {\n",
-         "ACCEPTED_PREFIX = {\n"
-         "    ('animatedcharacters_pitboard/TimingBoardPlacementLeft', 'animatedcharacters_pitboard/TimingBoardPlacementLeft'):\n"
-         "        'Aragon: pit lane on the driver\\'s left (Bahrain: right), pit set mirrored; each board at its own garage',\n"
-         "    ('cutsceneplacement/CutscenePlacementRace', 'cutsceneplacement/CutscenePlacementRace'):\n"
-         "        'Aragon: pit set mirrored (pit lane on the driver\\'s left), success and fail swap sides',\n", 1),
-    ],
     "kuwaitpkg.route3": [
         ('    """Kuwait flag: green / white / red bands, black trapezoid at the hoist."""\n',
-         '    """Spain\'s flag (Aragon: tools/roadam/aragon_flags.py)."""\n'
-         '    return __import__("aragon_flags").spain_image(w, h)\n', 1),
+         '    """The United States flag (Road America: tools/roadam/us_flags.py)."""\n'
+         '    return __import__("us_flags").us_image(w, h)\n', 1),
     ],
     "kuwaitpkg.stocklayers": [
-        ("SF.paint_kuwait(flag)", '__import__("aragon_flags").paint_spain(flag)', 1),
+        ("SF.paint_kuwait(flag)", '__import__("us_flags").paint_us(flag)', 1),
         ("intro_flag_b_anim.emb?context=kuwaitc", "intro_flag_b_anim.emb?context=roadame", 1),
-        ("intro_flag_b_kwt.material", "intro_flag_b_esp.material", 1),
-        ("intro_flag_kwt_02_d.tif", "intro_flag_esp_02_d.tif", 1),
+        ("intro_flag_b_kwt.material", "intro_flag_b_usa.material", 1),
+        ("intro_flag_kwt_02_d.tif", "intro_flag_usa_02_d.tif", 1),
     ],
     "kuwaitpkg.route7": [
-        ('R6.GAMEDATA / "corners.csv"', f'__import__("pathlib").Path({str(ROOT / "tracks/texas_nat/corners_official.csv")!r})', 1),
-        ("set(nc) == {20}", "set(nc) == {18}", 1),
+        ('R6.GAMEDATA / "corners.csv"', f'__import__("pathlib").Path({str(ROOT / "tracks/road_america/corners_official.csv")!r})', 1),
+        ("set(nc) == {20}", "set(nc) == {14}", 1),
         ("taprogram: 20 corners per programme = manifest numberOfCorners 20",
-         "taprogram: 18 corners per programme = manifest numberOfCorners 18", 1),
+         "taprogram: 14 corners per programme = manifest numberOfCorners 14", 1),
     ],
     "kuwaitpkg.route10": [
-        ('R6.GAMEDATA / "corners.csv"', f'__import__("pathlib").Path({str(ROOT / "tracks/texas_nat/corners_official.csv")!r})', 1),
+        ('R6.GAMEDATA / "corners.csv"', f'__import__("pathlib").Path({str(ROOT / "tracks/road_america/corners_official.csv")!r})', 1),
     ],
     "kuwaitpkg.route11": [
-        ('R6.GAMEDATA / "corners.csv"', f'__import__("pathlib").Path({str(ROOT / "tracks/texas_nat/corners_official.csv")!r})', 1),
+        ('R6.GAMEDATA / "corners.csv"', f'__import__("pathlib").Path({str(ROOT / "tracks/road_america/corners_official.csv")!r})', 1),
     ],
     "kuwaitpkg.colourfix": [
         ("tracks/bahrain/terrain/textures/bah_rumble_unique_a_01_dh", "tracks/roadame/terrain/textures/bah_rumble_unique_a_01_dh", 1),
@@ -156,7 +146,6 @@ EDITS: dict[str, list[tuple[str, str, object]]] = {
         ('"blocks_per_4m": ["red", "white", "green", "white"]', '"blocks_per_4m": list(CFG["colours"]["kerb_blocks"])', 1),
     ],
     "kuwaitpkg.f1garages": [
-        ("        b = -left\n", "        b = left   # Aragon: the pit building is on the other side of the lane\n", 1),
         # 0.26: every mode world gets Bahrain's own garage set for that mode (Dubai lesson 68; the Aragon audit
         # section 8: two shared sets, so the 2026 My Team garage was closed and unbranded).  Perches go on the pit
         # wall as before (garage_layer + PIT_WALL_Z).  F2 keeps the F1 sets: one F2 board texture is in none of

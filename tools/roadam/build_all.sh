@@ -1,5 +1,5 @@
 #!/bin/sh
-# MotorLand Aragón, the whole build from Fenryr's layout and the user's game files to a linted package.
+# Road America, the whole build from LilSki's layout and the user's game files to a linted package.
 # Run from the repo root:  sh tools/roadam/build_all.sh [tag]      (logs and outputs in work/, private)
 #
 # Order (docs/PLAN.md §10-11): geometry -> trackgen -> collision -> terrain -> lighting -> KMT's assemble and
@@ -11,7 +11,7 @@ TAG="${1:-0.17}"
 R="$PWD"
 sh tools/roadam/link_game_files.sh
 . tools/roadam/env.sh
-export PYTHONPATH="$PYTHONPATH:$R/vendor/kuwait-f1-mod/tools/camtrack:$R/tools/roadam/dubai:$R/vendor/kuwait-f1-mod/tools/telemetry:$R/vendor/kuwait-f1-mod/tools/audit/community/audit"
+export PYTHONPATH="$PYTHONPATH:$R/vendor/kuwait-f1-mod/tools/trackgen:$R/vendor/kuwait-f1-mod/tools/camtrack:$R/tools/roadam/dubai:$R/vendor/kuwait-f1-mod/tools/telemetry:$R/vendor/kuwait-f1-mod/tools/audit/community/audit"
 K="$PY $R/tools/roadam/kmt_run.py"
 W="$R/work/a1"
 GD="$R/work/ra_v1/gamedata"
@@ -23,38 +23,39 @@ log() { echo "[$(date +%H:%M:%S)] $*"; }
 
 log "geometry"
 $PY tools/roadam/prepare_inputs.py third_party_private/ra_ac work/inputs_v1 > "$W/prepare.log"
-cp tracks/texas_nat/trackgen/roadamerica.yaml work/inputs_v1/
-$PY tools/roadam/trees_xz.py third_party_private/ra_ac work/inputs_v1/trees_xz.json > "$W/trees_xz.log"   # 0.30: soundzones' trees
+$PY tools/roadam/kerbs_ac.py work/inputs_v1 > "$W/kerbs_ac.log"                     # LilSki's 31 kerb runs
+cp tracks/road_america/trackgen/roadamerica.yaml work/inputs_v1/
+$PY tools/roadam/trees_xz.py third_party_private/ra_ac work/inputs_v1/trees_xz.json > "$W/trees_xz.log"   # soundzones' trees
 export ARAGON_TREES="$R/work/inputs_v1/trees_xz.json"
-$PY tools/roadam/visual/pit_wall_follow_ac.py third_party_private/ra_ac work/inputs_v1/pit_lane.csv \
-    work/inputs_v1/pit_wall_follow_ac_line.csv > "$W/pit_wall_follow_ac_line.log"   # Fenryr's pit wall face from his line
-# 0.50 (the user: the teams' stands belong in the pit lane, in front of the pit wall, as at Bahrain): his AI line runs
-# 2.8-3.7 m from his wall, so the line moves 2.5 m towards the garages along the wall (tools/roadam/pit_shift.py; the
-# garage-side edge, boxes and garages stay: GAR_LAT drops by as much), and his wall is measured again from it
+$PY tools/roadam/pit_wall_follow_ac.py third_party_private/ra_ac work/inputs_v1/pit_lane.csv \
+    work/inputs_v1/pit_wall_follow_ac_line.csv > "$W/pit_wall_follow_ac_line.log"   # LilSki's pit wall face from his line
+# the teams' stands belong in the pit lane, in front of the pit wall, as at Bahrain (4.0 m from the fast lane): his
+# wall's face is 3.8 m from his line along the garages, so the line moves 2.5 m towards the garages (tools/roadam/pit_shift.py,
+# lesson 10; GAR_LAT drops by as much), and his wall is measured again from it
 mv work/inputs_v1/pit_lane.csv work/inputs_v1/pit_lane_ac.csv
 $PY tools/roadam/pit_shift.py work/inputs_v1/pit_lane_ac.csv work/inputs_v1/pit_wall_follow_ac_line.csv \
-    work/inputs_v1/pit_lane.csv vendor/kuwait-f1-mod/tools/trackgen/trackgen/config.yaml tracks/texas_nat/trackgen/roadamerica.yaml \
+    work/inputs_v1/pit_lane.csv vendor/kuwait-f1-mod/tools/trackgen/trackgen/config.yaml tracks/road_america/trackgen/roadamerica.yaml \
     > "$W/pit_shift.log" || { cat "$W/pit_shift.log"; exit 1; }
-$PY tools/roadam/visual/pit_wall_follow_ac.py third_party_private/ra_ac work/inputs_v1/pit_lane.csv \
-    work/inputs_v1/pit_wall_follow.csv > "$W/pit_wall_follow.log"     # Fenryr's pit wall face (trackgen pit.wall_follow_csv)
+$PY tools/roadam/pit_wall_follow_ac.py third_party_private/ra_ac work/inputs_v1/pit_lane.csv \
+    work/inputs_v1/pit_wall_follow.csv > "$W/pit_wall_follow.log"     # LilSki's pit wall face (trackgen pit.wall_follow_csv)
 rm -rf "${R:?}/work/ra_v1"
 ( cd vendor/kuwait-f1-mod/tools/package && $K trackgen.cli build --centerline "$R/work/inputs_v1/centerline.csv" --config "$R/work/inputs_v1/roadamerica.yaml" \
     --out "$R/work/ra_v1" > "$W/trackgen.log" 2>&1 )         # through kmt_run: the collision road (collision_rows.py)
 
-log "drawn ground: the run-off in Fenryr's own shapes (step 2, 0.29; runoff_fenryr.py, trackgen's traced run-off; visual only)"
-$PY tools/roadam/scenery/runoff_fenryr.py third_party_private/ra_ac work/inputs_v1/centerline.csv \
-    work/inputs_v1/runoff_fenryr.geojson > "$W/runoff_fenryr.log"
-cat tracks/texas_nat/trackgen/roadamerica.yaml tracks/texas_nat/trackgen/runoff_drawn.yaml > work/inputs_v1/roadamerica_drawn.yaml
+log "drawn ground: the run-off in LilSki's own shapes (tools/roadam/scenery/runoff_ra.py from his physics; visual only)"
+$PY tools/roadam/scenery/runoff_ra.py work/inputs_v1 work/inputs_v1/runoff_ra.geojson > "$W/runoff_ra.log"
+cat tracks/road_america/trackgen/roadamerica.yaml tracks/road_america/trackgen/runoff_drawn.yaml > work/inputs_v1/roadamerica_drawn.yaml
 rm -rf "${R:?}/work/ra_v1_drawn"
 ( cd vendor/kuwait-f1-mod/tools/package && $K trackgen.cli build --centerline "$R/work/inputs_v1/centerline.csv" \
     --config "$R/work/inputs_v1/roadamerica_drawn.yaml" --out "$R/work/ra_v1_drawn" > "$W/trackgen_drawn.log" 2>&1 )
-export ARAGON_GRIP_POLY="$R/work/inputs_v1/runoff_fenryr.geojson"   # the collision's grip follows the drawing (build_collision.py)
-export ARAGON_GRIP_PKG="$(ls -d "$R"/work/a1/h/*/package | tail -1)"   # the last good build's track space: build_collision's step probe
+export ARAGON_GRIP_POLY="$R/work/inputs_v1/runoff_ra.geojson"   # the collision's grip follows the drawing (build_collision.py)
+export ARAGON_GRIP_PKG="$(ls -d "$R"/work/a1/h/*/package 2>/dev/null | tail -1)"   # the last good build's track space: build_collision's step probe
 # 0.37: with work/a1/h dangling (its build deleted) this was empty and build_collision ran one pass, no step
 # exclusion: 46 steps, lint FAIL.  Never delete the build work/a1/h points at; and stop here if it is gone
-[ -n "$ARAGON_GRIP_PKG" ] || { echo "no last good build under work/a1/h (build_collision's step probe)" >&2; exit 1; }
+# Road America's first build (FIRST_BUILD=1) has no earlier package: build_collision runs one pass, lint judges the steps
+[ -n "$ARAGON_GRIP_PKG" ] || [ "${FIRST_BUILD:-0}" = 1 ] || { echo "no last good build under work/a1/h (build_collision's step probe)" >&2; exit 1; }
 
-log "ground onto Fenryr's (trackgen's off-road ground, barriers and signs moved by his ground - ours; tools/roadam/visual/ground_ac.py)"
+log "ground onto LilSki's (trackgen's off-road ground, barriers and signs moved by his ground - ours; tools/roadam/visual/ground_ac.py)"
 $PY tools/roadam/visual/ground_ac.py "$R/work/ra_v1" "$R/third_party_private/ra_ac" "$W/ground_ac.json" > "$W/ground_ac.log" 2>&1
 $PY tools/roadam/visual/ground_ac.py "$R/work/ra_v1_drawn" "$R/third_party_private/ra_ac" "$W/ground_ac_drawn.json" \
     > "$W/ground_ac_drawn.log" 2>&1
@@ -66,6 +67,7 @@ $PY tools/roadam/visual/apron_clip.py "$R/work/ra_v1_drawn/Road America_visual.o
 $PY tools/roadam/visual/strip_objects.py "$R/work/ra_v1_drawn/Road America_visual.obj" Pit_BoxMarks \
     > "$W/strip_boxmarks.log" || { cat "$W/strip_boxmarks.log"; exit 1; }
 
+[ "${BUILD_UNTIL:-}" = "collision" ] && { log "stop before collision (BUILD_UNTIL)"; exit 0; }
 log "collision"
 $PY - <<PY > "$W/collision.log"
 from pathlib import Path
@@ -80,22 +82,24 @@ collision.run(Path("$R/work/ra_v1/Road America_collision.obj"), Path("$W/collisi
 PY
 TRN0="$W/collision_tg/roadame_terrain.trn"     # trackgen's collision: the ground the scenery and walls stand on
 
-# EA's garage set along Fenryr's pit building: garage 1's box at GAR_FIRST m of pit lane, EA's pitch, the car stop
-# GAR_LAT m from the lane line (where his pit boxes are).  The same boxes cut his building (terrain) and place the
-# garages (f1garages, after the track space).
-GAR_FIRST=405; GAR_PITCH=15; GAR_LAT=7.7      # 0.50: 10.2 - the pit line's 2.5 m shift (pit_shift.py): the same place
+# EA's garage set behind LilSki's pit boxes: garage 1's box at GAR_FIRST m of pit lane, EA's pitch, the car stop GAR_LAT m
+# from the lane line.  Road America has no pit garages (open stalls, his paddock wall at 12.4 m and the access road
+# behind): EA's 12 garages stand centred on his 43 boxes (pit s 745-1,102; ours 840-1,005), the car stop where his
+# boxes are (9.45 m from his line - the line's 2.5 m shift), and their boxes cut his paddock wall and fence there.
+GAR_FIRST=840; GAR_PITCH=15; GAR_LAT=6.95
 $PY tools/roadam/garage_boxes.py "$GD" $GAR_FIRST $GAR_PITCH $GAR_LAT "$W/garage_boxes.json" > "$W/garage_boxes.log"
 
-# 0.28: + Fenryr's static start-light box, where EA's working start lights hang (tools/roadam/functional.py)
+# (Aragón cut Fenryr's start-light box and podium here; LilSki has neither: functional.py cutbox passes the garages)
 $PY tools/roadam/functional.py cutbox "$GD" "$W/garage_boxes.json" "$W/terrain_cut_boxes.json" > "$W/terrain_cut.log"
-log "terrain (with Fenryr's AC scenery, cut where the garages stand and at the start lights: private build)"
+[ "${BUILD_UNTIL:-}" = "terrain" ] && { log "stop before terrain (BUILD_UNTIL)"; exit 0; }
+log "terrain (with LilSki's AC scenery, cut where the garages stand: private build)"
 # 0.29b: one ground. Over our apron his ground was kept but sunk 0.2 m, and the apron's 31 m triangles meet his hills
 # only at their corners: the two poked through each other in blobs (the ragged pale/brown patchwork).  Now his is drawn
 # 0.15 m over ours there: his ground wherever he has one, ours only where he has none.
 EA_BARRIERS=1 EA_DRESS=1 ARAGON_HIS_OVER_APRON_SINK_M=0.05 SC_CUT="$W/terrain_cut_boxes.json" SC_OBJ="$R/work/ra_v1_drawn/Road America_visual.obj" SC_GD="$GD" SC_TRN="$TRN0" \
     sh tools/roadam/scenery/build_scenery.sh "$W/terrain" drape > "$W/terrain_stage.log" 2>&1
 
-log "barriers (Fenryr's walls into the collision: private build; fails over 1,000 cells)"
+log "barriers (LilSki's walls into the collision: private build; fails over 1,000 cells)"
 sh tools/roadam/scenery/build_walls.sh "$W/collision" "$R/work/ra_v1/Road America_collision.obj" \
     "$R/work/ra_v1/Road America_visual.obj" "$GD" "$TRN0" "$W/track/roadame_ai_track.aispline.xml" \
     "$W/terrain/align/drape.npz" > "$W/walls.log" 2>&1
@@ -110,6 +114,7 @@ $PY tools/roadam/daylight_lightmap.py "$GD" "$W/lighting/lights_none.json" roada
 ( cd vendor/kuwait-f1-mod/tools/lighting && $PY world_lightmap.py ddgi --gamedata "$GD" \
     --lights "$W/lighting/lights_none.json" --code roadame --out "$W/lighting" > /dev/null )
 
+[ "${BUILD_UNTIL:-}" = "assemble" ] && { log "stop before assemble (BUILD_UNTIL)"; exit 0; }
 log "assemble (test1)"
 rm -rf "${W:?}/assembled"
 ( cd vendor/kuwait-f1-mod && $PY "$R/tools/roadam/assemble_a1.py" "$W/assembled" > "$W/assemble.log" 2>&1 )
@@ -137,6 +142,7 @@ if [ -n "$A" ]; then echo "$CKEY" > "$O/controls.key"; fi
 
 H="$W/h_$TAG"                    # each build its own folder; work/a1/h -> the newest that finished (agents read it)
 rm -rf "${H:?}"; mkdir -p "$H"
+[ "${BUILD_UNTIL:-}" = "worlds" ] && { log "stop before worlds (BUILD_UNTIL)"; exit 0; }
 log "worlds, regate, track space"
 $K kuwaitpkg.allworlds --base "$O/test_v12/H12e_kuwait/package" --db "$R/third_party_private/db/gamedatabases.2025.bin" \
     --out "$H/worlds" --tag "$TAG" > "$H/worlds.log" 2>&1
@@ -159,13 +165,13 @@ $K kuwaitpkg.full --base "$H/garages/package" --out "$H/full" --no-scenery --cam
     > "$H/full.log" 2>&1
 
 log "race scenes, trackside, stock layers, camera and scene fixes"
-# 0.35: EA's podium set where Fenryr's podium is (his steps' centre: pit lane 341.0 m, 15.15 m to the garage side;
-# measured in the package, docs/LESSONS_ARAGON.md §33); was pit box 1 - 86 m at 12.5 m: inside his building's face
+# Road America: racescenes lays the podium group in the pit lane's frame (12.5 m off the lane, before the first box);
+# functional.py then moves it rigidly onto LilSki's Victory Circle stage (lesson 11)
 PODIUM_S=$($PY -c "import csv; b=[float(r['s_pit']) for r in csv.DictReader(open('$GD/pit_boxes.csv'))]; print(round(min(b) - 64.9, 1))")
 $K kuwaitpkg.racescenes --base "$H/full/package" --gamedata "$GD" --collision "$TRN" --pit-wall-csv "$W/pit_wall_follow.csv" \
-    --podium-s "$PODIUM_S" --podium-face 15.15 --out "$H/racescenes" --tag "$TAG" > "$H/racescenes.log" 2>&1
+    --podium-s "$PODIUM_S" --podium-face 12.5 --out "$H/racescenes" --tag "$TAG" > "$H/racescenes.log" 2>&1
 ARAGON_TERRAIN_ERP="$W/terrain/roadame_terrain.erp" ARAGON_AC_WALLS="$W/collision/walls/ac_walls.obj" $K kuwaitpkg.trackside --base "$H/racescenes/package" --gamedata "$GD" --collision "$TRN" \
-    --terrain-erp "$W/terrain/roadame_terrain.erp" --config "$R/tracks/texas_nat/trackside.json" \
+    --terrain-erp "$W/terrain/roadame_terrain.erp" --config "$R/tracks/road_america/trackside.json" \
     --out "$H/trackside" --tag "$TAG" > "$H/trackside.log" 2>&1
 prev="$H/trackside/package"
 # keep only the last good stage package (Dubai lesson 39; 0.26 filled the disk with 15 stage packages, ~7 GB):
@@ -190,20 +196,19 @@ $K kuwaitpkg.myteamslots --base "$prev" \
     --collision "$TRN" --out "$H/myteamslots" --tag "$TAG" > "$H/myteamslots.log" 2>&1
 next_stage "$H/myteamslots/package"
 
+[ "${BUILD_UNTIL:-}" = "pace" ] && { log "stop before pace (BUILD_UNTIL)"; exit 0; }
 log "AI pace (tools/roadam/pace: EA car model, own line, timing-line re-time, EA braking, race build, ERS)"
 ( cd "$R" && PACE_WORK="$H/pace" PACE_SEED="$R/work/pace" sh tools/roadam/pace/run_pace.sh "$prev" > "$H/pace.log" 2>&1 )
 grep -E "^\| ai\.|origin|worst" "$H/pace.log" || true
 next_stage "$H/pace/race/package"
 rm -rf "${H:?}/pace/base" "${H:?}/pace/r0" "${H:?}/pace/build" "${H:?}/pace/relined.erp"
-log "T8's second brake line (0.45; tools/roadam/brake_insert.py: id 75 after 70, s 2,300, curvature x 0.92)"
-$K brake_insert "$prev" "$GD" "$H/brakeins/package" 75:70:2300:0.92 > "$H/brakeins.log" 2>&1 || { tail -3 "$H/brakeins.log"; exit 1; }
-next_stage "$H/brakeins/package"
+# (Aragón 0.45's second brake line at its T8 is Aragón's own fix: not carried over)
 
 log "the track's sound zones: ambient reverb and background, corner pass-bys, fence whooshes (0.30; KMT soundzones)"
 $K kuwaitpkg.soundzones --base "$prev" --gamedata "$GD" --out "$H/sound" --tag "$TAG" > "$H/sound.log" 2>&1
 next_stage "$H/sound/package"
 
-log "colours: kerbs red / yellow and the edge band from track.json (Fenryr's render)"
+log "colours: kerbs red / yellow from track.json (LilSki's curbs.dds, brighter)"
 $K kuwaitpkg.colourfix --base "$prev" --out "$H/colourfix" --tag "$TAG" > "$H/colourfix.log" 2>&1
 next_stage "$H/colourfix/package"
 
@@ -211,16 +216,14 @@ log "minimap (clean band; straight-mode rulers on the x-mode textures only)"
 $K kuwaitpkg.minimapfix --base "$prev" --out "$H/minimap" --tag "$TAG" > "$H/minimap.log" 2>&1
 next_stage "$H/minimap/package"
 
-log "menu art (Spain's flags; Fenryr's render: private)"
+log "menu art (the US flag; LilSki's render: private)"
 [ -d "$R/work/data/ui_art" ] || $PY "$R/tools/roadam/career/menu_art.py" make "$R/work/data/ui_art" > "$H/menu_art_make.log" 2>&1
 $PY "$R/tools/roadam/career/menu_art.py" apply "$prev" "$R/work/data/ui_art" "$H/menu_art/package" --tag "$TAG" \
     > "$H/menu_art.log" 2>&1
 next_stage "$H/menu_art/package"
 
-log "spectator cameras mirrored across pit box 2 (Aragón's pit set is mirrored from Bahrain's)"
-PYTHONPATH="$PYTHONPATH:$R/vendor/kuwait-f1-mod/tools/camtrack" $PY "$R/tools/roadam/specfix.py" "$prev" "$H/specfix/package" \
-    > "$H/specfix.log" 2>&1
-next_stage "$H/specfix/package"
+# (Aragón's specfix mirrored the spectator cameras for its left-hand pit lane; Road America's is on the right, as
+# Bahrain's: nothing to mirror, lesson 7)
 
 log "HUD markup to EA's convention: suggested gear 150 m before braking, no line-display zone across the line (gate)"
 $K markupfix "$prev" "$GD" "$H/markupfix/package" > "$H/markupfix.log" 2>&1 || { tail -3 "$H/markupfix.log"; exit 1; }
@@ -250,9 +253,9 @@ $K kuwaitpkg.dressing --base "$prev" --gamedata "$GD" --collision "$TRN" --terra
 next_stage "$H/dress/package"
 $K ea_trees "$prev" "$GD" "$R/third_party_private/ra_ac" "$H/trees/package" > "$H/trees.log" 2>&1 || { tail -3 "$H/trees.log"; exit 1; }
 next_stage "$H/trees/package"
-log "EA's knock-over brake boards, 150 / 100 / 50 m before the heavy-braking corners (KMT brakeboards)"
+log "EA's knock-over brake boards, 150 / 100 / 50 m before the heavy stops: official T1, T5, T8, T12 (Canada), T14 (trackgen T2, T4, T7, T12, T15; LilSki has none)"
 $K kuwaitpkg.brakeboards --base "$prev" --gamedata "$GD" --collision "$TRN" --out "$H/boards" --tag "$TAG" \
-    --corners T1:pzero,T5:dhl,T9:louis_vuitton,T13:gulf_air > "$H/boards.log" 2>&1 || { tail -3 "$H/boards.log"; exit 1; }
+    --corners T2:pzero,T4:dhl,T7:louis_vuitton,T12:gulf_air,T15:dhl > "$H/boards.log" 2>&1 || { tail -3 "$H/boards.log"; exit 1; }
 next_stage "$H/boards/package"
 # trees on his slopes: a footprint corner stood up to 6 m over the falling ground (0.32: lint scene.seating 82 / 12);
 # Dubai's seat_fix (never edited) moves each tree by lint's own gap, nothing else (Dubai lesson 71)
@@ -262,13 +265,13 @@ next_stage "$H/seat/package"
 
 log "manifest: Aragón's values (route3 wrote KMT's); then the database-checked values win where both set one"
 $PY "$R/tools/roadam/manifest_aragon.py" "$prev" "$GD" > "$H/manifest.log"
-$PY "$R/tools/roadam/career/apply_manifest.py" "$prev" "$R/tracks/texas_nat/manifest_aragon.json" \
+$PY "$R/tools/roadam/career/apply_manifest.py" "$prev" "$R/tracks/road_america/manifest_aragon.json" \
     --db "$R/third_party_private/db/gamedatabases.2025.bin" >> "$H/manifest.log" 2>&1
 $PY "$R/tools/roadam/pace/ar_manifest.py" "$prev" "$H/pace" >> "$H/manifest.log"   # ERS block + difficulty slider
-# 0.28: the crowd in EA's Spanish colours (catalunya's row: yellow, red; bias 0.8), Dubai's tool, never edited (lesson 69);
-# was Paul Ricard's (blue, red, black)
-$PY "$R/../Dubai-Autodrome/tools/dubai/crowd_colours.py" "$prev" "$R/work/pace/stockdb.json" catalunya >> "$H/manifest.log"
+# the crowd in EA's United States colours (austin's row), Dubai's tool, never edited; the copy slot's were Bahrain's
+$PY "$R/../Dubai-Autodrome/tools/dubai/crowd_colours.py" "$prev" "$R/work/pace/stockdb.json" austin >> "$H/manifest.log"
 
+[ "${BUILD_UNTIL:-}" = "lint" ] && { log "stop before lint (BUILD_UNTIL)"; exit 0; }
 log "lint"
 $K kuwaitpkg.lint --pkg "$prev" --gamedata "$GD" --out "$H/lint" > "$H/lint.log" 2>&1 || true
 $PY "$R/tools/roadam/ts_territory.py" "$prev" "$GD" > "$H/territory.log" 2>&1 || true
@@ -280,11 +283,11 @@ log "gates (docs/CONSTITUTION.md section 10): a failed gate means no zip"
 B="$R/third_party_private/game/2025_asset_groups/environment_package/tracks/bahrain"
 G_FAIL=""
 grep -E "^\| [a-z.]+ \| \*\*FAIL" "$H/lint/LINT.md" | grep -v "^| trackspace.overlap " > "$H/gate_lint.log" && G_FAIL="$G_FAIL lint"
-$K pace_gate "$prev/roadame.erp" "$R/tracks/texas_nat/ai_pace_reference.json" > "$H/gate_pace.log" 2>&1 || G_FAIL="$G_FAIL pace"
+$K pace_gate "$prev/roadame.erp" "$R/tracks/road_america/ai_pace_reference.json" > "$H/gate_pace.log" 2>&1 || G_FAIL="$G_FAIL pace"
 $K fom_gate "$prev/roadame.erp" > "$H/gate_fom.log" 2>&1 || G_FAIL="$G_FAIL fom"   # 0.55, lesson 48: the generic car against McLaren
 $K pkg_audit "$prev" --bahrain "$B/bahrain_common.erp" --b2 "$R/vendor/kuwait-f1-mod/game_files/decoded/b2pkg" \
     --json "$H/pkg_audit.json" > "$H/gate_pkg.log" 2>&1 || G_FAIL="$G_FAIL pkg_audit"
-$K origin_test "aragon=$prev/roadame.erp" > "$H/gate_origin.log" 2>&1
+$K origin_test "roadamerica=$prev/roadame.erp" > "$H/gate_origin.log" 2>&1
 $PY -c "import re,sys; m=re.search(r'a line\+route: median +([-+0-9]+)', open('$H/gate_origin.log').read()); sys.exit(0 if m and abs(int(m.group(1))) <= 10 else 1)" \
     || G_FAIL="$G_FAIL origin"
 cat "$H/gate_pace.log" "$H/gate_fom.log"; tail -1 "$H/gate_pkg.log"; tail -1 "$H/gate_origin.log"

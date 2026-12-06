@@ -1,4 +1,7 @@
-"""EA's working start lights, pit-exit light and pit speed-limit signs for Aragón (Dubai lesson 69's completeness audit,
+"""EA's working start lights, pit-exit light and pit speed-limit signs, and EA's podium on LilSki's Victory Circle, for
+Road America (Aragón's tool, adapted: lesson 11).  Aragón's text follows.
+
+EA's working start lights, pit-exit light and pit speed-limit signs for Aragón (Dubai lesson 69's completeness audit,
 docs/reviews/ARAGON_VISUAL_STATUS.md).  The route chain never laid Bahrain's objects_sponsors layers, so Aragón had none
 of them: the start sequence lit nothing on the gantry, no pit-exit light, no 80 / end-of-limit boards.
 
@@ -37,25 +40,23 @@ from kuwaitpkg.trackside import place
 T = f"eaid://environment_package/tracks/{CODE}/wep/"
 LAYER = "objects_functional"
 UP = np.array([0.0, 1.0, 0.0])
-# Fenryr's start-light box (render scene, material ac_aragon_start, which is also a sign sheet used round the lap, so it
-# can't be excluded by material): 22.83-23.46 m past the timing line, 5.64-7.40 m up, across -0.41..2.37 m, hanging
-# under his beam (underside 6.92 m; its top 0.48 m is inside the beam).  The terrain stage cuts it (CUT_*, below the
-# beam only, so the beam is untouched) and EA's working unit hangs from the beam in its place, as Bahrain's does from its
-# own (origin 5.8 m above the line; EA's unit measured: origin -1.41..+1.14 m tall, -0.48..+0.44 m deep, +-2.99 m wide:
-# its top meets the beam's underside).  One set of lights (the OCD rule; a first try in front of his box left his boxes
-# showing between EA's rods).
-BOX_F, BOX_ACROSS = (22.83, 23.46), (-0.41, 2.37)
-CUT_PAD_M, CUT_UP = 0.08, (5.50, 6.90)
-LIGHTS_F = (BOX_F[0] + BOX_F[1]) / 2 + 0.02     # EA's unit centred on his box along the line
-LIGHTS_ACROSS = (BOX_ACROSS[0] + BOX_ACROSS[1]) / 2
-LIGHTS_UP_M = 5.8
+# Road America (lesson 11): no gantry spans the line.  LilSki's flag stand (objects.kn5 SF_Flag_bridge) reaches from
+# the start building over the left edge: its deck 0.0-1.9 m past the timing line, across -12..-4.2 m (the track's left
+# edge at -5.2), underside 5.07 m over the line.  EA's unit (origin -1.41..+1.14 m tall, +-0.48 deep, +-2.99 wide) hangs
+# under it as Bahrain's hangs under its beam: top at the underside, centred along the deck, its inner end at the deck's
+# end (over the left edge, the real starter's stand).  Nothing of his is cut (no static box).
+DECK_F, DECK_ACROSS, DECK_UNDER_M = (-0.05, 1.86), (-12.0, -4.17), 5.07
+LIGHTS_F = (DECK_F[0] + DECK_F[1]) / 2
+LIGHTS_ACROSS = DECK_ACROSS[1] - 2.99
+LIGHTS_UP_M = DECK_UNDER_M - 1.14
 SIGN_OUT_M = 1.5
-PODIUM_C, PODIUM_F = (498.70, 18.40, 272.90), (0.64, 0.0, -0.77)   # his podium steps' centre, its front (to the track)
-# 0.36: his balcony floor (measured in the 0.35 package: 0.65 m under racescenes' podium point, which stands at
-# Bahrain's 3.9 m over the lane).  The podium group (EA's backdrop, its placement, sun overrides, ticker tape, studio
-# placements; not the parc ferme or the crowd smoke, on the ground: KMT podiumbase's STAY) drops onto it by one
-# translation, as KMT's podiumbase moves it, so the celebration's steps and drivers stand on his deck
-PODIUM_FLOOR_Y = 17.84
+# Road America: LilSki's Victory Circle (objects.kn5 victory_circle): a stage 10.6 x 18.5 m at 2.2 m under the timing
+# line, 77.5-88.1 m before the line, 51.4-69.9 m to the pit side, facing along the race (its forecourt in front at
+# -3.0..-3.3 m, f -80..-70; flagpoles at f -81.7, a 61-64; the TV screen at f -81.5).  EA's podium (+-3.9 m wide,
+# 1.6 m behind to 0.8 m in front of its origin) stands on the stage in front of the flagpoles, facing the forecourt; the
+# podium group moves with it rigidly; the podium crowd stands on the forecourt.
+STAGE_F, STAGE_ACROSS, STAGE_UP = -79.0, 60.65, -2.2
+FORECOURT_UP = -3.05
 PODIUM_STAY = ("parfer", "crwd_smke")
 
 
@@ -143,22 +144,54 @@ def podium_crowd_face(res) -> dict:
             "deg_off_podium_after": round(float(np.median(after)), 1), "bahrain_deg": round(float(np.median(ref)), 1)}
 
 
-def podium_onto_deck(res) -> float:
+def podium_onto_stage(res, gd: Path) -> dict:
+    """Road America: the podium group (EA's podium, its placement, sun overrides, ticker tape, studio placements; not the
+    parc ferme or the crowd smoke: STAY) moved rigidly onto LilSki's Victory Circle stage, facing its forecourt (along
+    the race); the podium crowd zones with it, on the forecourt's floor."""
+    mid, fwd, across, _ = start_frame(gd)
     i = next(i for i, r in enumerate(res) if r.name.endswith(f"{CODE}-podium.layer"))
     p = Pkg.parse(res[i].fragments[0].data())
     items = get_path(p.root, "instances").items
     ea = next(it for it in items if "race_day_podium_a" in str(get_path(it, "name").value))
-    dy = PODIUM_FLOOR_Y - np.array(get_path(ea, "overrides.WorldObject.transform").as_floats())[13]
+    M0 = np.array(get_path(ea, "overrides.WorldObject.transform").as_floats()).reshape(4, 4)
+    p0 = M0[3, :3].copy()
+    lane = np.array([game([float(r["x"]), float(r["y"]), float(r["z"])])
+                     for r in csv.DictReader(open(gd / "pit_lane.csv"))])
+    k = int(np.linalg.norm((lane - p0)[:, [0, 2]], axis=1).argmin())
+    f0 = lane[k] - p0; f0[1] = 0; f0 /= np.linalg.norm(f0)            # now: facing the pit lane, as Bahrain's
+    f1 = fwd.copy()                                                   # wanted: facing the forecourt, along the race
+    a0, a1 = np.arctan2(f0[0], f0[2]), np.arctan2(f1[0], f1[2])
+    c, sn = np.cos(a1 - a0), np.sin(a1 - a0)
+    Ry = np.array([[c, 0, -sn], [0, 1, 0], [sn, 0, c]])               # row vectors: v @ Ry turns f0 into f1
+    p1 = mid + fwd * STAGE_F + across * STAGE_ACROSS
+    p1[1] = mid[1] + STAGE_UP
+    T = np.eye(4)
+    T[:3, :3] = Ry
+    T[3, :3] = p1 - p0 @ Ry
+    n = 0
     for it in items:
         nm = str(get_path(it, "name").value).split("$")[-1]
         tr = get_path(it, "overrides.WorldObject.transform")
         if tr is None or nm.startswith(PODIUM_STAY):
             continue
-        M = np.array(tr.as_floats())
-        M[13] += dy
-        set_path(it, "overrides.WorldObject.transform", Val.mat4([float(v) for v in M]))
+        M = np.array(tr.as_floats()).reshape(4, 4) @ T
+        set_path(it, "overrides.WorldObject.transform", Val.mat4([float(v) for v in M.ravel()]))
+        n += 1
     res[i] = Resource.like(res[i].name, res[i], [pkg_bytes_fresh(p)])
-    return float(dy)
+    j = next(j for j, r in enumerate(res) if r.name.endswith(f"{CODE}-podium-crowd.layer"))
+    pc = Pkg.parse(res[j].fragments[0].data())
+    m = 0
+    for it in get_path(pc.root, "instances").items:
+        tr = get_path(it, "overrides.WorldObject.transform")
+        if tr is None:
+            continue
+        M = np.array(tr.as_floats()).reshape(4, 4) @ T
+        M[3, 1] = mid[1] + FORECOURT_UP
+        set_path(it, "overrides.WorldObject.transform", Val.mat4([float(v) for v in M.ravel()]))
+        m += 1
+    res[j] = Resource.like(res[j].name, res[j], [pkg_bytes_fresh(pc)])
+    return {"podium_items_moved": n, "crowd_items_moved": m, "turn_deg": round(float(np.degrees(a1 - a0)), 1),
+            "podium_world": [round(float(v), 2) for v in p1]}
 
 
 def game(p):
@@ -217,22 +250,10 @@ def start_frame(gd: Path):
 
 
 def cutbox(gd, garage_boxes, out):
-    """The terrain stage's cut boxes: the garages' (unchanged) + Fenryr's start-light box."""
-    mid, fwd, across, _ = start_frame(Path(gd))
-    F = np.eye(4)
-    F[0, :3], F[1, :3], F[2, :3], F[3, :3] = across, UP, fwd, mid
-    box = {"frame": [float(v) for v in F.ravel()], "x": [BOX_ACROSS[0] - CUT_PAD_M, BOX_ACROSS[1] + CUT_PAD_M],
-           "y": list(CUT_UP), "z": [BOX_F[0] - CUT_PAD_M, BOX_F[1] + CUT_PAD_M]}
-    # 0.35: Fenryr's podium (steps and sponsor wall, material `podium`, measured in the package: centre PODIUM_C, facing
-    # PODIUM_F, 1.58 m behind to 0.83 m in front, 3.9 m either side, 18.09-23.0 m up) goes where EA's podium now stands
-    # (racescenes --podium-s / --podium-face, build_all.sh); his building wall 1.63 m behind it stays (box from -1.60)
-    Fp, Ap = np.array(PODIUM_F), np.array([-PODIUM_F[2], 0.0, PODIUM_F[0]])
-    Pb = np.eye(4)
-    Pb[0, :3], Pb[1, :3], Pb[2, :3], Pb[3, :3] = Ap, UP, Fp, [PODIUM_C[0], 0.0, PODIUM_C[2]]
-    pod = {"frame": [float(v) for v in Pb.ravel()], "x": [-4.15, 4.25], "y": [18.0, 23.2], "z": [-1.60, 0.90]}
-    boxes = json.loads(Path(garage_boxes).read_text()) + [box, pod]
+    """The terrain stage's cut boxes: the garages' (Road America: LilSki has no static start-light box or podium to cut)."""
+    boxes = json.loads(Path(garage_boxes).read_text())
     Path(out).write_text(json.dumps(boxes, indent=1) + "\n")
-    print(f"{len(boxes)} cut boxes (the last two: Fenryr's start-light box, his podium)")
+    print(f"{len(boxes)} cut boxes (the garages)")
 
 
 def placements(gd: Path) -> dict:
@@ -283,7 +304,7 @@ def main(pkg, gd, out):
         lay.items.append(Val.str(new.name))
     res[wi] = Resource.like(wn, res[wi], [pkg_bytes_fresh(w)])
     res, rep = bundle(res, [new])
-    rep["podium_dy_m"] = round(podium_onto_deck(res), 3)
+    rep["podium_stage"] = podium_onto_stage(res, gd)
     rep["podium_crowd"] = podium_crowd_face(res)
     o = Erp(e.version)
     o.resources = res

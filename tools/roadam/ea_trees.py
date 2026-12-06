@@ -1,4 +1,6 @@
-"""EA's trees where Fenryr's tree cards stood (step 4b, 0.32; Dubai lesson 38 / eadress.py, the user 16 Nov: "everything
+"""Road America: LilSki's trees.kn5 cards (TREE1-3, BUSH), all as EA's broadleaf (lesson 9).  Aragón's text follows.
+
+EA's trees where Fenryr's tree cards stood (step 4b, 0.32; Dubai lesson 38 / eadress.py, the user 16 Nov: "everything
 EA has").
 
 His trees (aragon.kn5 trees_a / trees_b / trees_c: flat cards) become EA's speedtrees from Bahrain's layer, one per
@@ -36,6 +38,8 @@ T = f"eaid://environment_package/tracks/{CODE}/wep/"
 LAYER = "speedtrees"
 SRC = "bahrain_common__bahrain-speedtrees.layer.temp0.bin"
 BROADLEAF_M, TREE_SINK_M = 9.0, 0.15
+TREE_FILE = "trees.kn5"                                   # Road America: LilSki's trees (crossed cards, ksTree)
+TREE_MATERIALS = ("TREE1", "TREE2", "TREE3", "BUSH")      # TREEWALL (out to 5 km) leaves the import (build_scenery.sh)
 GROUND_KEYS = ("grass", "sand", "rock", "apron", "gravel", "dirt", "soil", "grandstandhill", "concrete_ext", "terrain")
 EDGE_CLEAR_M = 6.0
 MAX_TREES = 1550           # Bahrain's own count (1,542 speedtrees): his 4,449 cards as full EA trees ran a render out of
@@ -46,10 +50,10 @@ MAX_TREES = 1550           # Bahrain's own count (1,542 speedtrees): his 4,449 c
 def cards(fn: Path) -> np.ndarray:
     """(x, z, height) of every tree card."""
     from acformats import kn5
-    k = kn5.read(str(fn / "aragon.kn5"), load_textures=False)
+    k = kn5.read(str(fn / TREE_FILE), load_textures=False)
     Ts = []
     for n, M in k.world_meshes():
-        if k.materials[n.material].name in ("trees_a", "trees_b", "trees_c"):
+        if n.verts is not None and k.materials[n.material].name in TREE_MATERIALS:
             P = np.c_[n.verts["pos"].astype(float), np.ones(len(n.verts))] @ M
             Ts.append(P[n.indices.reshape(-1, 3), :3])
     Tt = np.concatenate(Ts)
@@ -144,10 +148,10 @@ def main(pkg, gd, fn, out):
         if not len(hits):
             rep["no_ground"] += 1
             continue
-        kind = "broadleaf" if h >= BROADLEAF_M else "mesquite"
-        it, s0 = by[kind][rng.integers(len(by[kind]))]
+        kind = "broadleaf"          # Road America: Wisconsin woods, no desert mesquite or palms; his short trees and
+        it, s0 = by[kind][rng.integers(len(by[kind]))]       # bushes are EA's broadleaf at its smallest
         smin, smax = min(s for _, s in by[kind]), max(s for _, s in by[kind])
-        sc = float(np.clip(s0 * rng.uniform(0.85, 1.15), smin * 0.8, smax * 1.2))
+        sc = float(np.clip(s0 * rng.uniform(0.85, 1.15), smin * 0.8, smax * 1.2)) if h >= BROADLEAF_M else smin * 0.8
         a = rng.uniform(0, 2 * np.pi)
         M = np.eye(4)
         M[0, :3] = [np.cos(a) * sc, 0, -np.sin(a) * sc]

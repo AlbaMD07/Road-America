@@ -19,18 +19,18 @@ for k in 02 03 04 05 06 07 08 09 10; do ln -sfn "$GAME/environment_package/track
   && { [ -e autopolis.erp.part001 ] || split -b 26214400 -d -a 3 --numeric-suffixes=1 ../autopolis/autopolis.erp autopolis.erp.part; } \
   && for f in manifest.json ui swofty.json; do ln -sfn ../autopolis/$f $f; done )
 ln -sfn "$R/third_party_private/autopolis_parts" "$G/autopolis"
-PYTHONPATH="$PYP" "$R/.venv/bin/python" "$R/tools/roadam/make_refs.py" "$R"
+PYTHONPATH="$PYP" "$R/vendor/kuwait-f1-mod/.venv/bin/python" "$R/tools/roadam/make_refs.py" "$R"
 ln -sfn "$R/work/kmt_out/autopolis_listing.txt" "$K/research/game_decode/erp_listings/autopolis.txt"
 ln -sfn "$R/work/kmt_out/autopolis_ui_textures.json" "$R/third_party_private/autopolis_parts/ui_textures.json"
 # 4. Bahrain fragments KMT reads from game_files/decoded/
-[ -e "$G/decoded/ai/mclaren__mclaren.vp_times.bin" ] && [ -e "$G/decoded/pkg/bahrain_f1_26_myteam__bahrain-objects_garages_f1_26_myteam.layer.temp0.bin" ] || PYTHONPATH="$PYP" "$R/.venv/bin/python" "$R/tools/roadam/decode_donor.py" \
+[ -e "$G/decoded/ai/mclaren__mclaren.vp_times.bin" ] && [ -e "$G/decoded/pkg/bahrain_f1_26_myteam__bahrain-objects_garages_f1_26_myteam.layer.temp0.bin" ] || PYTHONPATH="$PYP" "$R/vendor/kuwait-f1-mod/.venv/bin/python" "$R/tools/roadam/decode_donor.py" \
     "$GAME/environment_package/tracks/bahrain" "$G/decoded"
 # 5. the AI library: the user's (28 stock tracks + KMT_team_laps.csv.gz, 7 Nov) in third_party_private/ai;
 #    without it, a Bahrain-only one collected from the private copy
 if [ -d "$R/third_party_private/ai/KMT_ai_library" ]; then
     ln -sfn "$R/third_party_private/ai" "$G/ai_library"
 else
-    [ -d "$R/work/kmt_out/ai_library/KMT_ai_library/bahrain" ] || "$R/.venv/bin/python" -I "$K/tools/egoformats/collect_ai_library.py" \
+    [ -d "$R/work/kmt_out/ai_library/KMT_ai_library/bahrain" ] || "$R/vendor/kuwait-f1-mod/.venv/bin/python" -I "$K/tools/egoformats/collect_ai_library.py" \
         --game "$R/third_party_private/game" --out "$R/work/kmt_out/ai_library/KMT_ai_library"
     ln -sfn "$R/work/kmt_out/ai_library" "$G/ai_library"
 fi

@@ -35,7 +35,7 @@ def braking_corners(pkg, gd):
     lap, v = lap[o], v[o]
     n, L = len(lap), float(lap[-1])
     out = []
-    for r in csv.DictReader(open(ROOT / "tracks/texas_nat/corners_official.csv")):
+    for r in csv.DictReader(open(ROOT / "tracks/road_america/corners_official.csv")):
         apex = float(r["apex_s"])
         m = int(np.argmin(np.abs(((lap - apex + L / 2) % L) - L / 2)))
         m0 = m

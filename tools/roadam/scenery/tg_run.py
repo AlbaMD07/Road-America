@@ -197,7 +197,10 @@ def _separate_boards(k):
 # Terrain_Apron (triangles up to 31 m: its corners follow his hills after ground_ac, its faces cut under his crests,
 # 135 trees 1.5-2.6 m up) his is kept too, sunk HIS_OVER_APRON_SINK_M: ours shows wherever it is that high, his
 # where his crests rise above it.
-HIS_GROUND = {"grass_ext", "grass_mult", "sand", "sandbrd"}
+# Road America: LilSki's visible ground, land.kn5 (LAND1 the infield strips, GRASSInside / GRASSOutside / GRASSTALL* his
+# unique 1.2 km colour maps, OUTERLAND the 22 km far plane; SANDTRAP is drawn by trackgen and left out)
+HIS_GROUND = {"LAND1", "GRASSInside", "GRASSOutside", "GRASSTALL", "GRASSTALLOUT", "OUTERLAND"}
+HIS_GROUND_FILE = "land.kn5"
 HIS_GROUND_SINK_M = float(os.environ.get("ARAGON_HIS_GROUND_SINK_M", "0.05"))
 HIS_OVER_APRON_SINK_M = float(os.environ.get("ARAGON_HIS_OVER_APRON_SINK_M", "0.2"))
 OUR_FOOT_CELL_M = 0.5
@@ -275,7 +278,7 @@ def _cut_his_ground(k):
 # clipped it (the user's 0.32 photos: the ground by the kerbs and on a bank).  Their alpha is set to 255 (colour
 # untouched); a texture any alpha-blended / alpha-tested material also uses is left alone.
 OPAQUE_ALPHA_MIN = 250
-OPAQUE_SALT = 2          # bump with any change to opaque_textures or _cut_his_ground's mask (the import's stage cache)
+OPAQUE_SALT = 3          # bump with any change to opaque_textures or _cut_his_ground's mask (the import's stage cache)
 
 
 def opaque_textures(k) -> int:
@@ -317,11 +320,11 @@ def opaque_textures(k) -> int:
 ONE_GROUND = os.environ.get("ARAGON_ONE_GROUND", "1") == "1"
 HIS_SOIL = "eaid://environment_package/tracks/kuwaitc/terrain/textures/ac/aragon_t_ara_soil_01_d_dh.tif"
 SOIL_REPEAT_M = 254.0
-ONE_GROUND_SHORTS = ("kwt_outfield_sand_01",)
+ONE_GROUND_SHORTS: tuple = ()          # Road America: no soil; Wisconsin green (below)
 # 0.42: trackgen's grass (Runoff_Grass: the band beside the road, runoff_drawn.yaml) is drawn in EA's grass: all four
 # layers = the Bahrain source's own grass layer (layer 1: core_grass_a_02, 87/81/46 against his grass_mult's 77/75/47),
 # neutral tint, its own scale.  0.38-0.41 drew it in his soil (it was in ONE_GROUND_SHORTS): bare earth by the road
-GRASS_SHORTS = ("kwt_infield_grass_01",)
+GRASS_SHORTS = ("kwt_infield_grass_01", "kwt_outfield_sand_01")   # Road America: the apron in EA's grass too
 
 
 def _install_one_ground():
@@ -394,6 +397,20 @@ def _install_apron_meet():
     B.assemble = assemble
 
 
+# Road America: AC-only nodes inside materials that stay: the camera-facing crowd cards (CAMERAFACING_*: AC turns them to
+# the camera; static in the game they'd be flat boards; EA's crowd fills his bleachers: crowd_seats.py)
+DROP_NODES = ("CAMERAFACING",)
+
+
+def _drop_nodes(k) -> int:
+    n = 0
+    for node, _ in k.world_meshes():
+        if node.verts is not None and node.name.startswith(DROP_NODES) and len(node.indices):
+            node.indices = node.indices[:0]
+            n += 1
+    return n
+
+
 def install():
     from egoformats.track import CFG
     CFG.setdefault("objects", {})
@@ -411,11 +428,14 @@ def install():
             if n:
                 print(f"[tg_run] {os.path.basename(str(path))}: {n} opaque materials' textures made fully opaque", file=sys.stderr)
         if load_mesh:
+            dropped = _drop_nodes(k)
+            if dropped:
+                print(f"[tg_run] {os.path.basename(str(path))}: {dropped} AC-only nodes left out ({DROP_NODES})", file=sys.stderr)
             st = _bake(k)
-            if os.path.basename(str(path)) == "aragon.kn5":
+            if os.path.basename(str(path)) == HIS_GROUND_FILE:
                 g = _cut_his_ground(k)
                 if g["kept"] or g["cut"]:
-                    print(f"[tg_run] aragon.kn5: his ground kept {g['kept']} triangles ({g['over_apron_vertices']} "
+                    print(f"[tg_run] {HIS_GROUND_FILE}: his ground kept {g['kept']} triangles ({g['over_apron_vertices']} "
                           f"vertices over our apron), {g['cut']} cut where ours is drawn", file=sys.stderr)
             if BOARD_GAP_M > 0:
                 bs = {"moved_components": 0}
@@ -456,15 +476,16 @@ PIT_CELL_M = 0.25
 # garage facade 1.1 m on its garage-side edge (Pit_Surface runs to 13.8 m from the pit AI line, the doors stand
 # at 12.7-13.4 m): the outer PIT_EDGE_M of the drawn pit lane does not count as pit lane.
 PIT_EDGE_M = float(os.environ.get("ARAGON_PIT_EDGE_M", "1.5"))
-WALL_KEEP_M = float(os.environ.get("ARAGON_WALL_KEEP_M", "0.6"))   # Fenryr's pit wall footprint, dilated: kept
-PIT_WALL_MATS = {"concwall"}
+WALL_KEEP_M = float(os.environ.get("ARAGON_WALL_KEEP_M", "0"))   # Road America: his pit wall leaves the import (EA_BARRIERS)   # Fenryr's pit wall footprint, dilated: kept
+PIT_WALL_MATS = {"WALLS"}
+PIT_WALL_FILE = "lilski_road_america.kn5"
 # 0.37: Fenryr's podium balcony (the floor MI_ara_paddock_wall_01, its front lip MI_ara_paddock_podium, its glass railing
 # MI_ara_paddock_fences) overhangs the pit apron 3.3 m up, under OVERHEAD_M: the keep-out dropped its outer half (876 +
 # 28 + 6 triangles), so the game's floor ended 1.75 m in front of the podium and the drivers stepped off it in the
 # champagne spray (the user's 0.36 drive).  KMT measured the celebration using 4.5 m in front (podiumbase CUT_Z); his
 # balcony runs to his railing at 3.75 m and his lip to 3.97 m.  Kept: a triangle with every corner inside the balcony's
 # box about the podium (BALCONY_F along its front, BALCONY_A across, all corners at or above BALCONY_Y).  Nothing else.
-PODIUM_XZ, PODIUM_FRONT = (498.65, 272.86), (0.64, -0.77)    # EA's podium placement on his deck (functional.py)
+PODIUM_XZ, PODIUM_FRONT = (1e6, 1e6), (1.0, 0.0)    # Road America: no balcony podium (Aragón's deck kept nothing here)
 BALCONY_F, BALCONY_A, BALCONY_Y = (-2.0, 4.1), 8.5, 17.0
 KEEPOUT_SALT = 7 * 10**18 + 1000 + int(OVERHEAD_M * 10) + 100000 * int(PIT_EDGE_M * 10) + 10**10 * int(round(WALL_KEEP_M * 10)) + 10**8 * int(round(BOARD_GAP_M * 100))    # acprops' stage-cache salt: a changed keepout re-imports
 
@@ -507,10 +528,10 @@ def _install_keepout():
             # follows it (pit_wall_follow_ac.py), so what stands on its footprint (+ WALL_KEEP_M) is kept.
             self.wall_lo, self.wall_mask = None, None
             fn = Path(os.environ.get("ARAGON_FN", Path(__file__).resolve().parents[3] / "third_party_private/ra_ac"))
-            if (fn / "aragon.kn5").exists() and WALL_KEEP_M > 0:
+            if (fn / PIT_WALL_FILE).exists() and WALL_KEEP_M > 0:
                 from acformats import kn5 as K
                 from scipy.ndimage import binary_dilation
-                k = K.read(str(fn / "aragon.kn5"), load_textures=False)
+                k = K.read(str(fn / PIT_WALL_FILE), load_textures=False)
                 W = [n.verts["pos"].astype(float)[n.indices.reshape(-1, 3)] for n, _ in k.world_meshes()
                      if n.verts is not None and k.materials[n.material].name in PIT_WALL_MATS]
                 if W:

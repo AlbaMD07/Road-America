@@ -1,9 +1,9 @@
-"""Ship the package under the stock code texas_nat: move what the game finds through the track row's fileName.
+"""Ship the package under its own code road_america: move what the game finds through the track row's fileName.
 
     python tools/roadam/shipcode.py <pkg dir (roadame.erp, manifest.json, ui/)> <out dir> [ship code] [version]
 
 KMT renamed its whole package byte for byte (kuwaitpkg.recode: kuwaitc -> imola24, both 7 letters).  Aragón is
-built as `roadame` (7, like the donor bahrain) and ships as `texas_nat` (11), so a byte rename can't work.  It
+built as `roadame` (7, like the donor bahrain) and ships as `road_america` (12), so a byte rename can't work.  It
 follows Autopolis's split instead (kuwaitpkg.route4, the layout that loads): the content keeps its build name,
 and only what the game reaches through tracks/[FILENAME]/ goes under the ship code:
 
@@ -89,7 +89,7 @@ def main(argv) -> int:
     src, dst = Path(argv[1]), Path(argv[2])
     man = json.loads((src / "manifest.json").read_text())
     b = man["track_code"]
-    s = argv[3] if len(argv) > 3 else "texas_nat"
+    s = argv[3] if len(argv) > 3 else "road_america"
     version = argv[4] if len(argv) > 4 else man.get("version")
     e = Erp.read(src / f"{b}.erp")
     out, rep = [], {"renamed": 0, "worlds": 0, "world_strings": 0, "views": 0}

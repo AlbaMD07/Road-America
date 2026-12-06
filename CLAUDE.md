@@ -15,16 +15,21 @@ the method of Dubai-Autodrome and MotorLand Aragón. The sibling repositories ar
   KMT's `LESSONS_LEARNED.md` / `LESSONS_COMMUNITY_TRACKS.md` and Delhi's `LESSONS_CHECKLIST.md` are read before every
   build. **When lessons conflict, the most recent wins, or the one with evidence** (the user, 5 Dec 2026). A finding
   counts only if it agrees with EA's stock tracks and files, or rests on a measurement or an in-game drive.
-- **Ship code: `texas_nat`** (EA's dormant US slot: one dataset, no weekend, no other addon on it in the user's
-  database of 17 Nov; `data/code_survey.json`). Build code `roadame` (7 letters = `bahrain`, KMT's builder renames
-  byte for byte); `tools/roadam/shipcode.py` moves the code-bound resources to `texas_nat`, as Aragón's `aragonm` ->
-  `paul_ricard`. Taken: `imola24` KMT, `miami24` Dubai, `paul_ricard` Aragón, `melbourne24` Mugello,
-  `imola_prototype` Istanbul, `suzuka24` Autopolis, `bahrain24` Sepang, `portimao` / `sochi` KMT's kits, `delhi` Delhi.
+- **Ship code: `road_america`, its own code** (the user, 6 Dec 2026: "I want its own code"), as Delhi's `delhi`. A
+  deliberate exception to KMT lesson 1 (a new code crashed career weekends): the risk is known and accepted; if a career
+  weekend crashes, the code is the first suspect and the fallback is a free stock code checked against the user's
+  database (`texas_nat` was: `data/code_survey.json`). Being new, every database row is cloned from the copy slot
+  (`bahrain`), so every inherited value is set from Road America's own data. Build code `roadame` (7 letters =
+  `bahrain`, KMT's builder renames byte for byte); `tools/roadam/shipcode.py` moves the code-bound resources to
+  `road_america`. Codes the user's other tracks hold: `imola24` KMT, `miami24` Dubai, `paul_ricard` Aragón,
+  `melbourne24` Mugello, `imola_prototype` Istanbul, `suzuka24` Autopolis, `bahrain24` Sepang, `portimao` / `sochi`,
+  `delhi`.
+- **A private build, for the user's own use only** (the user, 6 Dec 2026): `*_PRIVATE.zip`, never published.
+- **Race distance: at most 305 km** (the user, 6 Dec): 46 laps of the official 6.515 km (299.7 km).
 - **Deliverables:** the Swofty addon only, with Road America's own names (Road America, Road America Grand Prix,
   Elkhart Lake, United States, RAM). EGO only on request.
 - **Third-party source.** LilSki's files and everything made from them stay out of git and out of public builds:
-  builds are private (`*_PRIVATE.zip`) until LilSki's permission is recorded here, or a clean-room build (Dubai's
-  `docs/CLEAN_ROOM.md`) replaces every one of his assets. Only scripts, measurements and docs are committed. The
+  builds are private (`*_PRIVATE.zip`). Only scripts, measurements and docs are committed. The
   source is in `third_party_private/` (git-ignored); its sha256 is in `data/source.json`.
 - **Colours: never desaturate.** Keep the track's colours (kerbs, run-off paint, edge bands, logos, seats) as vivid as
   the source, or brighter.
@@ -49,8 +54,8 @@ the method of Dubai-Autodrome and MotorLand Aragón. The sibling repositories ar
   1–3); `difficulty_ratio` is left alone.
 - ERS: race harvest cap 1.42 MJ/km (9.14 MJ on the 6.439 km AI lap); qualifying at the net-zero rule's cap.
 - Every Swofty op and override value is a string; every track value also goes in as a `db.set` (Dubai 114).
-- **Inherited values:** every value `texas_nat`'s row or the copy slot brings is set from Road America's own data or
-  kept with a reason: weather (Wisconsin summer), crowd colours (USA), date, grid side, pit loss, trivia.
+- **Inherited values:** every value the copy slot (`bahrain`) brings is set from Road America's own data or
+  kept with a reason (the copy slot is Bahrain): weather (Wisconsin summer), crowd colours (USA), date, grid side, pit loss, trivia.
 - The shipped collision stays at or under 1,000 cells (the game reads ~1,024; KMT H41).
 - **Every lesson learned is documented** in `docs/LESSONS_RA.md`, in the same commit as its fix.
 - Every shipped build: its sha256 recorded in the repo, and its base track file kept. Never delete the user's source

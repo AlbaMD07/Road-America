@@ -7,7 +7,7 @@ so the two showed through each other in blobs whatever the offset (the ragged pa
 sand, sandbrd: the ground the terrain stage keeps), so his ground shows with its own edges and ours fills only
 where he has none.  The drawn OBJ only (work/ra_v1_drawn, visual): the collision keeps its apron.
 
-    python apron_clip.py <drawn visual OBJ (in place)> <fn_aragon dir> [report.json]
+    python apron_clip.py <drawn visual OBJ (in place)> <LilSki's track dir> [report.json]
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ from shapely.geometry import Polygon
 
 from acformats import kn5
 
-HIS = {"grass_ext", "grass_mult", "sand", "sandbrd"}
+HIS = {"LAND1", "GRASSInside", "GRASSOutside", "GRASSTALL", "GRASSTALLOUT", "OUTERLAND", "SANDTRAP"}   # LilSki's land.kn5 ground
 SEAL_M = 0.0           # 0.42: was 0.3 (closed the hairlines between his triangles): it also clipped our ground under real gaps in his mesh, holes to the backstop; ours shows there now (his colour since 0.38)
 MIN_PIECE_M2 = 0.5     # apron slivers smaller than this go
 BACKSTOP_M = 1.5       # 0.34: what the clip removes stays, this far down (the user's 0.32 / 0.33 photos: see-through
@@ -37,7 +37,7 @@ def his_footprint(fn: Path, gd: Path | None = None, obj: Path | None = None):
     the triangles the terrain stage cuts because their centre lies over our drawn ground (tg_run._cut_his_ground, the
     same test on the same OBJ): his triangles are large (median 10 m), so one with its centre over our run-off took
     the ground beyond our run-off with it, where ours was clipped: the holes to the backstop."""
-    k = kn5.read(fn / "aragon.kn5", load_textures=False)
+    k = kn5.read(fn / "land.kn5", load_textures=False)
     ko = None
     if gd is not None and (gd / "centerline.csv").exists():
         sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "vendor/kuwait-f1-mod/tools/terraingen"))

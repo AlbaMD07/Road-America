@@ -6,7 +6,7 @@ Fenryr's walls and the trackgen walls the barriers stage keeps), so every wall a
 drawn is missing a wall (the audit's 201 rays of "ours in front of his", Dubai lesson 58's invisible walls).  Per
 side, per metre of lap, the first wall out from the edge (within FIRST_M) is a line point; runs split at gaps.
 On each line, Bahrain's own pieces as Bahrain lays them (4 m, local x along, +z to the track, origin on the front
-face): tyre stacks (core_barr_physical_tyres_a_main_01) where Fenryr had tyre walls, impact barrier 1 m behind;
+face): tyre stacks (core_barr_physical_tyres_a_main_01) where LilSki (Road America) / Fenryr had tyre walls, impact barrier 1 m behind;
 elsewhere the impact barrier (EA has no guardrail: Bahrain is concrete), and within FENCE_M of the edge a debris
 fence behind it.  The pit wall: core_barr_pitwall_b_main_02 on the collision's pit wall, its lane face on it.
 Pieces stand on the collision's ground.  Into a new barriers_static layer (Bahrain's prototype), loaded by the common
@@ -48,7 +48,7 @@ T = f"eaid://environment_package/tracks/{CODE}/wep/"
 LAYER = "barriers_static"
 IMPACT, DEBRIS, PITWALL, TYRES = ("core_barr_impact_a_main_01", "core_barr_debris_b_main_01",
                                   "core_barr_pitwall_b_main_02", "core_barr_physical_tyres_a_main_01")
-TYRE_MATS = ("tyrewall", "tyres")
+TYRE_MATS = {"TIRES", "TIRES.ORANGE", "WALLTIRES", "TIREWALL"}   # Road America: LilSki's tyre walls (lilski_road_america.kn5)
 
 
 def proto(layer_file, model, template="RenderModel"):
@@ -175,7 +175,7 @@ def main(pkg, gd, trn, obj, fn, out):
 
     from acformats import kn5
     tyre = []
-    for f in ("aragon.kn5", "gp.kn5"):
+    for f in ("lilski_road_america.kn5",):
         k = kn5.read(str(Path(fn) / f), load_textures=False)
         for n, M in k.world_meshes():
             if n.verts is not None and k.materials[n.material].name in TYRE_MATS:

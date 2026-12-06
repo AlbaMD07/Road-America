@@ -25,11 +25,14 @@ from pathlib import Path
 import numpy as np
 import yaml
 
+# Road America (lesson 10): LilSki's pit wall face is 3.5-4.2 m (median 3.8) from his line along the garages (pit s
+# 838-1,008), so a stand's front (face - 2.17) stood 1.6 m from the line; Bahrain's stands are 4.0 m from the fast
+# lane's centre: the line moves 2.5 m (stands 4.1 m), over his boxes and the garages (pit s 800-1,050, 40 m ramps)
 SHIFT_M = 2.5
-A0, A1, B0, B1 = 290.0, 330.0, 645.0, 685.0     # pit s: ramp in, full shift, ramp out
+A0, A1, B0, B1 = 760.0, 800.0, 1050.0, 1090.0   # pit s: ramp in, full shift, ramp out
 LINE_FROM_FACE_M = 2.5
-E0, E1, E2, E3 = 740.0, 770.0, 870.0, 905.0        # 0.53: pit s of the exit's centring: ramp in, full, ramp out
-EXIT_MAX_M = 1.6
+E0, E1, E2, E3 = 740.0, 770.0, 870.0, 905.0        # Aragón 0.53's exit centring: off at Road America (no evidence)
+EXIT_MAX_M = 0.0
 EXIT_SMOOTH_M = 21.0
 INSET_M = 0.15                                   # trackgen pit.line_inset_m default
 

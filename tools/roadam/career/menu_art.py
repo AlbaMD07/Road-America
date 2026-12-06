@@ -38,7 +38,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[3]
 FN = ROOT / "third_party_private/ra_ac"
 GD = ROOT / "work/ra_v1/gamedata"
-TRACK = json.loads((ROOT / "tracks/texas_nat/track.json").read_text())
+TRACK = json.loads((ROOT / "tracks/road_america/track.json").read_text())
 FONT_DIR = Path("/usr/share/fonts/opentype/inter")
 # 0.46 (the user, 19 Nov: "I prefer beautiful pictures", not the turn-number map): the user's own three pictures,
 # private like Fenryr's (third_party_private/photos/loading; sha256 in builds/0.46/NOTES.md)
@@ -140,7 +140,7 @@ def layout(w: int, h: int) -> Image.Image:
     c = q[0]
     d.rectangle([c[0] - 10 * ss, c[1] - 10 * ss, c[0] + 10 * ss, c[1] + 10 * ss], fill=ARAGON_RED)
     cen = q.mean(0)
-    for r in csv.DictReader(open(ROOT / "tracks/texas_nat/corners_official.csv")):
+    for r in csv.DictReader(open(ROOT / "tracks/road_america/corners_official.csv")):
         a = float(r["apex_s"])
         j = int(np.searchsorted(s, a)) % len(q)
         m = (q[j - 25] + q[(j + 25) % len(q)]) / 2       # chord midpoint: inside the bend

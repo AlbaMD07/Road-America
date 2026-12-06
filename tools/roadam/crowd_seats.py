@@ -1,4 +1,6 @@
-"""EA's crowd in Fenryr's stands (step 3, "are the stands full and alive?"; Dubai lessons 41, 68; the audit's 679 people
+"""Road America: EA's crowd in LilSki's bleachers (RoadAM_bleachers).  Aragón's text follows.
+
+EA's crowd in Fenryr's stands (step 3, "are the stands full and alive?"; Dubai lessons 41, 68; the audit's 679 people
 against Bahrain's 34,538).
 
 His model has no crowd cards (Dubai's eacrowd.py turns AC cards into EA members): the stands are tier geometry with
@@ -31,7 +33,7 @@ from kuwaitpkg.assemble import pkg_bytes_fresh
 from kuwaitpkg.pkgfmt import Pkg, get_path
 from kuwaitpkg.stockbundle import _POOL, Pool, bundle
 
-SEAT_KEYS = ("seats", "grandstandhill")
+SEAT_KEYS = ("bleachers",)      # Road America: LilSki's RoadAM_bleachers (aluminium bleachers; Aragón: seats, grandstandhill)
 SEAT_M, ROW_M, EDGE_M = 0.55, 0.85, 0.3
 HIP_M, OCCUPANCY = 0.92, 0.9
 ZONE_M, ZID0, ZONE_MAX = 12.0, 5000000, 120

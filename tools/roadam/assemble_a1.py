@@ -1,4 +1,4 @@
-"""Run KMT's `kuwaitpkg assemble` on Aragón's inputs (tracks/texas_nat/assemble_a1.json).
+"""Run KMT's `kuwaitpkg assemble` on Aragón's inputs (tracks/road_america/assemble_a1.json).
 
     . tools/roadam/env.sh && $PY tools/roadam/assemble_a1.py <out dir>
 
@@ -43,7 +43,7 @@ def main(argv):
     out = Path(argv[1]).resolve()
     patched_bakes_gen()
     from kuwaitpkg import assemble as asm
-    rep = asm.assemble(out, str(ROOT / "tracks/texas_nat/assemble_a1.json"),
+    rep = asm.assemble(out, str(ROOT / "tracks/road_america/assemble_a1.json"),
                        str(ROOT / "work/a1/collision/roadame_terrain.trn"), None, KMT)
     keys = ("zip", "zip_bytes", "erp_bytes", "resources", "collision", "origins", "validation")
     print(json.dumps({k: rep.get(k) for k in keys}, indent=1, default=str)[:6000])

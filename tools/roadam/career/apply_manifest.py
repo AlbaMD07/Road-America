@@ -1,4 +1,4 @@
-"""Put Aragón's activation values (tracks/texas_nat/manifest_aragon.json) into a package's manifest.json.
+"""Put Aragón's activation values (tracks/road_america/manifest_aragon.json) into a package's manifest.json.
 
     . tools/roadam/env.sh && $PY tools/roadam/career/apply_manifest.py <pkg dir> [<values json>] [--db <gamedatabases copy>] [--check]
 
@@ -46,7 +46,7 @@ def main(argv) -> int:
     db = argv[argv.index("--db") + 1] if "--db" in argv else None
     args = [x for x in argv if not x.startswith("--") and x != db]
     pkg = Path(args[0])
-    vals = json.loads(Path(args[1] if len(args) > 1 else ROOT / "tracks/texas_nat/manifest_aragon.json").read_text())
+    vals = json.loads(Path(args[1] if len(args) > 1 else ROOT / "tracks/road_america/manifest_aragon.json").read_text())
     man = json.loads((pkg / "manifest.json").read_text())
     new = apply(man, vals)
     from kuwaitpkg.manifest import validate_manifest

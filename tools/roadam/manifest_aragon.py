@@ -44,7 +44,7 @@ def laps(km: float) -> int:
 def main(argv) -> int:
     pk = Path(argv[1])
     gd = Path(argv[2]) if len(argv) > 2 else ROOT / "work/ra_v1/gamedata"
-    tj = json.loads((ROOT / "tracks/texas_nat/track.json").read_text())
+    tj = json.loads((ROOT / "tracks/road_america/track.json").read_text())
     m = json.loads((pk / "manifest.json").read_text())
     a = m["activation"]
     m["track_name"] = tj["name"].replace("ó", "o")

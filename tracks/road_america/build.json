@@ -21,7 +21,7 @@
    "acronym_name": "RAM"
   },
   "stats": {
-   "num_laps": "47",
+   "num_laps": "46",
    "corners": "14",
    "circuit_length": "6.515 km",
    "lap_record": "-",
@@ -29,7 +29,7 @@
   }
  },
  "colours": {
-  "_note": "PROVISIONAL: Aragón's values until LilSki's kerb and edge textures are sampled (never desaturate).",
+  "_note": "Kerbs sampled from LilSki's curbs.dds (6 Dec): red / yellow plates, a colour change every 2.4 m (UV 0.070/m, 12 plates per 14.2 m tile). His weathered median red (140,65,57), yellow (167,132,66); ours the same hues, brighter (never desaturate). kerb_blocks per 1 m of colourfix's 4 m repeat: 2 m red, 2 m yellow. He has no painted edge band (edge_band and kerb_green unused: colourfix's edge-band step is skipped).",
   "kerb_red": [
    230,
    95,
@@ -52,8 +52,8 @@
   ],
   "kerb_blocks": [
    "kerb_red",
-   "kerb_yellow",
    "kerb_red",
+   "kerb_yellow",
    "kerb_yellow"
   ],
   "edge_band": [
@@ -68,6 +68,6 @@
   ]
  },
  "objects": {},
- "ship_code": "texas_nat",
- "_doc": "Build-time config: KMT's tools rename the donor byte for byte, so the package is built under the 7-letter internal name roadame (= len('bahrain')); tools/roadam/shipcode.py then moves the code-bound resources (worlds, probes, per-team AI, crowd, UI) to the ship code texas_nat (EA's dormant US slot, free in the user's database, 17 Nov copy)."
+ "ship_code": "road_america",
+ "_doc": "Build-time config: KMT's tools rename the donor byte for byte, so the package is built under the 7-letter internal name roadame (= len('bahrain')); tools/roadam/shipcode.py then moves the code-bound resources (worlds, probes, per-team AI, crowd, UI) to the ship code road_america (its own code: the user, 6 Dec 2026)."
 }

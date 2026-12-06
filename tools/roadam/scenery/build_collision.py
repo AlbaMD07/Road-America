@@ -63,12 +63,12 @@ if os.environ.get("ARAGON_GRIP_POLY"):
     _H = {}
 
     def _his_height(xz):
-        """Top of Fenryr's physics ground (ASPH, OUT, GRASS, SAND, ...) under each point, on a 1 m lattice."""
+        """Top of LilSki's physics ground (ROAD, OUT, GRASS, SAND, ...) under each point, on a 1 m lattice."""
         if "H" not in _H:
             import re
             from acformats import kn5
-            ac = re.compile(r"^\d*(ASPH|CURBS|GREEN|GRASS|SAND|OUT|KERBS|PITS|GRILLES)")
-            k = kn5.read(os.environ.get("ARAGON_FN", str(Path(__file__).resolve().parents[3] / "third_party_private/ra_ac")) + "/physics.kn5", load_textures=False)
+            ac = re.compile(r"^\d*(ROAD|GRASS|SAND|OUT|KERB|PITS)")            # Road America: LilSki's phy.kn5 keys
+            k = kn5.read(os.environ.get("ARAGON_FN", str(Path(__file__).resolve().parents[3] / "third_party_private/ra_ac")) + "/phy.kn5", load_textures=False)
             T = np.concatenate([n.verts["pos"].astype(float)[n.indices.reshape(-1, 3)] for n, _ in k.world_meshes()
                                 if n.verts is not None and ac.match(n.name)])
             sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "visual"))

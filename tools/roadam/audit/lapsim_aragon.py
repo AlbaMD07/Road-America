@@ -1,5 +1,5 @@
 """Dubai's lapsim.simulate (EA's 2026 car tables on the AI line; a human braking at 85% of the table) on Aragón, read at
-Aragón's own turns (tracks/texas_nat/corners_official.csv): Dubai's lapsim reads its turn table from a fixed path, so
+Aragón's own turns (tracks/road_america/corners_official.csv): Dubai's lapsim reads its turn table from a fixed path, so
 only its speed traces (lapsim.LAST) are used.  Per turn: the human's speed drop into it, so a corner where a fast human
 lifts or brakes (Dubai lesson 64: it needs a brake line) shows.
     python lapsim_aragon.py <package dir> <gamedata> <out json>"""
@@ -25,7 +25,7 @@ def main(pkg, gd, out):
     lap, vh = lap[o], vh[o]
     L = float(lap.max())
     rows = []
-    turns = list(csv.DictReader(open(ROOT / "tracks/texas_nat/corners_official.csv")))
+    turns = list(csv.DictReader(open(ROOT / "tracks/road_america/corners_official.csv")))
     for i, t in enumerate(turns):
         a = float(t["apex_s"])
         prev = float(turns[i - 1]["apex_s"])                       # the approach: from the previous turn's apex

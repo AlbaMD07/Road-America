@@ -19,7 +19,9 @@ from pathlib import Path
 
 import numpy as np
 
-HUT_MATERIAL = "ac_aragon_marshall_box"
+HUT_MATERIAL = "RoadAM_objects6"     # Road America: LilSki's huts share their material with his signs, so the huts
+HUT_NODES = "Marshal_hut"            # are found by node name in objects.kn5 and their triangles taken from the terrain
+AC_DIR = Path(__file__).resolve().parents[2] / "third_party_private" / "ra_ac"
 HUT_CLEAR_M = 30.0
 OUT_MAX_M = 4.0
 HUT_KEEP_M = 2.2                    # his hut is 2.3 m square (half diagonal 1.6 m): every piece and marshal clear of it
@@ -41,8 +43,20 @@ def huts(terrain_erp: Path) -> np.ndarray:
     m = mesh_from_erp(e, name.split(".idf")[0])
     i = next(k for k in range(len(m.res.materials)) if m.res.material_short(k) == HUT_MATERIAL)
     c = m.stream_group(i)["position"][:, :3][m.material_triangles(i)].astype(float).mean(1)
-    lab = fcluster(linkage(c[:, [0, 2]], "single"), t=3.0, criterion="distance")
-    return np.array([c[lab == k].mean(0) for k in np.unique(lab)])
+    from acformats import kn5
+    from scipy.spatial import cKDTree
+    k5 = kn5.read(str(AC_DIR / "objects.kn5"), load_textures=False)
+    hx = []
+    for n, M in k5.world_meshes():
+        if n.verts is not None and n.name.startswith(HUT_NODES):
+            v = (np.c_[n.verts["pos"].astype(float), np.ones(len(n.verts))] @ M)[:, :3]
+            hx.append(v.mean(0)[[0, 2]])
+    hx = np.array(hx)
+    lab = fcluster(linkage(hx, "single"), t=3.0, criterion="distance")
+    hx = np.array([hx[lab == k].mean(0) for k in np.unique(lab)])
+    d, j = cKDTree(hx).query(c[:, [0, 2]])
+    c, j = c[d < 3.0], j[d < 3.0]                       # his hut's triangles, as the terrain stood them
+    return np.array([c[j == k].mean(0) for k in np.unique(j)])
 
 
 def kit(T, P):

@@ -7,7 +7,7 @@
 | sha256 | `d8746eb18f71b6a6e4b1aad6ac967a869eae59166f75dd0f2971f4bbdce3e115` |
 | Track | `lilski_road_america` 1.0, LilSki, 2019-2020 (ui_track.json: version 1.0, year 2019; kn5 dated May-Aug 2020) |
 | Layout | one: Road America, 6,515 m (ui_track.json), clockwise, 43 pit boxes, width "9m-12m" |
-| Location | ui_track.json: 43°48′54″ N, "87°60′42″" W (= 88°00′42″ W), ~2 km north-west of the circuit. The circuit is at about 43.798 N, 87.989 W (`tracks/texas_nat/build.json`) |
+| Location | ui_track.json: 43°48′54″ N, "87°60′42″" W (= 88°00′42″ W), ~2 km north-west of the circuit. The circuit is at about 43.798 N, 87.989 W (`tracks/road_america/build.json`) |
 | Licence | **none in the archive** (no readme or licence file). Treated as private: personal use only until LilSki's permission is recorded |
 
 **Private use only.** These are LilSki's files. They stay out of git (`.gitignore`), and anything built from them

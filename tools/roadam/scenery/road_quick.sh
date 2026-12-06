@@ -9,7 +9,7 @@ export ARAGON_TEST_MAX_CELLS=1100
 R="$PWD"; mkdir -p "$1"; OUT="$(cd "$1" && pwd)"; PKG="${2:-$R/work/a1/h_0.27/prune/package}"
 . tools/roadam/env.sh
 K="$PY $R/tools/roadam/kmt_run.py"
-cp "${ARAGON_YAML:-tracks/texas_nat/trackgen/roadamerica.yaml}" work/inputs_v1/roadamerica.yaml     # ARAGON_YAML: a variant to test
+cp "${ARAGON_YAML:-tracks/road_america/trackgen/roadamerica.yaml}" work/inputs_v1/roadamerica.yaml     # ARAGON_YAML: a variant to test
 ( cd vendor/kuwait-f1-mod/tools/package && $K trackgen.cli build --centerline "$R/work/inputs_v1/centerline.csv" \
     --config "$R/work/inputs_v1/roadamerica.yaml" --out "$OUT/tg" > "$OUT/trackgen.log" 2>&1 )
 $PY tools/roadam/scenery/splice_road.py "$R/work/a1/collision/walls/hybrid_collision.obj" \
@@ -20,5 +20,5 @@ grep -E '"cells"|FAILED' "$OUT/collision.log"
 [ -f "$OUT/roadame_terrain.trn" ] || exit 1
 ( cd vendor/kuwait-f1-mod/tools/package && $PY "$R/tools/roadam/scenery/lint_trn.py" "$PKG" "$R/work/ra_v1/gamedata" \
     "$OUT/roadame_terrain.trn" )
-TRACK_JSON="$R/tracks/texas_nat/track.json" $PY tools/roadam/qa/wheel_jolts.py "$R/work/a1/h_0.26/ship/texas_nat.erp@$OUT/roadame_terrain.trn" \
+TRACK_JSON="$R/tracks/road_america/track.json" $PY tools/roadam/qa/wheel_jolts.py "$R/work/a1/h_0.26/ship/road_america.erp@$OUT/roadame_terrain.trn" \
     --at 4300-4650 | head -3

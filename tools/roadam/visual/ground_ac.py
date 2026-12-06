@@ -1,7 +1,7 @@
 """Our off-road ground onto Fenryr's: trackgen's terrain, run-off, barriers and signs moved by a smooth field
 (his ground - ours), in the visual and the collision OBJ alike, before anything is built on them (0.24).
 
-    python tools/roadam/visual/ground_ac.py <trackgen out dir> <fn_aragon dir> [report.json]
+    python tools/roadam/visual/ground_ac.py <trackgen out dir> <LilSki's track dir> [report.json]
 
 trackgen draws the ground beyond the road as its own model (a run-off drop and slope).  Fenryr's is the real
 landform: inside the circuit ours was a median 0.4 m lower (5 %: > 1.3 m), and in the cuttings and embankments
@@ -34,8 +34,12 @@ from scipy.spatial import cKDTree
 STEP, SIGMA = 2.0, 4.0
 RAMP0, RAMP1 = 1.0, 8.0
 NEAR_M, FAR_M = 25.0, 40.0          # 0.25: his visible ground blends in past NEAR_M (lint's 25 m band)
-AC_GROUND = re.compile(r"^\d*(ASPH|CURBS|GREEN|GRASS|SAND|OUT|KERBS|PITS|GRILLES)")
-AC_VISUAL_GROUND = {"grass_ext", "grass_mult", "sand", "sandbrd"}
+# Road America (LilSki): physics keys of phy.kn5 (ROAD, GRASS, SAND, OUT, PITS, KERB) and land.kn5 (CURB); his
+# visible ground is land.kn5's ground materials (lesson 8)
+AC_GROUND = re.compile(r"^\d*(ROAD|CURB|GRASS|SAND|OUT|KERB|PITS)")
+AC_PHYSICS_FILES = ("phy.kn5", "land.kn5")
+AC_VISUAL_FILE = "land.kn5"
+AC_VISUAL_GROUND = {"LAND1", "GRASSInside", "GRASSOutside", "GRASSTALL", "GRASSTALLOUT", "OUTERLAND", "SANDTRAP"}
 FIXED = {"Road_Surface", "Road_Lines", "Kerbs", "Pit_Surface", "Pit_Lines", "Pit_Wall", "Pit_Paddock", "Pit_BoxMarks",
          "Marking_Grid", "Marking_OvertakeLines", "Marking_StartFinish",
          "COL_Road", "COL_Kerb", "COL_Pit", "COL_PitWall"}
@@ -85,24 +89,25 @@ def main(argv):
         if not bak.exists():
             shutil.copy2(p, bak)
     from acformats import kn5
-    k = kn5.read(str(fn / "physics.kn5"), load_textures=False)
     his = []
-    for node, _m in k.world_meshes():
-        if node.verts is not None and AC_GROUND.match(node.name):
-            v = np.asarray(node.verts["pos"], float)              # AC frame == game frame (identity alignment)
-            his.append(v[np.asarray(node.indices).reshape(-1, 3)])
+    for pf in AC_PHYSICS_FILES:
+        k = kn5.read(str(fn / pf), load_textures=False)
+        for node, M in k.world_meshes():
+            if node.verts is not None and len(node.indices) and AC_GROUND.match(node.name):
+                v = np.c_[np.asarray(node.verts["pos"], float), np.ones(len(node.verts))] @ M   # AC frame == game frame
+                his.append(v[np.asarray(node.indices).reshape(-1, 3)][:, :, :3])
     # his visible ground as well (0.25): the physics ground covers the run-off only; his hills, embankments and
     # cuttings beyond it (grass_ext, his soil) are visual only, so the fit stopped there and 2,318 of his trees
     # stood 4.5 m (median; up to 17.9) over our ground (the user's 0.24 photos)
     # His visible ground counts only where his physics ground is absent: over the run-off it lies up to metres
     # above the physics there (a first 0.25 build took the higher of the two and lint found steps of 0.5 m and a
     # hole on our asphalt run-off 15-25 m out), and inside the physics area 0.24's fit is the proven one.
-    kv = kn5.read(str(fn / "aragon.kn5"), load_textures=False)
+    kv = kn5.read(str(fn / AC_VISUAL_FILE), load_textures=False)
     vis_g = []
-    for node, _m in kv.world_meshes():
+    for node, M in kv.world_meshes():
         if node.verts is not None and len(node.indices) and kv.materials[node.material].name in AC_VISUAL_GROUND:
-            v = np.asarray(node.verts["pos"], float)
-            vis_g.append(v[np.asarray(node.indices).reshape(-1, 3)])
+            v = np.c_[np.asarray(node.verts["pos"], float), np.ones(len(node.verts))] @ M
+            vis_g.append(v[np.asarray(node.indices).reshape(-1, 3)][:, :, :3])
     his = np.concatenate(his)
     vis_g = np.concatenate(vis_g)
     _, CV, _, CF = read_obj(col.with_suffix(".tg.obj"))

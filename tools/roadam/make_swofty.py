@@ -20,7 +20,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-TJ = Path(os.environ.get("TRACK_JSON") or ROOT / "tracks/texas_nat/track.json")
+TJ = Path(os.environ.get("TRACK_JSON") or ROOT / "tracks/road_america/track.json")
 CFG = json.loads(TJ.read_text())
 CODE = CFG["code"]
 KEY = "lng_track_aragon_"

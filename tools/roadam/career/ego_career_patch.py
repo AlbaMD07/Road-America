@@ -6,7 +6,7 @@ from the track's files, not from constants.
                                [--career <career.json>] [--no-calendar]
     python ego_career_patch.py --check <.bin> [--slot <venue> | --no-calendar]          (read only)
 
-  --track    track.json (default: tracks/texas_nat/track.json, or track.json beside this script in a kit):
+  --track    track.json (default: tracks/road_america/track.json, or track.json beside this script in a kit):
              `code` is the code to patch, `donor.code` / package.json `copy_slot` the row it is cloned from
   --career   career.json (default: beside track.json, or beside this script): {table path hash: {field: value}},
              written by tools/roadam/career/aragon_values.py; the same file feeds the Swofty addon's db.set
@@ -56,7 +56,7 @@ def _first(*paths):
 
 
 ARGV = sys.argv[1:]
-TRACK_JSON = _first(_arg(ARGV, "--track"), HERE / "track.json", _REPO / "tracks/texas_nat/track.json")
+TRACK_JSON = _first(_arg(ARGV, "--track"), HERE / "track.json", _REPO / "tracks/road_america/track.json")
 _T = json.loads(TRACK_JSON.read_text())
 _P = json.loads(_first(TRACK_JSON.parent / "package.json", HERE / "package.json").read_text()) \
     if _first(TRACK_JSON.parent / "package.json", HERE / "package.json") else {}

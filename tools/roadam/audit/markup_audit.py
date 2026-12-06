@@ -19,7 +19,7 @@ def main(pkg, gd, out):
     res = Erp.read(Path(pkg) / f"{CODE}.erp").resources
     tm = bxml.parse(next(r for r in res if r.type == "TM").fragments[0].data())
     L = float(list(csv.DictReader(open(Path(gd) / "centerline.csv")))[-1]["s_m"])
-    turns = [(t["label"], float(t["apex_s"])) for t in csv.DictReader(open(ROOT / "tracks/texas_nat/corners_official.csv"))]
+    turns = [(t["label"], float(t["apex_s"])) for t in csv.DictReader(open(ROOT / "tracks/road_america/corners_official.csv"))]
     def near(s):
         lab, a = min(turns, key=lambda t: abs(((t[1] - s + L / 2) % L) - L / 2))
         return f"{lab} ({((s - a + L / 2) % L) - L / 2:+.0f} m)"

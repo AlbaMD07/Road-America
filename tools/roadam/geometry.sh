@@ -10,7 +10,7 @@ IN="$R/work/inputs_v1"
 $PY -I tools/roadam/prepare_inputs.py third_party_private/ra_ac "$IN" > work/prepare.log
 $PY -I tools/roadam/kerbs_ac.py "$IN" > work/kerbs_ac.log                   # LilSki's 31 kerb runs
 $PY -I tools/roadam/pit_wall_follow_ac.py third_party_private/ra_ac "$IN/pit_lane.csv" "$IN/pit_wall_follow.csv" > work/pitwall.log
-cp tracks/texas_nat/trackgen/roadamerica.yaml "$IN/"
+cp tracks/road_america/trackgen/roadamerica.yaml "$IN/"
 rm -rf "${R:?}/work/ra_v1"
 ( cd vendor/kuwait-f1-mod/tools/package && $PY "$R/tools/roadam/kmt_run.py" trackgen.cli build --centerline "$IN/centerline.csv" \
     --config "$IN/roadamerica.yaml" --out "$R/work/ra_v1" > "$R/work/trackgen.log" 2>&1 )

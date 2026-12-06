@@ -23,7 +23,8 @@ pit:
   side: right                   # Road America's pit lane is on the driver's right of the main straight
   centerline: pit_lane.csv      # the AC pit-lane AI line
   boxes: 11
-  box_range_m: [848.0, 998.0]   # EA's pitch (15 m) in the middle of LilSki's 43 boxes (pit s 745-1,102)
+  box_spacing_m: 15.0           # EA's pitch (KMT's default 18 m left 11 boxes 180 m long: "do not fit", compressed)
+  box_range_m: [838.0, 1008.0]  # the 11 at 15 m (150 m) + trackgen's 20 m margin, centred in LilSki's 43 boxes (pit s 745-1,102)
   wall_follow_csv: pit_wall_follow.csv   # LilSki's pit wall (VISWALL.074, tools/roadam/pit_wall_follow_ac.py)
   wall_thickness_m: 1.2         # his wall: lane face ~3.5-4.1 m, the track's road from ~5.1 m
   wall_from_s_m: 529.0          # where his wall starts and ends (pit s 529-1,129), as Aragón 0.41

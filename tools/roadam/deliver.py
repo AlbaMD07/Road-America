@@ -1,6 +1,6 @@
 """Deliver a shipped package: the Swofty addon (and, with --ego, the EGO zip), split at 400 MiB, each with its sha256.
 
-    python tools/roadam/deliver.py <shipped pkg dir (texas_nat.erp, manifest.json, ui/)> <out dir> <build name> <version> [--ego]
+    python tools/roadam/deliver.py <shipped pkg dir (road_america.erp, manifest.json, ui/)> <out dir> <build name> <version> [--ego]
 
 The user (15 Nov 2026, 0.27): "Swofty is enough so no need for ego zip" - the EGO zip is made only with --ego.
 
@@ -63,7 +63,7 @@ def main(argv) -> int:
     pkg, out, build, version = Path(argv[1]), Path(argv[2]), argv[3], argv[4]
     # gates before anything is written: the ship code, and no reference the rename (or anything else) broke
     man = json.loads((pkg / "manifest.json").read_text())
-    ship = json.loads((HERE.parents[1] / "tracks/texas_nat/track.json").read_text())["code"]
+    ship = json.loads((HERE.parents[1] / "tracks/road_america/track.json").read_text())["code"]
     if man.get("track_code") != ship or not (pkg / f"{ship}.erp").exists():
         raise SystemExit(f"not a shipped package: track_code {man.get('track_code')!r}, want {ship!r} (run shipcode.py)")
     from kuwaitpkg import refcheck
@@ -82,7 +82,7 @@ def main(argv) -> int:
         with zipfile.ZipFile(ego) as t:
             assert t.testzip() is None and "manifest.json" in t.namelist()
     import os
-    env = dict(os.environ, TRACK_JSON=str(HERE.parents[1] / "tracks/texas_nat/track.json"))   # the ship code's config
+    env = dict(os.environ, TRACK_JSON=str(HERE.parents[1] / "tracks/road_america/track.json"))   # the ship code's config
     subprocess.run([sys.executable, str(HERE / "make_swofty.py"), str(pkg), str(out), version], check=True, env=env)
     sw = out / f"MotorLand Aragon - {version}.swoftyaddon"
     rep = {"build": build, "version": version, "files": []}

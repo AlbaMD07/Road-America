@@ -22,7 +22,7 @@ LilSki's AC Road America 1.0 against the constitution's Phases 0-2. Everything h
 | Asphalt width | median 9.1 m (p5 8.9, p95 11.4) | as source | LilSki's "9m-12m" |
 | Timing | finish at the AC_TIME_0 gate; sectors at AC_TIME_1 (s 2,453) and AC_TIME_2 (s 4,609) | as source | PASS |
 | Grid | AC's 43 slots behind the finish line (pole 3.3 m back); trackgen's 22 from the line | 22 | PASS |
-| Corners | trackgen 16 (two front-straight kinks among them); official 14 (`tracks/texas_nat/corners_official.csv`, LilSki's section names) | the official turns | PASS (T2, T4 are flat kinks, R ~1 km; T10 = the Carousel's second apex, medium confidence) |
+| Corners | trackgen 16 (two front-straight kinks among them); official 14 (`tracks/road_america/corners_official.csv`, LilSki's section names) | the official turns | PASS (T2, T4 are flat kinks, R ~1 km; T10 = the Carousel's second apex, medium confidence) |
 | Kerbs | LilSki's 31 runs, 2,329 m, from his physics kerbs (`land.kn5` 01CURB*); drawn 1.5 m wide | AC kerbs ≤ 0.5 m median from ours | **PASS: 0.39 m median** (p90 0.84 m: his are 0.8 m wide, ours 1.5 m) |
 | Kerb profile | flat, 4 cm (his: median 7 mm over the road, p95 4.4 cm, no ridges) | as source | PASS (also the collision's cell budget, below) |
 | Pit lane | AC pit AI line, 1,654.6 m; it rides the race road for its first 310 m and after the merge. Separate pit road from track s 5,988 (entry) to 394 (exit, before T1); limiter pit s 390-1,161 | entry and exit where real | PASS (by the source; the user's eye in game) |

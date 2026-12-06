@@ -33,5 +33,5 @@ values replaced by Road America's measured ones, and moved to the "adapted" list
 | `racescenes` podium in `build_all.sh` | Fenryr's podium | LilSki's `victory_circle` (objects.kn5) |
 | `brakeboards` corners in `build_all.sh` | Aragón's T1, T5, T9, T13 | T1, T5, T8, T12 (Canada) and T14: the heavy stops (lapsim) |
 | `crowd_colours.py` row | `catalunya` | a US row (`texas` / `miami`) |
-| `career/*`, `make_swofty.py`, `manifest_aragon.py`, `pace/*` | Aragón's names, values, laps, ERS | Road America's (`tracks/texas_nat/build.json`) |
+| `career/*`, `make_swofty.py`, `manifest_aragon.py`, `pace/*` | Aragón's names, values, laps, ERS | Road America's (`tracks/road_america/build.json`) |
 | `dubai/*` | copies of Dubai's tools as of Aragón 0.55 | re-copy from Dubai's latest before use (community lesson 16) |
