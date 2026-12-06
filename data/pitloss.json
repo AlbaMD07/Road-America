@@ -1,13 +1,13 @@
 {
  "aragon_geometry": {
   "pit_length_m": 1654.832,
-  "limiter_m": 770.4,
+  "limiter_m": 720.7,
   "track_m": 845.0,
   "entry_kph": 198,
   "rejoin_kph": 290,
-  "pit_s": 36.5,
+  "pit_s": 35.2,
   "track_s": 12.0,
-  "loss_s": 24.5
+  "loss_s": 23.2
  },
  "bahrain_ai": {
   "pit_s": 35.4,

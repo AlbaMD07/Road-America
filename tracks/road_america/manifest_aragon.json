@@ -206,14 +206,14 @@
     "f1"
    ],
    "path": "TrackPitData_0.pitStopTime_Dry",
-   "value": "31"
+   "value": "30"
   },
   {
    "datasets": [
     "f1"
    ],
    "path": "TrackPitData_0.pitStopTime_Wet",
-   "value": "36"
+   "value": "35"
   },
   {
    "datasets": [
@@ -381,14 +381,14 @@
     "f2"
    ],
    "path": "TrackPitData_0.pitStopTime_Dry",
-   "value": "43"
+   "value": "42"
   },
   {
    "datasets": [
     "f2"
    ],
    "path": "TrackPitData_0.pitStopTime_Wet",
-   "value": "48"
+   "value": "47"
   },
   {
    "datasets": [

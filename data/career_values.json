@@ -162,14 +162,14 @@
   "source": "Bahrain's x 1.1520 (kuwaitpkg.fuel), at most EA's highest kg/km x 6.515 km"
  },
  "f1.pitStopTime_Dry": {
-  "value": "31",
+  "value": "30",
   "bahrain": "25",
-  "source": "Bahrain's + 6.1 s (drive-through loss 24.5 s against Bahrain's 18.4 s; EA's spread 19-36 s dry)"
+  "source": "Bahrain's + 4.8 s (drive-through loss 23.2 s against Bahrain's 18.4 s; EA's spread 19-36 s dry)"
  },
  "f1.pitStopTime_Wet": {
-  "value": "36",
+  "value": "35",
   "bahrain": "30",
-  "source": "Bahrain's + 6.1 s (drive-through loss 24.5 s against Bahrain's 18.4 s; EA's spread 19-36 s dry)"
+  "source": "Bahrain's + 4.8 s (drive-through loss 23.2 s against Bahrain's 18.4 s; EA's spread 19-36 s dry)"
  },
  "f1.sessions": {
   "value": "14,00",
@@ -189,14 +189,14 @@
   "source": "Bahrain's x 1.1520 (kuwaitpkg.fuel), at most EA's highest kg/km x 6.515 km"
  },
  "f2.pitStopTime_Dry": {
-  "value": "43",
+  "value": "42",
   "bahrain": "37",
-  "source": "Bahrain's + 6.1 s (drive-through loss 24.5 s against Bahrain's 18.4 s; EA's spread 19-36 s dry)"
+  "source": "Bahrain's + 4.8 s (drive-through loss 23.2 s against Bahrain's 18.4 s; EA's spread 19-36 s dry)"
  },
  "f2.pitStopTime_Wet": {
-  "value": "48",
+  "value": "47",
   "bahrain": "42",
-  "source": "Bahrain's + 6.1 s (drive-through loss 24.5 s against Bahrain's 18.4 s; EA's spread 19-36 s dry)"
+  "source": "Bahrain's + 4.8 s (drive-through loss 23.2 s against Bahrain's 18.4 s; EA's spread 19-36 s dry)"
  },
  "f2.sessions": {
   "value": "13,0",
@@ -557,13 +557,13 @@
   "estimate": {
    "aragon_geometry": {
     "pit_length_m": 1654.832,
-    "limiter_m": 770.4,
+    "limiter_m": 720.7,
     "track_m": 845.0,
     "entry_kph": 198,
     "rejoin_kph": 290,
-    "pit_s": 36.5,
+    "pit_s": 35.2,
     "track_s": 12.0,
-    "loss_s": 24.5
+    "loss_s": 23.2
    },
    "bahrain_ai": {
     "pit_s": 35.4,
