@@ -1,6 +1,6 @@
 """The AI pace chain's manifest values, written into a package's manifest.json (in place, as manifest_aragon.py):
   ers                   $PACE_WORK/ers.json (ar_ers.py): deploy / derate / harvest torque by EA's net-zero rule, the
-                        race cap 7.59 MJ (1.42 MJ/km), qualifying at the rule's cap, the overtake points (ar_race.py)
+                        race cap 9.14 MJ (1.42 MJ/km x 6.439 km), qualifying at the rule's cap, the overtake points (ar_race.py)
   track_overrides       ai_track_difficulties.<package>.{difficulty_ratio,time,mass_ratio}: Aragón's own difficulty
                         slider from the built records (pkgpace in ar_race.py; race_build.json package_pace.table);
                         lb_min_time = 0.933 x the slider's difficulty-100 time (EA's 2026 calendar, 0.26)
