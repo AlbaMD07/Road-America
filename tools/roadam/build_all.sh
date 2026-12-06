@@ -23,6 +23,8 @@ log() { echo "[$(date +%H:%M:%S)] $*"; }
 
 # BUILD_FROM=assemble: reuse work/a1's geometry, collision, terrain, walls and lighting (each stage's inputs unchanged
 # since they were made: the caller's responsibility; for a code-only change after the lighting stage)
+# EA's garage set behind LilSki's pit boxes (values explained at garage_boxes.py below; set here: BUILD_FROM skips that block)
+GAR_FIRST=840; GAR_PITCH=15; GAR_LAT=6.95
 if [ "${BUILD_FROM:-}" != assemble ]; then
 log "geometry"
 $PY tools/roadam/prepare_inputs.py third_party_private/ra_ac work/inputs_v1 > "$W/prepare.log"
@@ -89,7 +91,6 @@ TRN0="$W/collision_tg/roadame_terrain.trn"     # trackgen's collision: the groun
 # from the lane line.  Road America has no pit garages (open stalls, his paddock wall at 12.4 m and the access road
 # behind): EA's 12 garages stand centred on his 43 boxes (pit s 745-1,102; ours 840-1,005), the car stop where his
 # boxes are (9.45 m from his line - the line's 2.5 m shift), and their boxes cut his paddock wall and fence there.
-GAR_FIRST=840; GAR_PITCH=15; GAR_LAT=6.95
 $PY tools/roadam/garage_boxes.py "$GD" $GAR_FIRST $GAR_PITCH $GAR_LAT "$W/garage_boxes.json" > "$W/garage_boxes.log"
 
 # (Aragón cut Fenryr's start-light box and podium here; LilSki has neither: functional.py cutbox passes the garages)
