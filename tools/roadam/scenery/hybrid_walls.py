@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -31,6 +32,10 @@ RESTORE_M = 12.0
 # wall's own top there (at least MIN_TOP_M over the ground), facing the track.  collision.py adds its invisible
 # DEFA wall above every top edge.
 RDP_M, SEG_M, BELOW_M, MIN_TOP_M = 0.35, 6.0, 0.5, 1.0
+# Road America: the piece length is the cell lever that leaves the wall's line alone (its outline is RDP_M's either
+# way); only how closely a piece's foot follows the ground changes (BELOW_M under it covers the sag).  Swept against the
+# 1,000-cell gate (docs/LESSONS_RA.md 14); build_walls.sh sets it
+SEG_M = float(os.environ.get("RA_WALL_SEG_M", SEG_M))
 MIN_PIECE_M = 0.5
 MAX_ROUNDS = 30
 AC_LOW_M = 1.3              # his wall's lowest point at most this far over our ground: it stands (ribboned down)
