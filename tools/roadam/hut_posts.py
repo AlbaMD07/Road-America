@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
-HUT_MATERIAL = "RoadAM_objects6"     # Road America: LilSki's huts share their material with his signs, so the huts
+HUT_MATERIAL = "ac_objects_roadam_objects6"   # Road America: LilSki's huts (as the terrain names his RoadAM_objects6) share it with his signs, so the huts
 HUT_NODES = "Marshal_hut"            # are found by node name in objects.kn5 and their triangles taken from the terrain
 AC_DIR = Path(__file__).resolve().parents[2] / "third_party_private" / "ra_ac"
 HUT_CLEAR_M = 30.0
