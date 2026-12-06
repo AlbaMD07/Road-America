@@ -29,8 +29,8 @@ the copy slot (Bahrain) and every inherited value is either set here from Road A
                 weather (Wisconsin summer), barometric pressure from the altitude (~260 m)
   specialist    work/data/specialist.json (tools/roadam/career/specialist_estimate.py)
   tyre wear     the three scale tables: Bahrain's x 5,412 / lap (tyre life as a distance); lap = trackgen's geometry
-  pit loss      pitStopTime_Dry/Wet stay Bahrain's unless the estimate (work/data/pitloss.json) differs by more than the
-                models' error: see values.json
+  pit loss      pitStopTime_Dry/Wet: Bahrain's + (Road America's drive-through loss - Bahrain's), work/data/pitloss.json
+                (24.5 s against 18.4 s: 25 -> 31 dry); LilSki's pit lane is long (845 m, 770 m at the limiter)
 """
 from __future__ import annotations
 
@@ -235,6 +235,16 @@ def main(argv) -> int:
                 if ".percent_" in f and float(x) <= F1_FUEL_CAP_KG < y and not ds.startswith("f2"):
                     y = F1_FUEL_CAP_KG
                 ov.append({"datasets": [ds], "path": f"TrackFuelSettings_0.{f}", "value": f"{y:.1f}"})
+        # pit-stop time (the strategy's stop cost): Bahrain's + Road America's longer drive-through (lesson 18)
+        d_loss = float(pit["aragon_geometry"]["loss_s"]) - float(pit["bahrain_ai"]["loss_s"])
+        for f in ("pitStopTime_Dry", "pitStopTime_Wet"):
+            x = g.get(f"{r}.TrackPitData_0.{f}")
+            if x not in (None, ""):
+                y = round((float(x) + d_loss) * 2) / 2
+                ov.append({"datasets": [ds], "path": f"TrackPitData_0.{f}", "value": f"{y:g}"})
+                src[f"{ds}.{f}"] = {"value": f"{y:g}", "bahrain": x,
+                                    "source": f"Bahrain's + {d_loss:.1f} s (drive-through loss {pit['aragon_geometry']['loss_s']} s "
+                                              f"against Bahrain's {pit['bahrain_ai']['loss_s']} s; EA's spread 19-36 s dry)"}
         # sessions: Montreal's own row in this dataset, else its parent dataset's (f1 / f2)
         if any(g.get(f"{r}.Session Start Times_0.{f}") not in (None, "") for f in SESSION_FIELDS):
             parent = "f2" if ds.startswith("f2") else "f1"
@@ -299,7 +309,7 @@ def main(argv) -> int:
         career[h] = vals
         src[f"wear.{name}"] = {"value": vals, "bahrain": {f: db.field(rk, f) for f in WEAR_FIELDS},
                                "source": f"Bahrain's x {L_FROM:.0f} / {L_GEOM:.1f}"}
-    src["pit_loss"] = {"value": "pitStopTime_Dry 25 / Wet 30 (Bahrain's, kept)", "estimate": pit,
+    src["pit_loss"] = {"value": "per dataset: Bahrain's pitStopTime + the loss difference", "estimate": pit,
                        "source": "tools/roadam/career/pitloss_estimate.py"}
     (out / "manifest_aragon.json").write_text(json.dumps(man, indent=1, ensure_ascii=False) + "\n")
     (out / "career.json").write_text(json.dumps(career, indent=1) + "\n")

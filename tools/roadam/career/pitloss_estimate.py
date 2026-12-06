@@ -35,8 +35,16 @@ def aragon() -> dict:
     t_track = float((ds[m] / v[m]).sum())
     lim = p["speed_limit_kph"] / 3.6
     v_in, v_out = float(np.interp(a, s, v)), float(np.interp(b, s, v))
-    e_len, l_len = p["speed_limit_start_pit_s_m"], p["speed_limit_end_pit_s_m"] - p["speed_limit_start_pit_s_m"]
-    x_len = p["length_m"] - p["speed_limit_end_pit_s_m"]
+    # Road America (lesson 18): LilSki's pit line rides the race road for 330 m before the lane leaves it and ~480 m
+    # after it rejoins; those stretches are driven at race speed, so the ramps run from where the lane leaves the race
+    # road (the pit point nearest entry_s on the track) to the limiter, and from the limiter to where it rejoins
+    pl = list(csv.DictReader(open(GD / "pit_lane.csv")))
+    ps = np.array([float(r["s_pit_m"]) for r in pl]); st = np.array([float(r["s_track_m"]) for r in pl])
+    d_in = np.abs(((st - a) + L / 2) % L - L / 2); d_out = np.abs(((st - b) + L / 2) % L - L / 2)
+    pin, pout = float(ps[np.argmin(d_in)]), float(ps[np.argmin(d_out)])
+    e_len = p["speed_limit_start_pit_s_m"] - pin
+    l_len = p["speed_limit_end_pit_s_m"] - p["speed_limit_start_pit_s_m"]
+    x_len = pout - p["speed_limit_end_pit_s_m"]
     t_pit = e_len / ((v_in + lim) / 2) + l_len / lim + x_len / ((lim + v_out) / 2)
     return {"pit_length_m": p["length_m"], "limiter_m": round(l_len, 1), "track_m": round((b - a) % L, 1),
             "entry_kph": round(v_in * 3.6), "rejoin_kph": round(v_out * 3.6),

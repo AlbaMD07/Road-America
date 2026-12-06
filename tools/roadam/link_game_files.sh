@@ -41,3 +41,7 @@ ln -sfn "$R/work/ra_v1/gamedata" "$R/work/kmt_out/kuwait_v1/gamedata"           
 ln -sfn "$R/work/ra_v1/Road America_visual.obj" "$R/work/kmt_out/kuwait_v1/KuwaitMotorTown_visual.obj"   # camtrack
 ln -sfn "$R/work/a1/lighting" "$R/work/kmt_out/lighting_v1"                                     # bakes_gen
 ln -sfn "$R/work/a1/lighting/lights_none.json" "$R/work/kmt_out/scenery_v0/lights.json"       # bakes_gen fixtures
+# the career estimators (tools/roadam/career/*_estimate.py) read the stock AI library and a database copy here
+mkdir -p "$R/work/kmt_out" "$R/work/data"
+ln -sfn "$R/third_party_private/ai" "$R/work/kmt_out/ai_library"
+[ -f "$R/work/data/gamedatabases.2025.copy.bin" ] || cp "$R/third_party_private/db/gamedatabases.2025.bin" "$R/work/data/gamedatabases.2025.copy.bin"
