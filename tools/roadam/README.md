@@ -17,21 +17,16 @@ values replaced by Road America's measured ones, and moved to the "adapted" list
 | `ac_markers.py`, `env.sh` | paths only | adapted |
 | `kmt_run.py` | trackgen hooks (EA crossfall, collision rows, pit-wall window) used as they are | **partly**: the hooks below are still Aragón's |
 
-## Still Aragón's values (to adapt before the assembly)
+## Adapted since (6 Dec 2026)
 
-| tool | Aragón-specific | Road America |
-|---|---|---|
-| `kmt_run.py` route9 | `ARAGON_MERGE`, `ARAGON_DROP`, 16 corner lines | trackgen's 16: drop T1 and T16 (front-straight kinks), merge nothing? (to measure: corner spacing) |
-| `kmt_run.py` route7/10/11 | 18 official corners | 14 (`corners_official.csv`) |
-| `kmt_run.py` camtrack | Aragón's 9 camera complexes | Road America's (T1, T3, T5, T6, T7-T8, Carousel, Kink, Canada, T13-T14) |
-| `kmt_run.py` f1garages, sceneaudit; `specfix.py` | Aragón's pit set is mirrored (anticlockwise, pits on the left) | Road America is as Bahrain: the mirror hooks come out (measure the building side first) |
-| `kmt_run.py` route3/stocklayers, `aragon_flags.py` | Spain's flag | the US flag |
-| `kmt_run.py` colourfix; `build.json` colours | Fenryr's kerb colours | LilSki's `curbs.dds` sampled, never desaturated |
-| `kmt_run.py` soundzones; `trees_xz.py` | Fenryr's tree cards | LilSki's `trees.kn5` |
-| `scenery/*`, `visual/*` | Fenryr's material names (his ground, pit wall, boards, soil), `aragon.kn5`/`others.kn5`/`gp.kn5`/`physics.kn5` | LilSki's (`docs/reviews/RA_SOURCE.md`, inventory) |
-| `garage_boxes.py` values in `build_all.sh` | `GAR_FIRST=405`, `GAR_LAT=7.7` | pit s 848, lateral from his boxes (9.45 m to his line) |
-| `racescenes` podium in `build_all.sh` | Fenryr's podium | LilSki's `victory_circle` (objects.kn5) |
-| `brakeboards` corners in `build_all.sh` | Aragón's T1, T5, T9, T13 | T1, T5, T8, T12 (Canada) and T14: the heavy stops (lapsim) |
-| `crowd_colours.py` row | `catalunya` | a US row (`texas` / `miami`) |
-| `career/*`, `make_swofty.py`, `manifest_aragon.py`, `pace/*` | Aragón's names, values, laps, ERS | Road America's (`tracks/road_america/build.json`) |
-| `dubai/*` | copies of Dubai's tools as of Aragón 0.55 | re-copy from Dubai's latest before use (community lesson 16) |
+| tool | Road America |
+|---|---|
+| `kmt_run.py` route7/9/10/11, camtrack, flags, f1garages / sceneaudit | 14 official corners, T1/T10/T11/T16 lines dropped, Road America's camera complexes, the US flag (`us_flags.py`); the mirror hooks are out (pits on the right, as Bahrain) |
+| `build.json` / `track.json` colours | LilSki's `curbs.dds` red / yellow, brighter |
+| `scenery/*`, `visual/*`, `eabarriers.py`, `hut_posts.py`, `ea_trees.py`, `trees_xz.py`, `crowd_seats.py` | LilSki's files and material names (lessons 8-9) |
+| `pit_shift.py`, `functional.py`, garage values in `build_all.sh` | lessons 10-11 |
+| `scenery/hybrid_walls.py` / `build_walls.sh` | 8 m ribbon pieces (lesson 14) |
+| `career/aragon_values.py`, `career/menu_art.py`, `make_swofty.py`, `manifest_aragon.py`, `pace/ar_common.py`, `pace/ar_race.py` | Road America's names, laps (46), weather, sessions, ERS (9.14 MJ), own code (lessons 12-13) |
+| `brakeboards` corners, `crowd_colours.py` row | T1, T5, T8, T12, T14; `austin` |
+
+The rest (`markupfix`, `pit_merge`, `pit_space`, `prune_aragon`, `refill.py`) measure each track's own data and are used as they are.
