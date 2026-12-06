@@ -167,7 +167,7 @@ $K kuwaitpkg.tsreach --base "$H/ts" --out "$H/tsreach" --tag "$TAG" --centerline
 
 $PY "$R/tools/roadam/pit_wall_csv.py" "$R/work/ra_v1/Road America_collision.obj" "$GD" "$W/pit_wall_follow.csv" \
     > "$H/pitwall.log"
-log "garages (EA's F1 garage set and every garage placement onto Aragón's pit building; KMT f1garages)"
+log "garages (EA's F1 garage set and every garage placement behind LilSki's pit boxes; KMT f1garages)"
 $K kuwaitpkg.f1garages --base "$H/tsreach/package" --gamedata "$GD" --gamedata-out "$H/gamedata_garages" \
     --out "$H/garages" --tag "$TAG" --first-s $GAR_FIRST --pitch $GAR_PITCH --box-lat $GAR_LAT \
     --pit-wall-csv "$W/pit_wall_follow.csv" > "$H/garages.log" 2>&1
