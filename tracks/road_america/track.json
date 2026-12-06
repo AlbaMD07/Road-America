@@ -26,7 +26,9 @@
    "circuit_length": "6.515 km",
    "lap_record": "-",
    "lap_record_holder": "-"
-  }
+  },
+  "difficulty": "Medium",
+  "aero_bias": "Low"
  },
  "colours": {
   "_note": "Kerbs sampled from LilSki's curbs.dds (6 Dec): red / yellow plates, a colour change every 2.4 m (UV 0.070/m, 12 plates per 14.2 m tile). His weathered median red (140,65,57), yellow (167,132,66); ours the same hues, brighter (never desaturate). kerb_blocks per 1 m of colourfix's 4 m repeat: 2 m red, 2 m yellow. He has no painted edge band (edge_band and kerb_green unused: colourfix's edge-band step is skipped).",

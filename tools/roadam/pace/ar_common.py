@@ -34,7 +34,8 @@ AC.LIBRARY = LIBRARY
 TEAM_LAPS = Path(os.environ.get("TEAM_LAPS", LIBRARY.parent / "KMT_team_laps.csv.gz"))
 from egoformats.track import CODE  # noqa: E402,F401   roadame (TRACK_JSON)
 
-LAP_KM = 5.345                       # Aragón's official length (manifest stats): the ERS caps per km
+LAP_KM = 6.439                       # Road America: the AI lap measured (6,438.8 m; official 6.515 km): the ERS caps
+                                     # per km on the distance the cars drive (CLAUDE.md: 9.14 MJ race cap)
 ERS_RACE_MJ_PER_KM = 1.42            # the user's margin (Singapore's)
 
 

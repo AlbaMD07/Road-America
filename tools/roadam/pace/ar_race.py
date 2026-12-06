@@ -1,5 +1,6 @@
 """Aragón: make it race like a stock track (Sochi's race_build.py, adapted), on $PACE_WORK/build/package/roadame.erp.
 
+  Road America: the overtake point at official T14 (trackgen T15, 5,757 m) onto the main straight.  Aragón's text:
   1 markup (Sochi's soc_markup.rebuild): straight-mode and DRS zones end in their braking zone (aerozones.zone_ends:
     a real drop of >= 25 km/h); Partial twins; the 2026 overtake points by EA's rule: detection at the apex of the
     slow corner onto the longest straight - 3 m, activation + 107 m.  Aragón (the user's decision, 7 Nov): the apex
@@ -46,7 +47,8 @@ import soc_markup as SM
 import pkgpace as PKP
 RB.W = C.WORK                      # sound(): trn_orig.bin and gamedata_asph/centerline.csv from Aragón's work folder
 W = C.WORK
-OVT_CENTRE_S = 3392.13             # official T15 = trackgen T12 apex (corners_official.csv), centreline s
+OVT_CENTRE_S = 5756.83             # Road America: official T14 = trackgen T15 apex (corners_official.csv), the slow
+                                   # right onto the main straight (1,224 m to T1: the longest; the back straight 1,084 m)
 
 
 def route_s_of_centreline(sp, s_c):

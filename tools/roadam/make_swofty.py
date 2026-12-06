@@ -1,15 +1,19 @@
-"""MotorLand Aragón as Swofty Launcher addons, from the same package as the EGO zip.
+"""Road America as a Swofty Launcher addon (Aragón's tool, adapted), under its own code `road_america`.
 
-    python tools/roadam/make_swofty.py <package dir (manifest.json, <code>.erp, ui/)> <out dir> <version> [--round <venue>]
+    python tools/roadam/make_swofty.py <package dir (manifest.json, <code>.erp, ui/)> <out dir> <version> [--db-sets]
 
-Generalised from KMT's addons/kmt-swofty/make_addon.py (Swofty's "A track with its own name" layout):
-  "MotorLand Aragon - <v>.swoftyaddon"   track.add (the package, activated as the EGO zip is), lang.set for the
-                                         track's own names and stats (Swofty can add text; EGO can't), db.set for
-                                         the career values in tracks/<code>/career.json when it exists
-  "MotorLand Aragon Career Round - <v>.swoftyaddon"   only with --round <venue>: that career weekend races here
+The shape is the one Dubai lesson 70 found loads (Kyalami's): x.y.z version, id `track.<name>`, minimal swofty.json,
+ops in assets/track.json, the package under track/.  "Road America - <v>_PRIVATE.swoftyaddon" holds:
+  track.add   the package; road_america has no row in the database, so Swofty builds its rows at activation from
+              the copy slot (Bahrain) and the manifest (track_overrides / overrides: every Road America value,
+              tools/roadam/career/aragon_values.py), as Delhi's `delhi` (D1-D3)
+  lang.set    the track's own names and stats (Swofty can add text)
 
-Names, stats and code come from track.json ($TRACK_JSON).  Don't enable the EGO zip and the Swofty addon at
-the same time: the same track twice fails the build.
+`--db-sets` adds every Track-row value, the stats and the career tables (tracks/road_america/career.json) as db.sets
+(Dubai lessons 75 / 104 / 114: Swofty may not apply track_overrides on a code that already has a row).  On a new code
+a db.set that matches no row fails Swofty's build, and the row exists only after activation: off until opcheck
+confirms them on the user's database with the row made (Delhi's rule).  No trivia: a new code has no trivia row
+(Dubai lesson 70).  Names, stats and code come from track.json ($TRACK_JSON).
 """
 from __future__ import annotations
 
@@ -23,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TJ = Path(os.environ.get("TRACK_JSON") or ROOT / "tracks/road_america/track.json")
 CFG = json.loads(TJ.read_text())
 CODE = CFG["code"]
-KEY = "lng_track_aragon_"
+KEY = "lng_track_road_america_"
 S, ST = CFG["menu"]["strings"], CFG["menu"]["stats"]
 km = float(ST["circuit_length"].split()[0])
 TEXT = {
@@ -57,30 +61,6 @@ def career_ops() -> list[dict]:
     return ops
 
 
-# Aragón's trivia (0.26.2): the user's database keeps EA's row for texas_nat (TrackTriviaTrack_7: France's three
-# track and four country lines), so the loading screen showed French trivia.  The rows exist, so they are set the way
-# Kyalami's are (track_trivia...TrackTriviaTrivia[_metadata_=...].trivia); opcheck resolves each before shipping.
-TRIVIA = [   # 3 about the circuit, 4 about the country, as every stock track's row
-    ("TrackTrivia_8_1", "MotorLand Aragón opened in 2009 near Alcañiz, in the province of Teruel; its Grand Prix layout is 5.345 km long."),
-    ("TrackTrivia_8_2", "Hermann Tilke designed the circuit, and Foster + Partners its buildings."),
-    ("TrackTrivia_8_3", "MotorLand has hosted MotoGP's Aragón Grand Prix since 2010, as well as World Superbike rounds."),
-    ("CountryTrivia_8_1", "Alcañiz raced on the streets of its Guadalope circuit for decades before MotorLand was built."),
-    ("CountryTrivia_8_2", "Spain has held its Formula 1 Grand Prix at the Circuit de Barcelona-Catalunya since 1991."),
-    ("CountryTrivia_8_3", "Fernando Alonso became Spain's first Formula 1 world champion in 2005, and won again in 2006."),
-    ("CountryTrivia_8_4", "Zaragoza is the capital of Aragón; Madrid is Spain's capital and its largest city."),
-]
-
-
-def trivia_ops() -> list[dict]:
-    ops = []
-    for j, (row, line) in enumerate(TRIVIA, 1):
-        key = f"{KEY}trivia_{j}"
-        ops.append({"op": "lang.set", "language": "*", "key": key, "value": line})
-        ops.append({"op": "db.set", "select": f"track_trivia.TrackTriviaTrack[_metadata_={CODE}].TrackTriviaTrivia[_metadata_={row}]",
-                    "field": "trivia", "value": key})
-    return ops
-
-
 # Dubai lesson 75 (0.28): the same AI records ran 0.5-0.8 s a lap faster under Swofty than under EGO: the values a track
 # sets in the database ride in the manifest's track_overrides, which Swofty may not apply as EGO does (leaving
 # texas_nat's own: Paul Ricard's difficulty table, lb_min_time, ERS, crowd colours...).  Rule: every value goes in both
@@ -90,16 +70,19 @@ STOCKDB = ROOT / "work/pace/stockdb.json"
 
 
 def mirror_ops(src: dict) -> list[dict]:
-    row = json.loads(STOCKDB.read_text())[CODE]["track"]
     skip = set(NAME_FIELDS) | set(STATS)
     return [{"op": "db.set", "select": f"tracks.Track[_metadata_={CODE}]", "field": o["path"], "value": str(o["value"])}
-            for o in src["activation"].get("track_overrides", []) if o["path"] in row and o["path"] not in skip]
+            for o in src["activation"].get("track_overrides", []) if o["path"] not in skip]
 
 
-def track_ops(src: dict | None = None) -> list[dict]:
+def track_ops(src: dict | None = None, db_sets: bool = False) -> list[dict]:
     ops = [{"op": "track.add", "source": "track"}]
-    ops += [{"op": "lang.set", "language": "*", "key": KEY + k, "value": v} for k, v in TEXT.items()]
-    return ops + trivia_ops() + career_ops() + (mirror_ops(src) if src else [])
+    ops += [{"op": "lang.set", "language": "*", "key": KEY + k, "value": str(v)} for k, v in TEXT.items()]
+    if db_sets:
+        ops += [{"op": "db.set", "select": f"tracks.Track[_metadata_={CODE}]", "field": f, "value": KEY + k}
+                for f, k in STATS.items()]
+        ops += career_ops() + (mirror_ops(src) if src else [])
+    return ops
 
 
 def manifest(src: dict, version: str) -> dict:
@@ -116,6 +99,10 @@ def manifest(src: dict, version: str) -> dict:
         f = o["path"].removeprefix("TrackNameData_0.")
         if o["path"].startswith("TrackNameData_0.") and f in NAME_FIELDS:
             o["value"] = KEY + NAME_FIELDS[f]
+    m["track_name"] = CFG["name"]
+    bad = [o for lst in ("overrides", "track_overrides") for o in act.get(lst, []) if not isinstance(o["value"], str)]
+    if bad:
+        raise SystemExit(f"non-string values (Swofty refuses them, Dubai lesson 114): {bad[:3]}")
     return m
 
 
@@ -131,7 +118,7 @@ def readme() -> str:
     """tracks/<code>/README_addon.md + a changelog: each build's question (builds/<v>/NOTES.md, its first paragraph)."""
     text = (TJ.parent / "README_addon.md").read_text()
     rows = []
-    for d in sorted((ROOT / "builds").glob("0.*"), key=lambda p: [int(x) for x in p.name.split(".")]):
+    for d in sorted((ROOT / "builds").glob("r*"), key=lambda p: int(p.name[1:]) if p.name[1:].isdigit() else 0):
         n = d / "NOTES.md"
         if n.exists():
             para = n.read_text().split("\n\n")[1].replace("\n", " ").strip() if "\n\n" in n.read_text() else ""
@@ -142,11 +129,11 @@ def readme() -> str:
 def write_addon(path: Path, sw: dict, ops: list[dict], pkg: Path | None = None, man: dict | None = None) -> None:
     with zipfile.ZipFile(path, "w", zipfile.ZIP_STORED, allowZip64=True) as z:
         z.writestr("swofty.json", json.dumps(sw, indent=2) + "\n")
-        z.writestr("assets/track.json", json.dumps({"schema_version": 1, "ops": ops}, indent=2) + "\n")
+        z.writestr("assets/track.json", json.dumps({"schema_version": 1, "ops": ops}, indent=2, ensure_ascii=False) + "\n")
         if pkg is not None:                        # 0.26: a README travels inside (Dubai lesson 67; the audit, check 1)
             z.writestr("README.md", readme())
         if pkg is not None:
-            z.writestr("track/manifest.json", json.dumps(man, indent=1) + "\n")
+            z.writestr("track/manifest.json", json.dumps(man, indent=1, ensure_ascii=False) + "\n")
             for f in sorted(pkg.rglob("*")):
                 if f.is_file() and f.name != "manifest.json":
                     z.write(f, "track/" + f.relative_to(pkg).as_posix())
@@ -158,9 +145,6 @@ def write_addon(path: Path, sw: dict, ops: list[dict], pkg: Path | None = None, 
 
 def main(argv) -> int:
     args = [a for a in argv if not a.startswith("--")]
-    rnd = argv[argv.index("--round") + 1] if "--round" in argv else None
-    if rnd in args:
-        args.remove(rnd)
     pkg, out, version = Path(args[0]), Path(args[1]), args[2]
     src = json.loads((pkg / "manifest.json").read_text())
     if src["track_code"] != CODE:
@@ -171,17 +155,11 @@ def main(argv) -> int:
     # read it strictly as numbers: "0.g17" and "0.26" are not), an id of the form track.<name>, the basic fields
     # only, every step on a row that exists (opcheck).  The private notice lives in the README.
     sv = swofty_version(version)
-    common = {"schema_version": 1, "version": sv, "author": "MotorLand Aragon F1 mod (private)", "compat": {"game": "f1_25"}}
-    sw = dict(common, id="track.motorland_aragon", name="MotorLand Aragon", operations={"assets": ["assets/track.json"]})
-    made = [out / f"MotorLand Aragon - {version}.swoftyaddon"]
-    write_addon(made[0], sw, track_ops(src), pkg, manifest(src, version))
-    if rnd:
-        sw2 = dict(common, id="track.motorland_aragon_career_round", name="MotorLand Aragon Career Round",
-                   requires=[{"id": "track.motorland_aragon", "version": "*"}], load_after=["track.motorland_aragon"],
-                   operations={"assets": ["assets/track.json"]})
-        made.append(out / f"MotorLand Aragon Career Round - {version}.swoftyaddon")
-        write_addon(made[1], sw2, [{"op": "db.set", "field": "track", "value": CODE,
-                                    "select": f"schedule.activities.activity_race_weekend[_metadata_={rnd}]"}])
+    common = {"schema_version": 1, "version": sv, "author": "Road America F1 mod (private; scenery by LilSki)",
+              "compat": {"game": "f1_25"}}
+    sw = dict(common, id="track.road_america", name="Road America", operations={"assets": ["assets/track.json"]})
+    made = [out / f"Road America - {sv}_PRIVATE.swoftyaddon"]
+    write_addon(made[0], sw, track_ops(src, "--db-sets" in argv), pkg, manifest(src, version))
     for p in made:
         print(f"{p.name}: {p.stat().st_size / 2**20:.1f} MiB")
     return 0

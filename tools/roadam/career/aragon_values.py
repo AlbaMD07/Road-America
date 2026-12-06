@@ -1,42 +1,40 @@
-"""MotorLand Aragón's database and career values, judged against EA's data, as data files for both install routes.
+"""Road America's database and career values, judged against EA's data, as data files for both install routes.
 
     . tools/roadam/env.sh && $PY tools/roadam/career/aragon_values.py <db copy> <out dir> \
         [--fuel work/data/fuel_ratio.json] [--specialist work/data/specialist.json] [--pitloss work/data/pitloss.json]
 
-Reads (never writes) a copy of the user's gamedatabases.2025.bin, track.json ($TRACK_JSON's ship config,
-tracks/road_america/track.json), tracks/road_america/package.json and trackgen's gamedata, and writes into <out dir>:
+(Aragón's tool, adapted: the file name is kept so build_all.sh and apply_manifest.py read it unchanged.)  Reads (never
+writes) a copy of the user's gamedatabases.2025.bin, tracks/road_america/track.json, tracks/road_america/package.json
+and trackgen's gamedata, and writes into <out dir>:
 
-  manifest_aragon.json   the package manifest's activation values for Aragón (EGO and Swofty: activation applies
-                         them to the cloned Bahrain rows); applied by tools/roadam/career/apply_manifest.py
-  career.json            the career tables' values for Aragón (Swofty db.set via tools/roadam/make_swofty.py;
-                         EGO via tools/roadam/career/ego_career_patch.py, which reads the same file)
+  manifest_aragon.json   the package manifest's activation values (Swofty's track.add clones the copy slot's rows,
+                         then these set Road America's own); applied by tools/roadam/career/apply_manifest.py
+  career.json            the career tables' values (Swofty db.set via tools/roadam/make_swofty.py)
   values.json            every value with its source (for the report)
 
-The copy slot is Bahrain (`copy_slot` / `copy_from_track`).  EA's own `texas_nat` rows describe Paul Ricard, so
-they are not a reference (LESSONS_COMMUNITY_TRACKS §1 lesson 6 applies to EA's rows *of the same circuit*).
-Every value is Bahrain's, overridden where it belongs to the circuit:
+The ship code road_america is new (the user, 6 Dec 2026): it has no row in the database, so every row is cloned from
+the copy slot (Bahrain) and every inherited value is either set here from Road America's own data or kept with a reason:
 
-  laps          each Bahrain lap count is a race distance class (F1 305 km, sprint 100 km, F2 feature 170 km,
-                F2 sprint 120 km; the smallest lap count over it, as every stock track but Monaco/Madrid);
-                Aragón's = ceil(distance / 5,345 m)  -> 58 / 19 / 32 / 23
-  fuel burn     Bahrain's per dataset x kuwaitpkg.fuel's full-throttle ratio on Aragón's AI spline
-                (work/data/fuel_ratio.json, 1.0589), at most EA's highest burn per km in that dataset (lesson 8:
-                the model alone would put Aragón above every EA track per km); F1 race loads at most 110 kg
-  fuel loads    TrackFuelSettings: Bahrain's x ratio x (our laps / Bahrain's for the race share), as
-                kuwaitpkg.fuel.fuel_settings
-  sessions      Session Start Times: Bahrain's are evening/night (race 18:45-19:00); Aragón has no floodlights
-                (allow_night_start False).  Catalunya's (EA's Spanish daytime) per dataset, else its parent's
-  Track row     length 5,345 (official), 17 corners, anticlockwise, Aragón's coordinates, Spain, no night start,
-                fuel burn, Catalunya's daylight / career-hub times, weather (Catalunya's sky odds, Alcañiz's
-                temperatures), barometric pressure from the altitude
+  laps          each Bahrain lap count is a race distance class (F1 305 km, sprint 100 km, F2 feature 170 km, F2 sprint
+                120 km).  EA's rule is the smallest count over the class; the F1 race is capped at 305 km instead (the
+                user, 6 Dec: "max race distance is 305 km as in real life"), so 46 laps (299.7 km), the others the
+                smallest count over: 16 / 27 / 19
+  fuel burn     Bahrain's per dataset x kuwaitpkg.fuel's ratio on Road America's AI spline, at most EA's highest burn
+                per km in that dataset (Aragón lesson 8); F1 race loads at most 110 kg
+  fuel loads    TrackFuelSettings: Bahrain's x ratio x (our laps / Bahrain's for the race share)
+  sessions      Bahrain's are evening/night; Road America has no floodlights (allow_night_start False).  Montreal's
+                (EA's North American summer daytime) per dataset, else its parent's
+  Track row     length 6,515 (official), 14 corners, clockwise, Elkhart Lake's coordinates, United States, no night
+                start, fuel burn, own daylight (late June, 43.8 N, Central time), Montreal's career-hub times, own
+                weather (Wisconsin summer), barometric pressure from the altitude (~260 m)
   specialist    work/data/specialist.json (tools/roadam/career/specialist_estimate.py)
-  tyre wear     the three scale tables: Bahrain's x 5,412 / lap (tyre life as a distance); lap = trackgen's
-                geometry (5,329.2 m: what the car drives; Bahrain's AI spline / official ratio is the same 1.5%)
-  pit loss      pitStopTime_Dry/Wet stay Bahrain's (25 / 30 s): Aragón's drive-through loss 17.8 s
-                (geometry) against Bahrain's 18.5 s (EA's AI) is within the models' error
+  tyre wear     the three scale tables: Bahrain's x 5,412 / lap (tyre life as a distance); lap = trackgen's geometry
+  pit loss      pitStopTime_Dry/Wet stay Bahrain's unless the estimate (work/data/pitloss.json) differs by more than the
+                models' error: see values.json
 """
 from __future__ import annotations
 
+import csv
 import json
 import math
 import os
@@ -48,18 +46,19 @@ sys.path.insert(0, str(ROOT / "vendor/kuwait-f1-mod/tools/egoformats"))
 from egoformats.gamedb import GameDb, fnv1a64  # noqa: E402
 
 FROM = "bahrain"
-SPAIN_SESSIONS = "catalunya"
+NA_SESSIONS = "montreal"         # EA's North American summer daytime weekend
 TRACK = json.loads((ROOT / "tracks/road_america/track.json").read_text())
 PKG = json.loads((ROOT / "tracks/road_america/package.json").read_text())
 GD = ROOT / "work/ra_v1/gamedata"
-L_OFFICIAL = float(PKG["official_length_m"])                      # 5,345
-L_GEOM = float(json.loads((GD / "track_data.json").read_text())["length_m"])   # 5,329.2
+L_OFFICIAL = float(PKG["official_length_m"])                      # 6,515
+L_GEOM = float(json.loads((GD / "track_data.json").read_text())["length_m"])   # 6,438.8
 L_FROM = 5412.0
 DIST_CLASSES_KM = (305.0, 100.0, 170.0, 120.0)
-ALTITUDE_M = 400.0            # MotorLand's paddock, approx. (uncertain +-50 m): exp(-h / 8,434 m), EA's own fit
+RACE_CAP_KM = 305.0
+ALTITUDE_M = float(PKG["altitude_m"])   # Elkhart Lake ~260 m: exp(-h / 8,434 m), EA's own fit
 # community or dormant rows in the user's database: not EA's own data, left out of every stock spread
 NOT_EA = {"melbourne24", "imola_prototype", "imola24", "bahrain24", "portimao", "sochi", "delhi", "hockenheim",
-          "autopolis", "nurburgring", "kuwaitc", "sokol", "hanoi", "bahrain_pad", "texas_nat"}
+          "autopolis", "nurburgring", "kuwaitc", "sokol", "hanoi", "bahrain_pad", "texas_nat", "road_america"}
 F1_FUEL_CAP_KG = 110.0        # FIA's race fuel limit (2025 rules); EA's own F1 loads stop at 110.0 (9 tracks)
 WEAR_TABLES = {"tyre_wear_scale_e1ca72": "e1ca7240ea1ade8e", "tyre_wear_scale_070c09": "070c098aeb9a8c43",
                "tyre_wear_scale_2d566a": "2d566ae4329c1cb5"}
@@ -77,6 +76,8 @@ def laps_for(n_from: int) -> int:
     d = n_from * L_FROM / 1000
     km = min(DIST_CLASSES_KM, key=lambda c: abs(c - d))
     assert math.floor(km * 1000 / L_FROM) + 1 == n_from, (n_from, km)      # Bahrain's own count obeys the rule
+    if km == RACE_CAP_KM:
+        return math.floor(km * 1000 / L_OFFICIAL)          # the user's cap: at most 305 km (46 x 6.515 = 299.7)
     return math.floor(km * 1000 / L_OFFICIAL) + 1
 
 
@@ -132,7 +133,7 @@ def main(argv) -> int:
     src = {}
     g = db.g
     trow = g.find_row("tracks", "Track", FROM)
-    crow = g.find_row("tracks", "Track", SPAIN_SESSIONS)
+    crow = g.find_row("tracks", "Track", NA_SESSIONS)
 
     def T(f):
         return g.get(f"{trow}.{f}")
@@ -144,29 +145,34 @@ def main(argv) -> int:
         to.append({"path": path, "value": str(value)})
         src[f"Track.{path}"] = {"value": str(value), "bahrain": T(path), "source": source}
 
-    track("length_metres", int(L_OFFICIAL), "official GP layout length (FIA); trackgen geometry 5,329.2 m (-0.30%)")
-    track("numberOfCorners", int(PKG["corner_count"]), "official 17 turns (tracks/road_america/corners_official.csv)")
-    track("direction", "lng_direction_ccw", "anticlockwise (kuwaitpkg schema direction_values)")
-    track("latitude", f"{PKG['latitude']:.5f}", "Fenryr's ui_track.json geotags 41 4' 42\" N")
-    track("longitude", f"{PKG['longitude']:.5f}", "Fenryr's ui_track.json geotags 0 12' 27\" W")
-    track("nationality", PKG["nationality"], "entrants.nationality row 'spain'")
+    track("length_metres", int(L_OFFICIAL), f"official length 6.515 km (4.048 mi); trackgen geometry {L_GEOM:,.1f} m")
+    track("numberOfCorners", int(PKG["corner_count"]), "official 14 turns (tracks/road_america/corners_official.csv)")
+    track("direction", "lng_direction_cw", "clockwise (trackgen; kuwaitpkg schema direction_values)")
+    track("latitude", f"{PKG['latitude']:.5f}", "Road America, Elkhart Lake, Wisconsin: 43 47' 53\" N")
+    track("longitude", f"{PKG['longitude']:.5f}", "87 59' 20\" W")
+    track("nationality", PKG["nationality"], "entrants.nationality row 'usa' (EA's Austin, Miami)")
     track("allow_night_start", "False", "no floodlights (Bahrain True)")
-    track("PoleOnRight", "False", "grid_slots.csv slot 1 lateral +3.0 m (left of travel), lap.py's rule")
+    pole_lat = float(next(r for r in csv.DictReader(open(GD / "grid_slots.csv")) if r["slot"] == "1")["lateral_m"])
+    track("PoleOnRight", str(pole_lat < 0),
+          f"grid_slots.csv slot 1 lateral {pole_lat:+.1f} m (+ = left of travel), lap.py's rule")
     f1_from = float(T("fuel_burn_per_lap"))
     to.append(None)          # the Track row's burn = the f1 dataset's (set below, after the per-km check)
     src["Track.fuel_burn_per_lap"] = {"bahrain": str(f1_from), "source": "= dataset f1's value"}
-    for f in ("Daylight_0.start", "Daylight_0.end", "CareerHubFirstVisit_0.timeofday", "CareerHubLastVisit_0.timeofday"):
-        track(f, g.get(f"{crow}.{f}"), "Catalunya's (EA's Spain; 2.5 deg of longitude east: ~10 min earlier sun, left as is)")
-    for f in ("clear", "cloudy", "overcast", "light_rain", "heavy_rain"):
-        track(f"Weather_0.{f}", g.get(f"{crow}.Weather_0.{f}"), "Catalunya's sky odds (EA's stock value at every "
-                                                                "European track: 0.70/0.20/0.10/0/0)")
-    track("Weather_0.temperature_min", "17", "Alcañiz summer mean minimum (AEMET normals, approx.; Bahrain 21)")
-    track("Weather_0.temperature_max", "31", "Alcañiz summer mean maximum (approx.; Bahrain 32)")
+    track("Daylight_0.start", "05,15", "sunrise at Elkhart Lake in late June 05:13 CDT (Bahrain 06,15; Montreal 05,00)")
+    track("Daylight_0.end", "20,30", "sunset 20:36 CDT (Montreal's 19,15 is EA's for 45.5 N)")
+    for f in ("CareerHubFirstVisit_0.timeofday", "CareerHubLastVisit_0.timeofday"):
+        track(f, g.get(f"{crow}.{f}"), "Montreal's (EA's North American summer weekend)")
+    for f, v in (("clear", "0.45"), ("cloudy", "0.30"), ("overcast", "0.12"), ("light_rain", "0.10"), ("heavy_rain", "0.03")):
+        track(f"Weather_0.{f}", v, "Wisconsin summer: ~10 rain days a month June-August, mostly thunderstorms; between "
+                                   "EA's Montreal (0.30/0.29/0.27/0.08/0.06) and Austin (0.37/0.37/0.16/0.05/0.05), "
+                                   "sunnier (Bahrain's 0.71 clear would be wrong)")
+    track("Weather_0.temperature_min", "15", "Elkhart Lake June-August mean minimum ~14-16 C (Bahrain 21)")
+    track("Weather_0.temperature_max", "28", "mean maximum ~25-27 C, warm days to 30 (Bahrain 32; Montreal 24)")
     track("barometricReferencePressure", f"{math.exp(-ALTITUDE_M / 8434):.3f}",
           f"altitude ~{ALTITUDE_M:.0f} m; EA's values follow exp(-h/8,434 m): Mexico 0.775, Austria 0.926, "
           "Interlagos 0.915, Paul Ricard 0.953")
     # Activation keeps the code's existing Track row and only applies these overrides (lesson 6; the user's
-    # imola24 row kept Imola's aero_bias and lb_min_time).  texas_nat's row is EA's Paul Ricard, so every
+    # imola24 row kept Imola's aero_bias and lb_min_time).  a stock fallback code keeps its own row, so every
     # field that drives the car, the AI or the strategy is set to the copy slot's (Bahrain's) value here.
     prow = g.find_row("tracks", "Track", TRACK["code"])
     reg = json.loads((ROOT / "vendor/kuwait-f1-mod/addons/kuwait-career/track_tables.json").read_text())
@@ -174,15 +180,15 @@ def main(argv) -> int:
                    if f.startswith(("ai_track_difficulties.", "ai_track_config.", "track_strategy.",
                                     "weather_strategy.", "ERSSettings."))]
     base_fields += ["tyre_wear", "downForceLevel", "performance_type", "Tyres_0.tyre_grip_modifier"]
-    for f in base_fields:
+    for f in base_fields if prow is not None else ():       # road_america: a new code, its row IS Bahrain's clone
         if T(f) is not None and g.get(f"{prow}.{f}") != T(f):
             to.append({"path": f, "value": T(f)})
-            src[f"Track.{f}"] = {"value": T(f), "bahrain": T(f), "texas_nat": g.get(f"{prow}.{f}"),
+            src[f"Track.{f}"] = {"value": T(f), "bahrain": T(f), "ship_code_row": g.get(f"{prow}.{f}"),
                                  "source": "Bahrain's (copy slot; the AI, ERS and strategy data are Bahrain's)"}
     for f in ("continent", "aero_bias", "lb_min_time", "trophyType", "TrackVideo_0.value",
               "TrackCrowds_0.defaultAssetGroup", "Weather_0.states", "statId", "track_resource"):
-        src[f"Track.{f}"] = {"value": g.get(f"{prow}.{f}"), "bahrain": T(f),
-                             "source": "texas_nat's own (kept; see the report)"}
+        src[f"Track.{f}"] = {"value": T(f) if prow is None else g.get(f"{prow}.{f}"), "bahrain": T(f),
+                             "source": "Bahrain's, cloned (new code); see the report"}
 
     # ---------------------------------------------------------------- per dataset
     ov = []
@@ -195,7 +201,7 @@ def main(argv) -> int:
         if v not in (None, ""):
             ov.append({"datasets": [ds], "path": "TrackGeneralData_0.number_of_laps", "value": laps_str(v)})
             src[f"{ds}.number_of_laps"] = {"value": ov[-1]["value"], "bahrain": v,
-                                           "source": "race distance classes 305/100/170/120 km over 5,345 m"}
+                                           "source": f"race distance classes 305 (cap)/100/170/120 km over {L_OFFICIAL:,.0f} m"}
         fb = g.get(f"{r}.TrackGeneralData_0.fuel_burn_per_lap")
         k_ds = k
         if fb not in (None, ""):
@@ -214,7 +220,7 @@ def main(argv) -> int:
             src[f"{ds}.fuel_burn_per_lap"] = {
                 "value": ov[-1]["value"], "bahrain": fb, "model": f"{float(fb) * k:.2f}",
                 "ea_max_kg_per_km": round(max(per_km), 4) if per_km else None,
-                "source": f"Bahrain's x {k:.4f} (kuwaitpkg.fuel), at most EA's highest kg/km x 5.345 km"}
+                "source": f"Bahrain's x {k:.4f} (kuwaitpkg.fuel), at most EA's highest kg/km x {L_OFFICIAL / 1000:.3f} km"}
         if v not in (None, ""):
             lb, la = int(v.split(",")[0]), laps_for(int(v.split(",")[0]))
             for f in FUEL_FIELDS:
@@ -229,11 +235,11 @@ def main(argv) -> int:
                 if ".percent_" in f and float(x) <= F1_FUEL_CAP_KG < y and not ds.startswith("f2"):
                     y = F1_FUEL_CAP_KG
                 ov.append({"datasets": [ds], "path": f"TrackFuelSettings_0.{f}", "value": f"{y:.1f}"})
-        # sessions: Catalunya's own row in this dataset, else its parent dataset's (f1 / f2)
+        # sessions: Montreal's own row in this dataset, else its parent dataset's (f1 / f2)
         if any(g.get(f"{r}.Session Start Times_0.{f}") not in (None, "") for f in SESSION_FIELDS):
             parent = "f2" if ds.startswith("f2") else "f1"
             for cand in (ds, parent):
-                cr = db.td_row(dsets[cand], SPAIN_SESSIONS)
+                cr = db.td_row(dsets[cand], NA_SESSIONS)
                 if cr is not None and any(g.get(f"{cr}.Session Start Times_0.{f}") not in (None, "") for f in SESSION_FIELDS):
                     break
             for f in SESSION_FIELDS:
@@ -244,21 +250,21 @@ def main(argv) -> int:
                     ov.append({"datasets": [ds], "path": f"Session Start Times_0.{f}", "value": cv})
             src[f"{ds}.sessions"] = {"value": g.get(f"{cr}.Session Start Times_0.race_start_time"),
                                      "bahrain": g.get(f"{r}.Session Start Times_0.race_start_time"),
-                                     "source": f"Catalunya's {cand} row (race start shown)"}
+                                     "source": f"Montreal's {cand} row (race start shown)"}
     f1_val = next(o["value"] for o in ov if o["datasets"] == ["f1"] and o["path"].endswith("fuel_burn_per_lap"))
     to[to.index(None)] = {"path": "fuel_burn_per_lap", "value": f1_val}
     src["Track.fuel_burn_per_lap"]["value"] = f1_val
-    man = {"_doc": "Aragón's activation values for the package manifest (tools/roadam/career/aragon_values.py; "
+    man = {"_doc": "Road America's activation values for the package manifest (tools/roadam/career/aragon_values.py; "
                    "applied by tools/roadam/career/apply_manifest.py). Managed paths replace the build's (KMT's) "
                    "values; names (kuwaitpkg.naming / make_swofty.py) and the pit speed limit are left alone.",
-           "track_name": TRACK["name"].replace("ó", "o"), "author_name": PKG["author_name"],
+           "track_name": TRACK["name"], "author_name": PKG["author_name"],
            "track_overrides": to, "overrides": ov}
 
     # ---------------------------------------------------------------- career tables
-    career = {"_doc": "Career table values for texas_nat: table path hash -> {field: value} "
+    career = {"_doc": "Career table values for road_america: table path hash -> {field: value} "
                       "(tools/roadam/make_swofty.py db.set; tools/roadam/career/ego_career_patch.py). "
                       "From tools/roadam/career/aragon_values.py; sources in work/data/REPORT.md."}
-    # texas_nat already has EA's Paul Ricard row in most career tables, which activation keeps: every flat
+    # a stock fallback code would keep its own rows in most career tables: every flat
     # field that differs from Bahrain's gets Bahrain's (the EGO patch clones whole rows instead).  Tables with
     # sub-tables (replay hero shots, trivia) can't be set field by field: see the report.
     career["_tables"] = {}
@@ -278,11 +284,11 @@ def main(argv) -> int:
         career["_tables"][s["base"]] = s["id"]
         if vals:
             career[s["base"]] = vals
-        src[f"table.{s['id']}"] = {"texas_nat_row": rp is not None, "fields_set_to_bahrain": len(vals)}
+        src[f"table.{s['id']}"] = {"own_row": rp is not None, "fields_set_to_bahrain": len(vals)}
     for tid, (top, cor) in ((t, v["aragon"]) for t, v in spec["tables"].items()):
         career[tid] = {"specialistObjectiveMaxSpeed": str(top), "specialistObjectiveAverageCornerSpeed": str(cor)}
         src[f"specialist.{tid}"] = {"value": [top, cor], "bahrain": spec["tables"][tid]["bahrain"],
-                                    "source": "specialist_estimate.py: Bahrain's + (Aragón - Bahrain) on one car model"}
+                                    "source": "specialist_estimate.py: Bahrain's + (Road America - Bahrain) on one car model"}
     for name, h in WEAR_TABLES.items():
         rk = db.table_row(h, FROM)
         vals = {}

@@ -1,25 +1,23 @@
-"""Aragón's own manifest: the KMT chain's route3 writes KMT's (name, length, corners, coordinates, fuel, laps,
-daylight, weather, ERS points; review finding 2).  This rewrites every track-specific value for Aragón.
+"""Road America's own manifest (Aragón's tool, adapted): the KMT chain's route3 writes KMT's (name, length, corners,
+coordinates, fuel, laps, daylight, weather, ERS points).  This rewrites every track-specific value for Road America.
 
     python tools/roadam/manifest_aragon.py <pkg dir> [gamedata]
 
 Values and their sources:
-  name, author, length 5,345 m, 18 corners (the user: car-layout numbering), 41.0783 N 0.2075 W     track.json, package.json (Fenryr's geotags)
-  pitMirrored True        the user's database: True exactly where the pit lane is on the driver's left (Jeddah,
-                          Montreal, Baku, Singapore, Austin, Interlagos, Las Vegas, Monaco), False on the right
-                          (Bahrain, Abu Dhabi, Mexico); Aragón's is on the left
-  laps                    F1 race: fewest laps over 305 km (58); F1 sprint ~100 km (19); F2 feature ~170 km (32),
-                          sprint ~120 km (23): the distances KMT's own counts follow (55 / 18 / 31 / 22 at 5,609 m)
-  fuel per lap            KMT's per-dataset values x 5,345 / 5,609 (fuel per km kept); provisional until the
-                          career-data review
-  overtake (ERS)          EA's rule (LESSONS_COMMUNITY_TRACKS §2): detection 3 m before the apex of the slow corner
-                          onto the longest straight (T12 -> the back straight, ~1.2 km), activation 107 m after;
-                          fractions of the geometry lap (the game measures our spline)
-  daylight, weather       Alcañiz (semi-arid Ebro valley, races spring to autumn): provisional, documented here
-  names                   EGO: the stock key lng_nationality_spanish on the Track row and TrackNameData_0 (the
-                          Swofty addon repoints both at its own strings); acronym empty, as KMT's
-  downforce / wear / type medium / Medium / Balanced: provisional (Aragón: long back straight and a twisty middle
-                          sector), until the career-data review
+  name, author, length 6,515 m (official), 14 corners, 43.798 N 87.989 W     track.json, source/SOURCE.md
+  pitMirrored False       the user's database: True exactly where the pit lane is on the driver's left; Road America's
+                          is on the right (as Bahrain, Abu Dhabi, Mexico, Silverstone, Monza)
+  laps                    F1 race: at most 305 km (the user, 6 Dec): 46 (299.7 km); F1 sprint fewest over 100 km (16);
+                          F2 feature over 170 km (27), sprint over 120 km (19)
+  fuel per lap            KMT's per-dataset values x 6,515 / 5,609 (fuel per km kept)
+  overtake (ERS)          EA's rule: detection 3 m before the apex of the slow corner onto the longest straight (official
+                          T14 -> the main straight, 1,224 m), activation 107 m after; fractions of the geometry lap
+  daylight, weather       Elkhart Lake, Wisconsin, a summer race (June-August, CDT): sunrise ~05:15, sunset ~20:30;
+                          warm, changeable, thunderstorms possible: clear 0.45, cloudy 0.30, overcast 0.12, light rain
+                          0.10, heavy 0.03, 15-28 C (stock references: Montreal 05,00-19,15 14-24 C, Silverstone)
+  names                   EGO: the stock key lng_track_usa_country_title (the Swofty addon repoints them at its own strings)
+  downforce / wear / type low / Medium / HighTopSpeed: two straights over 1 km, the Kink flat, heavy stops into 90-degree
+                          corners (as EA's Baku, Jeddah, Las Vegas, Miami: low)
 """
 from __future__ import annotations
 
@@ -30,15 +28,21 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-NAME_KEY = "lng_nationality_spanish"
+NAME_KEY = "lng_track_usa_country_title"   # EA's own key ("United States": Miami, Austin, Las Vegas rows)
 NAME_FIELDS = ["title", "circuit", "country_name", "city_name", "city_name_short", "gp_long_name",
                "gp_long_name_multiline", "gp_long_name_multiline_previous", "gp_short_name", "acronym_name"]
-OFFICIAL_M = 5345.0
+OFFICIAL_M = 6515.0
 KMT_M = 5609.0
+OVERTAKE_CORNER = "T15"
 
 
 def laps(km: float) -> int:
     return math.floor(km * 1000 / OFFICIAL_M) + 1
+
+
+def race_laps(km: float = 305.0) -> int:
+    """Road America: the F1 race at most 305 km (the user, 6 Dec): 46 laps, 299.7 km (EA's 'fewest over' gives 47, 306)."""
+    return math.floor(km * 1000 / OFFICIAL_M)
 
 
 def main(argv) -> int:
@@ -48,16 +52,16 @@ def main(argv) -> int:
     m = json.loads((pk / "manifest.json").read_text())
     a = m["activation"]
     m["track_name"] = tj["name"].replace("ó", "o")
-    m["author_name"] = "MotorLand Aragon F1 mod (private; scenery by Fenryr, personal use)"
+    m["author_name"] = "Road America F1 mod (private; scenery by LilSki, personal use)"
     T = {
-        "length_metres": "5345", "numberOfCorners": "18", "latitude": "41.07830", "longitude": "-0.20750",
-        "allow_night_start": "False", "has_radiance_bake": "False", "pitMirrored": "True",
-        "barometricReferencePressure": "1", "downForceLevel": "medium", "performance_type": "Balanced",
+        "length_metres": "6515", "numberOfCorners": "14", "latitude": "43.79800", "longitude": "-87.98900",
+        "allow_night_start": "False", "has_radiance_bake": "False", "pitMirrored": "False",
+        "barometricReferencePressure": "1", "downForceLevel": "low", "performance_type": "HighTopSpeed",
         "tyre_wear": "Medium",
-        "Daylight_0.start": "07,30", "Daylight_0.end": "20,30",
-        "Weather_0.clear": "0.70", "Weather_0.cloudy": "0.20", "Weather_0.overcast": "0.07",
-        "Weather_0.light_rain": "0.03", "Weather_0.heavy_rain": "0.00",
-        "Weather_0.temperature_min": "14", "Weather_0.temperature_max": "30",
+        "Daylight_0.start": "05,15", "Daylight_0.end": "20,30",
+        "Weather_0.clear": "0.45", "Weather_0.cloudy": "0.30", "Weather_0.overcast": "0.12",
+        "Weather_0.light_rain": "0.10", "Weather_0.heavy_rain": "0.03",
+        "Weather_0.temperature_min": "15", "Weather_0.temperature_max": "28",
     }
     k = OFFICIAL_M / KMT_M
     seen = set()
@@ -73,7 +77,7 @@ def main(argv) -> int:
     a["track_overrides"] += [{"path": p, "value": v} for p, v in T.items() if p not in seen]
     a["track_overrides"] += [{"path": f, "value": "" if f == "acronym_name" else NAME_KEY}
                              for f in NAME_FIELDS if f not in seen]
-    f1, f1s, f2f, f2s = laps(305), laps(100), laps(170), laps(120)
+    f1, f1s, f2f, f2s = race_laps(305), laps(100), laps(170), laps(120)
     have_names = set()
     for o in a.get("overrides", []):
         p, ds = o["path"], o.get("datasets") or []
@@ -99,6 +103,9 @@ def main(argv) -> int:
     ap = [float(c["apex_s"]) for c in corners]
     gaps = [((ap[(i + 1) % len(ap)] - ap[i]) % L, i) for i in range(len(ap))]
     _, i = max(gaps)                                   # the corner onto the longest straight
+    # Road America: trackgen's corners include the main straight's kinks (T16, T1), which split its gap: the slow
+    # corner onto it is named instead (official T14 = trackgen T15; the main straight 1,224 m, the back 1,084 m)
+    i = next(j for j, c in enumerate(corners) if c["label"] == OVERTAKE_CORNER)
     det = (ap[i] - 3.0) % L
     act = (det + 107.0) % L
     m["ers"] = {"OverrideDetectionLapProgress": round(det / L, 4), "OverrideActivationLapProgress": round(act / L, 4)}
