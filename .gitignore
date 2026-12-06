@@ -18,3 +18,4 @@ __pycache__/
 vendor/
 *.bin
 *.7z
+builds_private/

@@ -1,0 +1,27 @@
+{
+ "build": "r1",
+ "version": "1.0.0",
+ "files": [
+  {
+   "file": "Road America - 1.0.0_PRIVATE.swoftyaddon",
+   "bytes": 468216086,
+   "sha256": "a0ff6a6a765c3a1286f1ff8967a768d715614015dd72b1557437d3ec86ea4f46",
+   "parts": [
+    {
+     "file": "Road America - 1.0.0_PRIVATE.swoftyaddon.part0",
+     "bytes": 419430400,
+     "sha256": "d3bd7c82e7021bfa31ae6e67d71536dd74f7c034dff442050dd41e911dc5b051"
+    },
+    {
+     "file": "Road America - 1.0.0_PRIVATE.swoftyaddon.part1",
+     "bytes": 48785686,
+     "sha256": "d12844dd95ef0b19d73774599e2702192a44ab7d663a067966fdc71793450303"
+    }
+   ],
+   "windows": [
+    "copy /b \"Road America - 1.0.0_PRIVATE.swoftyaddon.part0\" + \"Road America - 1.0.0_PRIVATE.swoftyaddon.part1\" \"Road America - 1.0.0_PRIVATE.swoftyaddon\"",
+    "certutil -hashfile \"Road America - 1.0.0_PRIVATE.swoftyaddon\" SHA256"
+   ]
+  }
+ ]
+}
