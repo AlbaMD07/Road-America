@@ -1,0 +1,13 @@
+{
+ "_doc": "Road America's AI pace reference (constitution gate; Dubai lesson 47): the 2026 McLaren's dry, grip-1, ERS-1 records of build r1 (EA's level: the level step's model-lap ratio after it, 1.0025 / 0.9976, is the stock tracks' median, 1.0025 / 0.9976; top speeds 297 / 312 / 330 km/h, EA's). Change only with a written reason in 'history'.",
+ "mclaren_2026_top_lap_s": 83.997,
+ "mclaren_2026_median_lap_s": 98.893,
+ "tolerance_pct": 0.3,
+ "history": [
+  {
+   "build": "r1",
+   "date": "2026-12-06",
+   "reason": "first reference: the level step put McLaren at the stock tracks' model-lap ratio (work/a1/h_r1/pace/build.log 'level', 'ratio_after')"
+  }
+ ]
+}

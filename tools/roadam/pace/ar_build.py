@@ -361,7 +361,7 @@ def level_and_retime(e, rep):
     f = {k: stock[k] / ours[k] for k in (0, 2)}; f[1] = (f[0] + f[2]) / 2
     rep["level"] = {"stock_ratio": stock, "ratio_before": ours, "scale": f, "model_lap_s": ml}
     for j, r in enumerate(res):
-        if r.type != "VPTimes" or "/fom_car/" in r.name:
+        if r.type != "VPTimes":                     # fom_car too (Road America lesson 23: skipped, it kept a pace 11% off)
             continue
         blocks = A.vpt_parse(r.fragments[0].data())
         for rec in blocks[0]["recs"]:
@@ -382,7 +382,10 @@ def level_and_retime(e, rep):
     folders = {}
     for j, r in enumerate(res):
         folders.setdefault(r.name.rsplit("/", 1)[0], {})[r.type] = j
-    jobs = {fo: idx for fo, idx in folders.items() if "VPTimes" in idx and not fo.endswith("/fom_car")}
+    # fom_car is re-timed as every team (its own lap time kept, EA's top speeds, from the timing line): Road America
+    # lesson 23.  Aragón 0.55 left it out "to keep its own pace" and rotated it (fom_origin); at Road America the level
+    # scale (0.90) it also skipped left it 11% slower than McLaren with a faster top speed than the field's
+    jobs = {fo: idx for fo, idx in folders.items() if "VPTimes" in idx}
     with ProcessPoolExecutor(int(os.environ.get("WORKERS", str(os.cpu_count() or 3)))) as ex:
         done = dict(zip(jobs, ex.map(AC._retime, [(res[idx["VPTimes"]].fragments[0].data(), line, (s_n - O_LINE) % L, L, pc, g)
                                                   for idx in jobs.values()])))
@@ -397,7 +400,7 @@ def level_and_retime(e, rep):
                 p = Pkg.parse(res[idx[typ]].fragments[0].data()); A.granular_warp(p, lk, sk, tauO, tauN)
                 res[idx[typ]] = A.replace_data(res[idx[typ]], [pkg_bytes_fresh(p)])
         rep["retime"][fo.split("/ai/")[-1]] = info
-    rep["fom_car_origin"] = fom_origin(res, O_LINE, L)
+    rep["fom_car_origin"] = "re-timed from the timing line with the teams (lesson 23); fom_origin not applied"
     m.resources = mcl()
     tl2 = AC.target_laps(m)
     rep["ratio_after"] = {k: round(tl2[k] / ml[k], 4) for k in (0, 2)}

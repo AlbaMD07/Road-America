@@ -225,6 +225,11 @@ def main(pkg, gd, out):
         cl_lat.append([tlat(p[k][[0, 2]])[2] for k in (1, 2, 3, 4)])
         cy.append(p[1][1])
     cs, cl_lat, cy = np.array(cs), np.array(cl_lat), np.array(cy)
+    # which end of a section is the track's side (lateral towards the track largest): point1 at Aragón (pits on the
+    # left, sections laid from the track's side), point4 at Road America (pits on the right).  0.47 assumed point1:
+    # here it moved the garages' end across the lane onto the wall, every volume a sliver (Road America lesson 22)
+    TR = 0 if np.median(cl_lat[:, 0]) > np.median(cl_lat[:, 3]) else 3
+    TI = 1 if TR == 0 else 2
     nk = max(2, int(round((cs[-1] - cs[0]) / PIT_STEP_M)))
     grid = np.linspace(cs[0], cs[-1], nk + 1)
     sm = np.cumsum(np.vstack([np.zeros((1, 2)), F.N]), axis=0)          # pit_1's normal, smoothed over +-NORMAL_SMOOTH_M
@@ -241,8 +246,8 @@ def main(pkg, gd, out):
         lat = [float(np.interp(s, cs, cl_lat[:, j])) for j in range(4)]
         if apart[i]:
             ov = OVERLAP_M if wall[i] < edge[i] else OPEN_OVERLAP_M
-            lat[0] = min(bound[i] + ov, edge[i] - EDGE_KEEP_M)      # never onto the track's road
-            lat[1] = min(lat[1], lat[0] - 0.25)
+            lat[TR] = min(bound[i] + ov, edge[i] - EDGE_KEEP_M)    # never onto the track's road
+            lat[TI] = min(lat[TI], lat[TR] - 0.25)
         y = float(np.interp(s, cs, cy))
         new_secs.append({f"point{j + 1}": fmt([*(F.P[i] + toward * lat[j])[:1], y, (F.P[i] + toward * lat[j])[1]])
                          for j in range(4)})
