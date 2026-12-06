@@ -135,7 +135,10 @@ cd vendor/kuwait-f1-mod/tools/package
 O="$R/work/kmt_out"
 # the Bahrain controls (A -> G -> G4 -> G5) feed nothing but route6's checks against G5 (per-team AI types and names)
 # and hold no Aragon content: built again only when KMT's code, our hooks or the game files change (LESSONS §23)
-CKEY=$( (git -C "$R/vendor/kuwait-f1-mod" rev-parse HEAD; cat "$R/tools/roadam/kmt_run.py"; ls -lL "$R/vendor/kuwait-f1-mod/game_files" 2>/dev/null) \
+# vendor/kuwait-f1-mod is an export, not a git checkout: `git rev-parse` failed and, under set -e, ended the subshell
+# before anything was hashed, so the key was always sha256("") = e3b0c442... (lesson 16).  KMT's sources are hashed instead
+CKEY=$( (cd "$R/vendor/kuwait-f1-mod" && find tools/package tools/egoformats -name '*.py' -not -path '*/tests/*' | sort | xargs cat;
+         cat "$R/tools/roadam/kmt_run.py"; ls -lL "$R/vendor/kuwait-f1-mod/game_files" 2>/dev/null || true) \
         | sha256sum | cut -c1-20)
 if [ "$(cat "$O/controls.key" 2>/dev/null)" = "$CKEY" ] && [ -f "$O/test_v5/G5_control/package/roadame.erp" ]; then
     A=""; G=""; G4=""; G5=""; log "Bahrain controls reused ($CKEY)"
