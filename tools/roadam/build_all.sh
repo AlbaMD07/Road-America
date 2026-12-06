@@ -21,6 +21,9 @@ mkdir -p "$W"
 rm -rf "${ERP_ZSTD_CACHE:?}"
 log() { echo "[$(date +%H:%M:%S)] $*"; }
 
+# BUILD_FROM=assemble: reuse work/a1's geometry, collision, terrain, walls and lighting (each stage's inputs unchanged
+# since they were made: the caller's responsibility; for a code-only change after the lighting stage)
+if [ "${BUILD_FROM:-}" != assemble ]; then
 log "geometry"
 $PY tools/roadam/prepare_inputs.py third_party_private/ra_ac work/inputs_v1 > "$W/prepare.log"
 $PY tools/roadam/kerbs_ac.py work/inputs_v1 > "$W/kerbs_ac.log"                     # LilSki's 31 kerb runs
@@ -118,6 +121,10 @@ $PY tools/roadam/daylight_lightmap.py "$GD" "$W/lighting/lights_none.json" roada
 ( cd vendor/kuwait-f1-mod/tools/egoformats && $PY -m egoformats.lightlist "$W/lighting/lights_none.json" \
     "$W/lighting/roadame_light_list.bake.erp" > /dev/null )
 
+fi
+export ARAGON_TREES="$R/work/inputs_v1/trees_xz.json" ARAGON_GRIP_POLY="$R/work/inputs_v1/runoff_ra.geojson"
+export ARAGON_AO="$W/lighting/ao_terrain.npz"
+TRN0="$W/collision_tg/roadame_terrain.trn"; TRN="$W/collision/roadame_terrain.trn"
 [ "${BUILD_UNTIL:-}" = "assemble" ] && { log "stop before assemble (BUILD_UNTIL)"; exit 0; }
 log "assemble (test1)"
 rm -rf "${W:?}/assembled"
