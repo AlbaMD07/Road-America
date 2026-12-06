@@ -1,13 +1,41 @@
 {
  "_doc": "Road America's lap inputs (from trackgen gamedata) and names. Ship code road_america (its own, the user 6 Dec 2026); Swofty adds the real names (tools/roadam/make_swofty.py). Values: docs/reviews/RA_SOURCE.md and tools/roadam/career/aragon_values.py.",
- "lap": {"finish_line": null, "start_line": null},
+ "lap": {
+  "finish_line": null,
+  "start_line": null
+ },
  "corners_file": null,
  "sectors": null,
- "grid": {"source": "finish_line", "pole_offset_m": 7.9, "slot_spacing_m": 8.0, "lateral_m": 3.0, "pole_side": "auto"},
- "overtake": {"detection": null, "activation": null},
+ "grid": {
+  "source": "finish_line",
+  "pole_offset_m": 7.9,
+  "slot_spacing_m": 8.0,
+  "lateral_m": 3.0,
+  "pole_side": "auto"
+ },
+ "overtake": {
+  "detection": null,
+  "activation": null
+ },
  "nationality": "usa",
  "pit_speed_limit_kmh": 80,
- "names": {"strategy": "swofty", "track_row": true},
+ "names": {
+  "strategy": "stock",
+  "track_row": true,
+  "stock_keys": {
+   "title": "lng_nationality_usa",
+   "circuit": "lng_nationality_usa",
+   "country_name": "lng_track_usa_country_title",
+   "city_name": "lng_nationality_usa",
+   "city_name_short": "lng_nationality_usa",
+   "gp_long_name": "lng_nationality_usa",
+   "gp_long_name_multiline": "lng_nationality_usa",
+   "gp_long_name_multiline_previous": "lng_nationality_usa",
+   "gp_short_name": "lng_nationality_usa",
+   "acronym_name": ""
+  },
+  "_note": "the manifest's name overrides point at a stock key (EGO can't add text); make_swofty.py points each at Road America's own lang.set key"
+ },
  "track_code": "roadame",
  "ship_code": "road_america",
  "track_name": "Road America",

@@ -113,6 +113,10 @@ export ARAGON_AO="$W/lighting/ao_terrain.npz"
 $PY tools/roadam/daylight_lightmap.py "$GD" "$W/lighting/lights_none.json" roadame "$W/lighting" > /dev/null
 ( cd vendor/kuwait-f1-mod/tools/lighting && $PY world_lightmap.py ddgi --gamedata "$GD" \
     --lights "$W/lighting/lights_none.json" --code roadame --out "$W/lighting" > /dev/null )
+# the baked light list (emissive lights for the night pass): Road America has no floodlights, so only the daylight
+# file's one 1,000 lm georeference lamp over the start line (assemble needs the resource; lesson 15)
+( cd vendor/kuwait-f1-mod/tools/egoformats && $PY -m egoformats.lightlist "$W/lighting/lights_none.json" \
+    "$W/lighting/roadame_light_list.bake.erp" > /dev/null )
 
 [ "${BUILD_UNTIL:-}" = "assemble" ] && { log "stop before assemble (BUILD_UNTIL)"; exit 0; }
 log "assemble (test1)"
