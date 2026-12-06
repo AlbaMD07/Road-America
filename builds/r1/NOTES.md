@@ -25,7 +25,7 @@ The hash must read `a0ff6a6a…4f46`.
 ## 3. The base
 
 - LilSki's Road America 1.0: `lilski_road_america_1.0.7z` `d8746eb1…e115`.
-- The user's game files `Dubai_game_files.zip` `9a4cf336…5c5f`; database `gamedatabases.2025.bin` (17 Nov) `2db2c235…0cf`.
+- The user's game files `Dubai_game_files.zip` `9a4cf336…ef5c`; database `gamedatabases.2025.bin` (17 Nov) `2db2c235…e0cf`.
 
 ## 4. Gates and checks (all passed before the zip)
 
