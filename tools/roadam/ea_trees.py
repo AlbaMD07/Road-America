@@ -42,9 +42,18 @@ TREE_FILE = "trees.kn5"                                   # Road America: LilSki
 TREE_MATERIALS = ("TREE1", "TREE2", "TREE3", "BUSH")      # TREEWALL (out to 5 km) leaves the import (build_scenery.sh)
 GROUND_KEYS = ("grass", "sand", "rock", "apron", "gravel", "dirt", "soil", "grandstandhill", "concrete_ext", "terrain")
 EDGE_CLEAR_M = 6.0
-MAX_TREES = 1550           # Bahrain's own count (1,542 speedtrees): his 4,449 cards as full EA trees ran a render out of
-                           # memory, and the game would carry 3x Bahrain's tree load.  Thinned evenly (a minimum gap,
-                           # found by bisection), so his layout stays (rows, wooded hills) at Bahrain's density
+# R2 (the user, 6 Dec: "all 27,482 trees if possible without affecting the track quality"): every card, none thinned
+# (R1 thinned to Bahrain's 1,550; RA_TREES_MAX=1550 gives R1's set back).  Split into layers of at most LAYER_MAX, EA's
+# own largest layer (Bahrain's barriers_static, 9,603 items; lesson 41: items per container within EA's), named
+# speedtrees, speedtrees_b, speedtrees_c ...
+import os                                                                                       # noqa: E402
+MAX_TREES = int(os.environ.get("RA_TREES_MAX", "0")) or None
+LAYER_MAX = 9600
+
+
+def layer_names(n_items: int) -> list[str]:
+    k = max(1, -(-n_items // LAYER_MAX))
+    return [LAYER] + [f"{LAYER}_{chr(ord('b') + j)}" for j in range(k - 1)]
 
 
 def cards(fn: Path) -> np.ndarray:
@@ -133,10 +142,12 @@ def main(pkg, gd, fn, out):
     e = Erp.read(pkg / f"{CODE}.erp")
     G = ground_of(e)
     K = cards(fn)
-    K = thin(K, MAX_TREES)
+    rep_cards = int(len(K))
+    if MAX_TREES:
+        K = thin(K, MAX_TREES)
     p, by = protos()
     rng = np.random.default_rng(16)
-    items, rep = [], {"cards_kept": int(len(K)), "placed": {}, "no_ground": 0, "near_track": 0}
+    items, rep = [], {"cards": rep_cards, "cards_kept": int(len(K)), "placed": {}, "no_ground": 0, "near_track": 0}
     _, i = kd.query(K[:, :2])
     lat = ((K[:, :2] - C[i]) * N[i]).sum(1)
     edge = np.where(lat > 0, lat - WL[i], -lat - WR[i])
@@ -158,24 +169,32 @@ def main(pkg, gd, fn, out):
         M[1, :3] = [0, sc, 0]
         M[2, :3] = [np.sin(a) * sc, 0, np.cos(a) * sc]
         M[3, :3] = [x, float(hits.max()) - TREE_SINK_M, z]
-        items.append(TS.place(it, LAYER, f"ea_tree_{len(items):05d}", M))
+        k = len(items) // LAYER_MAX                                  # its layer (names and ids carry it)
+        items.append(TS.place(it, LAYER if k == 0 else f"{LAYER}_{chr(ord('b') + k - 1)}", f"ea_tree_{len(items):05d}", M))
         rep["placed"][kind] = rep["placed"].get(kind, 0) + 1
     res = list(e.resources)
-    p.root.get("layer").value = LAYER
-    get_path(p.root, "instances").items = items
     tmpl = next(r for r in res if r.type == "WOInstances")
-    new = Resource.like(T + f"{CODE}-{LAYER}.layer", tmpl, [pkg_bytes_fresh(p)])
-    res = [r for r in res if r.name != new.name]
-    at = max(i for i, r in enumerate(res) if r.type == "WOInstances")
-    res.insert(at + 1, new)
     wn = T + f"{CODE}_common.wep"
-    wi = next(i for i, r in enumerate(res) if r.name == wn)
-    w = Pkg.parse(res[wi].fragments[0].data())
-    lay = w.root.get("layers")
-    if new.name not in {str(v.value) for v in lay.items}:
-        lay.items.append(Val.str(new.name))
-    res[wi] = Resource.like(wn, res[wi], [pkg_bytes_fresh(w)])
-    res, st = bundle(res, [new])
+    names = layer_names(len(items))
+    news = []
+    for j, ln in enumerate(names):
+        chunk = items[j * LAYER_MAX:(j + 1) * LAYER_MAX]
+        q = Pkg.parse(pkg_bytes_fresh(p))
+        q.root.get("layer").value = ln
+        get_path(q.root, "instances").items = chunk
+        new = Resource.like(T + f"{CODE}-{ln}.layer", tmpl, [pkg_bytes_fresh(q)])
+        res = [r for r in res if r.name != new.name]
+        at = max(i for i, r in enumerate(res) if r.type == "WOInstances")
+        res.insert(at + 1, new)
+        wi = next(i for i, r in enumerate(res) if r.name == wn)
+        w = Pkg.parse(res[wi].fragments[0].data())
+        lay = w.root.get("layers")
+        if new.name not in {str(v.value) for v in lay.items}:
+            lay.items.append(Val.str(new.name))
+        res[wi] = Resource.like(wn, res[wi], [pkg_bytes_fresh(w)])
+        news.append(new)
+    rep["layers"] = {ln: len(items[j * LAYER_MAX:(j + 1) * LAYER_MAX]) for j, ln in enumerate(names)}
+    res, st = bundle(res, news)
     if out.exists():
         shutil.rmtree(out)
     shutil.copytree(pkg, out, ignore=shutil.ignore_patterns("*.erp"))

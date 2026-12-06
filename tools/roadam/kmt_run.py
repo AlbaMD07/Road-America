@@ -201,6 +201,12 @@ EDITS: dict[str, list[tuple[str, str, object]]] = {
     "kuwaitpkg.dressing": [         # 0.32 (step 4b): Aragón's trees are EA's at Fenryr's tree positions (ea_trees.py), not
         ("TREE_TARGET = 600", "TREE_TARGET = 0", 1),   # dressing's palms and mesquite scattered on open ground
     ],
+    "kuwaitpkg.lint": [             # R2 (lesson 26): all 27,482 of LilSki's tree positions are EA trees, in layers of at
+        # most 9,600 (EA's largest layer, 9,603): speedtrees, speedtrees_b, _c ...  Lint checks layers by name, so the
+        # extra ones join every list speedtrees is in (off-track, soft, grounded): else they would go unmeasured (KMT H102)
+        ('"spectator_fences", "speedtrees",\n', '"spectator_fences", "speedtrees", "speedtrees_b", "speedtrees_c", "speedtrees_d",\n', 2),
+        ('SOFT_LAYERS = ("speedtrees", "skyline_trees")', 'SOFT_LAYERS = ("speedtrees", "speedtrees_b", "speedtrees_c", "speedtrees_d", "skyline_trees")', 1),
+    ],
     "kuwaitpkg.soundzones": [       # 0.30 (step 3): Aragón's trees are Fenryr's (in the terrain), not an EA speedtrees layer:
         # the ambient background counts his (tools/roadam/trees_xz.py -> ARAGON_TREES), as KMT counted its EA trees
         ('    r = by[f"eaid://environment_package/tracks/{CODE}/wep/{CODE}-speedtrees.layer"]',
