@@ -173,7 +173,13 @@ def main(obj, fn, rep_path=None, name="Terrain_Apron", backstops=True):
 
 if __name__ == "__main__":
     main(*sys.argv[1:])
-    # 0.42: the grass band beside the road (runoff_drawn.yaml) is clipped under his ground too (no fight with his grass);
-    # its backstop is already in (every Runoff_* face is copied down above)
-    main(sys.argv[1], sys.argv[2], (sys.argv[3].replace(".json", "_grass.json") if len(sys.argv) > 3 else None),
-         "Runoff_Grass", False)
+    # 0.42: the grass band beside the road (runoff_drawn.yaml) was clipped under his ground too (no fight with his grass);
+    # its backstop is already in (every Runoff_* face is copied down above).
+    # Road America R6 (lesson 31): since R5 his ground and the band are both EA's grass (ground_ea.py), so there is no
+    # fight to avoid, and the clip's footprint of his ground is not exactly what the terrain stage draws: wherever they
+    # differ the band was cut and nothing replaced it, a slot down to the apron's backstop 1-1.6 m below the road edge
+    # (black wedges at the road's edge in the lap renders).  The band is kept whole (RA_BAND_CLIP=1 restores the clip).
+    import os
+    if os.environ.get("RA_BAND_CLIP", "0") == "1":
+        main(sys.argv[1], sys.argv[2], (sys.argv[3].replace(".json", "_grass.json") if len(sys.argv) > 3 else None),
+             "Runoff_Grass", False)
