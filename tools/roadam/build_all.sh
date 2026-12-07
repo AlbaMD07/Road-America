@@ -27,9 +27,11 @@ log() { echo "[$(date +%H:%M:%S)] $*"; }
 GAR_FIRST=840; GAR_PITCH=15; GAR_LAT=6.95
 # BUILD_FROM=manifest: the finished stages up to the tree reach step are reused (h_<tag>/reach/package, the only stage
 # copy next_stage keeps); the manifest, lint and gates run again (for a failure after it)
-if [ "${BUILD_FROM:-}" = manifest ]; then
+# BUILD_FROM=lint: the finished package (h_<tag>/groundea/package, manifest included) is linted and gated again
+if [ "${BUILD_FROM:-}" = manifest ] || [ "${BUILD_FROM:-}" = lint ]; then
     H="$W/h_$TAG"; prev="$H/reach/package"
-    [ -f "$prev/roadame.erp" ] || { echo "BUILD_FROM=manifest: no $prev/roadame.erp" >&2; exit 1; }
+    [ "${BUILD_FROM}" = lint ] && prev="$H/groundea/package"
+    [ -f "$prev/roadame.erp" ] || { echo "BUILD_FROM=$BUILD_FROM: no $prev/roadame.erp" >&2; exit 1; }
 else
 if [ "${BUILD_FROM:-}" != assemble ]; then
 log "geometry"
@@ -296,6 +298,16 @@ PYTHONPATH="$PYTHONPATH:$R/../Dubai-Autodrome/tools/dubai" $K drop_reachable "$p
 next_stage "$H/reach/package"
 fi   # BUILD_FROM=manifest
 
+if [ "${BUILD_FROM:-}" != lint ]; then
+# R5 (lesson 29; the user, 7 Dec: "replace any land textures that are not of the standards of EA with EA's own"): his
+# photo ground, grey verge strips and AC asphalt, Bahrain's aerial macro under our apron and its desert beyond the grid
+# all go on EA's grass / paddock tarmac, one grass colour (tools/roadam/visual/ground_ea.py; materials only).  The reach
+# package stays as it is (BUILD_FROM=manifest starts from it)
+log "one ground in EA's textures (tools/roadam/visual/ground_ea.py)"
+$PY "$R/tools/roadam/visual/ground_ea.py" "$prev" "$H/groundea/package" > "$H/groundea.json" 2> "$H/groundea.log" \
+    || { tail -3 "$H/groundea.log"; exit 1; }
+prev="$H/groundea/package"
+
 log "manifest: Aragón's values (route3 wrote KMT's); then the database-checked values win where both set one"
 # R4 (lesson 28): the manifest steps edit manifest.json in place and ar_manifest appends its block, so a resumed run
 # (BUILD_FROM=manifest) doubled the difficulty ops: the manifest as the build left it is kept and restored first
@@ -306,6 +318,7 @@ $PY "$R/tools/roadam/career/apply_manifest.py" "$prev" "$R/tracks/road_america/m
 $PY "$R/tools/roadam/pace/ar_manifest.py" "$prev" "$H/pace" >> "$H/manifest.log"   # ERS block + difficulty slider
 # the crowd in EA's United States colours (texas: EA's Austin row, red / blue / black, bias 0.8), Dubai's tool, never edited; the copy slot's were Bahrain's
 $PY "$R/../Dubai-Autodrome/tools/dubai/crowd_colours.py" "$prev" "$H/pace/stockdb.json" texas >> "$H/manifest.log"
+fi   # BUILD_FROM=lint
 
 [ "${BUILD_UNTIL:-}" = "lint" ] && { log "stop before lint (BUILD_UNTIL)"; exit 0; }
 log "lint"
