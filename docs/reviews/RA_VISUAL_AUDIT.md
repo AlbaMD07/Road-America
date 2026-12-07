@@ -68,3 +68,15 @@ Plan view of LilSki's placed objects (`ac_veh_*`, tents, toilets, light towers):
 3. **The light towers** (2.2): ask, then remove the ones without a job.
 4. **Seating of his campground objects** (2.2): confirm in game, then drop per object.
 5. **His buildings and stands still wear his textures on flat normal maps** (every `ac_objects_*` material). They are not land, so they are out of this request. EA's own materials on his buildings would be a large job, one material at a time, starting with the biggest surfaces (bleachers 107k triangles).
+
+## 4. Steps 3-5, settled with Blender renders (7 Dec, after R5; `tools/roadam/render/`)
+
+- **Light towers (step 3): kept.** The 27 units (6 m trailers, 2.5 m tall) stand at corner-worker posts (each with a tent and a
+  toilet) and on paddock tarmac; one stands alone on grass. They have a job: no removal.
+- **Floating (step 4): none found.** Close renders of trailers and toilets show their shadows meeting the ground. The 8 m
+  patch measure (2.2) read slopes and banks as gaps: it is not a floating test.
+- **The black curves in the aerial renders** are his kart track's and access roads' asphalt seen edge-on (R4 shows the
+  same); top-down they are roads, not holes.
+- **His buildings and stands (step 5): kept as they are.** At race distance they read clean and coloured (the Elkhart Lake
+  party deck's own signage, white tents, grey sheds); EA's materials would cost his circuit's identity for a normal map
+  nobody sees from the track.
