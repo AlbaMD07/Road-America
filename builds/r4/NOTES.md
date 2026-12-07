@@ -24,7 +24,7 @@ The hash must read `db7cc35d…c9ed`. Remove R3 (1.2.0) from Swofty first: they 
 | | AI | The user |
 |---|---|---|
 | Carousel exit, s 3,700-3,830 | 22 runs 15-24 m into the gravel (most stopped, 0-17 km/h) | on track every lap |
-| T6 exit | 11 runs 4-6 m off | on track |
+| T6 exit | 7 laps all four wheels off (14 runs over 1 m, 4-6 m) | on track |
 | Speed through the Carousel (s 3,540-3,720) | 232-238 km/h, flat out | 224-231 km/h, lifting (throttle 0.6-0.85) |
 | Fast corners against the pace record | 15-22 km/h over it | |
 | Best lap | 1:40.667 (Sainz) | 1:38.718 |
