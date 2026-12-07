@@ -224,6 +224,12 @@ grep -E "^\| ai\.|origin|worst" "$H/pace.log" || true
 next_stage "$H/pace/race/package"
 rm -rf "${H:?}/pace/base" "${H:?}/pace/r0" "${H:?}/pace/build" "${H:?}/pace/relined.erp"
 # (Aragón 0.45's second brake line at its T8 is Aragón's own fix: not carried over)
+# R4 (lesson 28; Dubai 64): a brake line wherever a fast human lifts and the race AI ran flat and off (the user's race,
+# 7 Dec: 22 AI excursions 15-24 m into the gravel at the Carousel's exit, 7 at T6). Settings of a 1.00 line x 0.92
+log "brake lines at T6, the Carousel (two) and T14 (tools/roadam/brake_insert.py; lesson 28)"
+$K brake_insert "$prev" "$GD" "$H/brakeins/package" 45:40:2830:0.92:50 64:60:3550:0.92:50 67:64:3670:0.92:50 \
+    105:100:5410:0.92:110 > "$H/brakeins.log" 2>&1 || { tail -3 "$H/brakeins.log"; exit 1; }
+next_stage "$H/brakeins/package"
 
 log "the track's sound zones: ambient reverb and background, corner pass-bys, fence whooshes (0.30; KMT soundzones)"
 $K kuwaitpkg.soundzones --base "$prev" --gamedata "$GD" --out "$H/sound" --tag "$TAG" > "$H/sound.log" 2>&1
@@ -291,6 +297,9 @@ next_stage "$H/reach/package"
 fi   # BUILD_FROM=manifest
 
 log "manifest: Aragón's values (route3 wrote KMT's); then the database-checked values win where both set one"
+# R4 (lesson 28): the manifest steps edit manifest.json in place and ar_manifest appends its block, so a resumed run
+# (BUILD_FROM=manifest) doubled the difficulty ops: the manifest as the build left it is kept and restored first
+if [ -f "$H/manifest.pre.json" ]; then cp "$H/manifest.pre.json" "$prev/manifest.json"; else cp "$prev/manifest.json" "$H/manifest.pre.json"; fi
 $PY "$R/tools/roadam/manifest_aragon.py" "$prev" "$GD" > "$H/manifest.log"
 $PY "$R/tools/roadam/career/apply_manifest.py" "$prev" "$R/tracks/road_america/manifest_aragon.json" \
     --db "$R/third_party_private/db/gamedatabases.2025.bin" >> "$H/manifest.log" 2>&1
