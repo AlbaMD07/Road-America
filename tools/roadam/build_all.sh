@@ -27,10 +27,10 @@ log() { echo "[$(date +%H:%M:%S)] $*"; }
 GAR_FIRST=840; GAR_PITCH=15; GAR_LAT=6.95
 # BUILD_FROM=manifest: the finished stages up to the tree reach step are reused (h_<tag>/reach/package, the only stage
 # copy next_stage keeps); the manifest, lint and gates run again (for a failure after it)
-# BUILD_FROM=lint: the finished package (h_<tag>/groundea/package, manifest included) is linted and gated again
+# BUILD_FROM=lint: the finished package (h_<tag>/markup/package, manifest included) is linted and gated again
 if [ "${BUILD_FROM:-}" = manifest ] || [ "${BUILD_FROM:-}" = lint ]; then
     H="$W/h_$TAG"; prev="$H/reach/package"
-    [ "${BUILD_FROM}" = lint ] && prev="$H/groundea/package"
+    [ "${BUILD_FROM}" = lint ] && prev="$H/markup/package"
     [ -f "$prev/roadame.erp" ] || { echo "BUILD_FROM=$BUILD_FROM: no $prev/roadame.erp" >&2; exit 1; }
 else
 if [ "${BUILD_FROM:-}" != assemble ]; then
@@ -284,7 +284,7 @@ $K ea_trees "$prev" "$GD" "$R/third_party_private/ra_ac" "$H/trees/package" > "$
 next_stage "$H/trees/package"
 log "EA's knock-over brake boards, 150 / 100 / 50 m before the heavy stops: official T1, T5, T8, T12 (Canada), T14 (trackgen T2, T4, T7, T12, T15; LilSki has none)"
 $K kuwaitpkg.brakeboards --base "$prev" --gamedata "$GD" --collision "$TRN" --out "$H/boards" --tag "$TAG" \
-    --corners T2:pzero,T4:dhl,T7:louis_vuitton,T12:gulf_air,T15:dhl > "$H/boards.log" 2>&1 || { tail -3 "$H/boards.log"; exit 1; }
+    --corners T2:pzero,T4:dhl,T7:louis_vuitton,T12:pzero,T15:dhl > "$H/boards.log" 2>&1 || { tail -3 "$H/boards.log"; exit 1; }
 next_stage "$H/boards/package"
 # trees on his slopes: a footprint corner stood up to 6 m over the falling ground (0.32: lint scene.seating 82 / 12);
 # Dubai's seat_fix (never edited) moves each tree by lint's own gap, nothing else (Dubai lesson 71)
@@ -307,6 +307,15 @@ log "one ground in EA's textures (tools/roadam/visual/ground_ea.py)"
 $PY "$R/tools/roadam/visual/ground_ea.py" "$prev" "$H/groundea/package" > "$H/groundea.json" 2> "$H/groundea.log" \
     || { tail -3 "$H/groundea.log"; exit 1; }
 prev="$H/groundea/package"
+# R8 (career audit, 8 Dec): the markup types EA's Bahrain has and Road America lacked (turn assist, crowd excitement,
+# AI overrides, tyre fault, pit lockup), by Bahrain's rule on Road America's corners (tools/roadam/visual/markup_ea.py)
+log "EA's missing markup (tools/roadam/visual/markup_ea.py)"
+PYTHONPATH="$PYTHONPATH:$R/tools/roadam/visual:$R/../Dubai-Autodrome/tools/dubai" $K markup_ea "$prev" "$GD" "$H/markup/package" \
+    "$H/markup.json" > "$H/markup.log" 2>&1 || { tail -3 "$H/markup.log"; exit 1; }
+# and the garages' rain blockers, Bahrain's pair per garage (KMT's ambience drops Bahrain's vfx placements)
+PYTHONPATH="$PYTHONPATH:$R/tools/roadam/visual" $K rain_blockers "$H/markup/package" >> "$H/markup.log" 2>&1 \
+    || { tail -3 "$H/markup.log"; exit 1; }
+prev="$H/markup/package"
 
 log "manifest: Aragón's values (route3 wrote KMT's); then the database-checked values win where both set one"
 # R4 (lesson 28): the manifest steps edit manifest.json in place and ar_manifest appends its block, so a resumed run
