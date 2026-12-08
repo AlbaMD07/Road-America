@@ -1,0 +1,69 @@
+{
+ "added": {
+  "visually_impaired_turn_assist": 55,
+  "crowd_excitement_zone": 4,
+  "ai_override": 2,
+  "canned_event_wheel_fault": 1,
+  "canned_event_wheel_lockup": 1
+ },
+ "turns": {
+  "T1": {
+   "brake_at": 552,
+   "min_kmh": 211
+  },
+  "T3": {
+   "brake_at": 1008,
+   "min_kmh": 152
+  },
+  "T5": {
+   "brake_at": 2185,
+   "min_kmh": 103
+  },
+  "T6": {
+   "brake_at": 2504,
+   "min_kmh": 122
+  },
+  "T8": {
+   "brake_at": 3133,
+   "min_kmh": 117
+  },
+  "T12": {
+   "brake_at": 4986,
+   "min_kmh": 127
+  },
+  "T14": {
+   "brake_at": 5634,
+   "min_kmh": 152
+  }
+ },
+ "crowd_stands": [
+  {
+   "s": [
+    2280,
+    2477
+   ],
+   "zones": 52
+  },
+  {
+   "s": [
+    88,
+    167
+   ],
+   "zones": 40
+  },
+  {
+   "s": [
+    3225,
+    3279
+   ],
+   "zones": 21
+  },
+  {
+   "s": [
+    556,
+    604
+   ],
+   "zones": 16
+  }
+ ]
+}
