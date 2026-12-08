@@ -1,0 +1,1801 @@
+{
+ "set": [
+  [
+   "Track",
+   "ai_track_difficulties.f1_2023_story_vehicle_package.time",
+   "98.1623,95.6753,93.2263,90.8537,88.4383,87.2326,86.0284,85.6439,85.2171,84.8401",
+   "105.258,103.148,100.808,97.667,95.211,94.180,92.984,92.537,92.096,91.653",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1_2023_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1_2024_beta_vehicle_package.time",
+   "96.9333,94.5382,92.1421,89.7421,87.3845,86.1658,85.009,84.4675,84.0433,83.485",
+   "103.940,101.922,99.636,96.472,94.077,93.028,91.882,91.266,90.827,90.189",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1_2024_equal_performance_vehicle_package.time",
+   "97.3045,94.7966,92.515,90.1505,87.7036,86.515,85.316,84.8103,84.3033,83.8492",
+   "104.338,102.201,100.039,96.911,94.421,93.405,92.214,91.636,91.108,90.583",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1_2024_story_vehicle_package.time",
+   "101.74,99.295,96.7777,94.2156,91.7519,90.4297,89.2294,88.6801,88.1315,87.6031",
+   "109.095,107.050,104.648,101.281,98.779,97.631,96.444,95.818,95.245,94.638",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1_2024_vehicle_package.time",
+   "97.3045,94.7966,92.515,90.1505,87.7036,86.515,85.316,84.8103,84.3033,83.8492",
+   "104.338,102.201,100.039,96.911,94.421,93.405,92.214,91.636,91.108,90.583",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1_2024_world_vehicle_package.time",
+   "98.4482,95.9942,93.661,91.226,88.7387,87.5573,86.354,85.8435,85.2681,84.765",
+   "105.773,103.522,101.299,98.100,95.706,94.618,93.398,92.859,92.204,91.660",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_world_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1_2025_equal_performance_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1_2025_story_vehicle_package.time",
+   "101.74,99.295,96.7777,94.2156,91.7519,90.4297,89.2294,88.6801,88.1315,87.6031",
+   "109.095,107.050,104.648,101.281,98.779,97.631,96.444,95.818,95.245,94.638",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1_2026_equal_performance_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "106.461,104.480,101.837,98.827,96.392,95.149,94.029,93.457,92.904,92.354",
+   "Bahrain's x Road America/Bahrain per step of f1_2026_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_classics_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f1_2010_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f1_2011_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f1_2012_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f1_2013_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f1_2014_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f1_2015_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f1_2016_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f1_2017_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f1_2018_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f1_2019_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f1_2020_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f1_2021_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f1_2022_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f1_2023_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f1_2024_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f2_2017_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f2_2018_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f2_2019_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f2_2020_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f2_2021_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f2_2022_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f2_2023_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1cg_f2_2024_vehicle_package.time",
+   "98.2731,95.8756,93.3493,91.0589,88.6029,87.3768,86.1871,85.6563,85.1516,84.6556",
+   "105.377,103.364,100.941,97.887,95.389,94.335,93.156,92.550,92.025,91.454",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f2_2022_story_vehicle_package.time",
+   "98.1623,95.6753,93.2263,90.8537,88.4383,87.2326,86.0284,85.6439,85.2171,84.8401",
+   "105.258,103.148,100.808,97.667,95.211,94.180,92.984,92.537,92.096,91.653",
+   "Bahrain's x Road America/Bahrain per step of f1_2025_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f2_2022_vehicle_package.time",
+   "110.592,107.769,105.043,102.393,99.5973,98.2644,96.9331,96.4225,96.0883,95.6193",
+   "118.933,116.582,114.041,110.471,107.898,106.378,105.184,104.656,104.224,103.757",
+   "Bahrain's x Road America/Bahrain per step of f2_2024_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f2_2023_vehicle_package.time",
+   "111.12,108.363,105.638,102.919,100.211,98.8573,97.4681,96.8954,96.3315,95.7142",
+   "119.501,117.224,114.687,111.038,108.563,107.020,105.765,105.169,104.488,103.859",
+   "Bahrain's x Road America/Bahrain per step of f2_2024_vehicle_package (EA's shape kept)"
+  ],
+  [
+   "Track",
+   "continent",
+   "AsiaAndOceania",
+   "Americas",
+   "EA's North and South American tracks: {'Americas': 6}"
+  ],
+  [
+   "Track",
+   "league_description",
+   "lng_calendar_league_event_desc_bhr",
+   "lng_track_road_america_league",
+   "Road America's own league text (lang.set)"
+  ],
+  [
+   "Track",
+   "trophyType",
+   "trophy_closed_a",
+   "trophy_open_b",
+   "Austin's (the United States Grand Prix's)"
+  ],
+  [
+   "Track",
+   "Weather_0.states",
+   "2",
+   "3",
+   "EA's majority outside the desert tracks {'3': 7, '5': 4, '6': 4, '4': 5} (Bahrain 2)"
+  ],
+  [
+   "f1",
+   "TrackGeneralData_0.weekend_day",
+   "2",
+   "21",
+   "21 June: Road America's late-June daylight (R1)"
+  ],
+  [
+   "f1",
+   "TrackGeneralData_0.weekend_month",
+   "3",
+   "6",
+   "June"
+  ],
+  [
+   "f1",
+   "TrackGeneralData_0.trophyType",
+   "trophy_closed_a",
+   "trophy_open_b",
+   "as the Track row's"
+  ],
+  [
+   "f2",
+   "TrackGeneralData_0.weekend_day",
+   "1",
+   "21",
+   "21 June: Road America's late-June daylight (R1)"
+  ],
+  [
+   "f2",
+   "TrackGeneralData_0.weekend_month",
+   "4",
+   "6",
+   "June"
+  ],
+  [
+   "f2",
+   "TrackGeneralData_0.trophyType",
+   "trophy_closed_a",
+   "trophy_open_b",
+   "as the Track row's"
+  ],
+  [
+   "f2",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_2",
+   "7",
+   "8.1",
+   "Bahrain's x burn 1.152 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_3",
+   "11",
+   "12.7",
+   "Bahrain's x burn 1.152 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_5",
+   "17",
+   "19.6",
+   "Bahrain's x burn 1.152 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_9",
+   "19",
+   "21.9",
+   "Bahrain's x burn 1.152 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_100",
+   "65",
+   "61.8",
+   "Bahrain's x burn 1.152 x lap share 0.826 (race 2)"
+  ],
+  [
+   "f2",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_25",
+   "19",
+   "18.2",
+   "Bahrain's x burn 1.152 x lap share 0.833 (race 2)"
+  ],
+  [
+   "f2",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_50",
+   "36",
+   "34.6",
+   "Bahrain's x burn 1.152 x lap share 0.833 (race 2)"
+  ],
+  [
+   "sprint_f1_2023",
+   "TrackGeneralData_0.weekend_day",
+   "1",
+   "21",
+   "21 June: Road America's late-June daylight (R1)"
+  ],
+  [
+   "sprint_f1_2023",
+   "TrackGeneralData_0.weekend_month",
+   "4",
+   "6",
+   "June"
+  ],
+  [
+   "sprint_f1_2023",
+   "TrackGeneralData_0.trophyType",
+   "trophy_closed_a",
+   "trophy_open_b",
+   "as the Track row's"
+  ],
+  [
+   "sprint_f1_2023",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_10",
+   "30.4",
+   "35.1",
+   "Bahrain's x burn 1.154 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2023",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_15",
+   "30.4",
+   "35.1",
+   "Bahrain's x burn 1.154 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2023",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_2",
+   "5.2",
+   "6.0",
+   "Bahrain's x burn 1.154 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2023",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_20",
+   "30.4",
+   "35.1",
+   "Bahrain's x burn 1.154 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2023",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_3",
+   "8.2",
+   "9.5",
+   "Bahrain's x burn 1.154 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2023",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_5",
+   "11.9",
+   "13.7",
+   "Bahrain's x burn 1.154 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2023",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_9",
+   "28.3",
+   "32.7",
+   "Bahrain's x burn 1.154 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2023",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_100",
+   "106.5",
+   "99.2",
+   "Bahrain's x burn 1.154 x lap share 0.807 (race 2)"
+  ],
+  [
+   "sprint_f1_2023",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_25",
+   "28.3",
+   "26.1",
+   "Bahrain's x burn 1.154 x lap share 0.800 (race 2)"
+  ],
+  [
+   "sprint_f1_2023",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_35",
+   "39.2",
+   "38.4",
+   "Bahrain's x burn 1.154 x lap share 0.850 (race 2)"
+  ],
+  [
+   "sprint_f1_2023",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_50",
+   "55.6",
+   "50.9",
+   "Bahrain's x burn 1.154 x lap share 0.793 (race 2)"
+  ],
+  [
+   "sprint_f1_2024",
+   "TrackGeneralData_0.weekend_day",
+   "2",
+   "21",
+   "21 June: Road America's late-June daylight (R1)"
+  ],
+  [
+   "sprint_f1_2024",
+   "TrackGeneralData_0.weekend_month",
+   "3",
+   "6",
+   "June"
+  ],
+  [
+   "sprint_f1_2024",
+   "TrackGeneralData_0.trophyType",
+   "trophy_closed_a",
+   "trophy_open_b",
+   "as the Track row's"
+  ],
+  [
+   "sprint_f1_2024",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_10",
+   "30.4",
+   "35.1",
+   "Bahrain's x burn 1.153 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2024",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_15",
+   "30.4",
+   "35.1",
+   "Bahrain's x burn 1.153 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2024",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_2",
+   "5.2",
+   "6.0",
+   "Bahrain's x burn 1.153 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2024",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_20",
+   "30.4",
+   "35.1",
+   "Bahrain's x burn 1.153 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2024",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_3",
+   "10.2",
+   "11.8",
+   "Bahrain's x burn 1.153 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2024",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_5",
+   "13.9",
+   "16.0",
+   "Bahrain's x burn 1.153 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2024",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_9",
+   "30.3",
+   "34.9",
+   "Bahrain's x burn 1.153 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2024",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_100",
+   "110",
+   "102.4",
+   "Bahrain's x burn 1.153 x lap share 0.807 (race 2)"
+  ],
+  [
+   "sprint_f1_2024",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_25",
+   "30.3",
+   "27.9",
+   "Bahrain's x burn 1.153 x lap share 0.800 (race 2)"
+  ],
+  [
+   "sprint_f1_2024",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_35",
+   "41.3",
+   "40.5",
+   "Bahrain's x burn 1.153 x lap share 0.850 (race 2)"
+  ],
+  [
+   "sprint_f1_2024",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_50",
+   "57.8",
+   "52.9",
+   "Bahrain's x burn 1.153 x lap share 0.793 (race 2)"
+  ],
+  [
+   "f2_2023",
+   "TrackGeneralData_0.weekend_day",
+   "4",
+   "21",
+   "21 June: Road America's late-June daylight (R1)"
+  ],
+  [
+   "f2_2023",
+   "TrackGeneralData_0.weekend_month",
+   "3",
+   "6",
+   "June"
+  ],
+  [
+   "f2_2023",
+   "TrackGeneralData_0.trophyType",
+   "trophy_closed_a",
+   "trophy_open_b",
+   "as the Track row's"
+  ],
+  [
+   "f2_2023",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_10",
+   "25",
+   "28.8",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2023",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_15",
+   "25",
+   "28.8",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2023",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_2",
+   "7",
+   "8.1",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2023",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_20",
+   "25",
+   "28.8",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2023",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_3",
+   "13.4",
+   "15.4",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2023",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_5",
+   "18.5",
+   "21.3",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2023",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_9",
+   "26",
+   "29.9",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2023",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_100",
+   "86.5",
+   "84.0",
+   "Bahrain's x burn 1.151 x lap share 0.844 (race 2)"
+  ],
+  [
+   "f2_2023",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_25",
+   "26",
+   "26.2",
+   "Bahrain's x burn 1.151 x lap share 0.875 (race 2)"
+  ],
+  [
+   "f2_2023",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_35",
+   "33.6",
+   "32.2",
+   "Bahrain's x burn 1.151 x lap share 0.833 (race 2)"
+  ],
+  [
+   "f2_2023",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_50",
+   "46.2",
+   "46.5",
+   "Bahrain's x burn 1.151 x lap share 0.875 (race 2)"
+  ],
+  [
+   "sprint_f1_2025",
+   "TrackGeneralData_0.weekend_day",
+   "1",
+   "21",
+   "21 June: Road America's late-June daylight (R1)"
+  ],
+  [
+   "sprint_f1_2025",
+   "TrackGeneralData_0.weekend_month",
+   "4",
+   "6",
+   "June"
+  ],
+  [
+   "sprint_f1_2025",
+   "TrackGeneralData_0.trophyType",
+   "trophy_closed_a",
+   "trophy_open_b",
+   "as the Track row's"
+  ],
+  [
+   "sprint_f1_2025",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_10",
+   "30.4",
+   "35.1",
+   "Bahrain's x burn 1.153 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2025",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_15",
+   "30.4",
+   "35.1",
+   "Bahrain's x burn 1.153 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2025",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_2",
+   "5.2",
+   "6.0",
+   "Bahrain's x burn 1.153 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2025",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_20",
+   "30.4",
+   "35.1",
+   "Bahrain's x burn 1.153 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2025",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_3",
+   "10.2",
+   "11.8",
+   "Bahrain's x burn 1.153 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2025",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_5",
+   "13.9",
+   "16.0",
+   "Bahrain's x burn 1.153 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2025",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_9",
+   "30.3",
+   "34.9",
+   "Bahrain's x burn 1.153 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2025",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_100",
+   "110",
+   "102.4",
+   "Bahrain's x burn 1.153 x lap share 0.807 (race 2)"
+  ],
+  [
+   "sprint_f1_2025",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_25",
+   "30.3",
+   "27.9",
+   "Bahrain's x burn 1.153 x lap share 0.800 (race 2)"
+  ],
+  [
+   "sprint_f1_2025",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_35",
+   "41.3",
+   "40.5",
+   "Bahrain's x burn 1.153 x lap share 0.850 (race 2)"
+  ],
+  [
+   "sprint_f1_2025",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_50",
+   "57.8",
+   "52.9",
+   "Bahrain's x burn 1.153 x lap share 0.793 (race 2)"
+  ],
+  [
+   "f2_2024",
+   "TrackGeneralData_0.weekend_day",
+   "29",
+   "21",
+   "21 June: Road America's late-June daylight (R1)"
+  ],
+  [
+   "f2_2024",
+   "TrackGeneralData_0.weekend_month",
+   "2",
+   "6",
+   "June"
+  ],
+  [
+   "f2_2024",
+   "TrackGeneralData_0.trophyType",
+   "trophy_closed_a",
+   "trophy_open_b",
+   "as the Track row's"
+  ],
+  [
+   "f2_2024",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_10",
+   "25",
+   "28.8",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2024",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_15",
+   "25",
+   "28.8",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2024",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_2",
+   "7",
+   "8.1",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2024",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_20",
+   "25",
+   "28.8",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2024",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_3",
+   "13.4",
+   "15.4",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2024",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_5",
+   "18.5",
+   "21.3",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2024",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_9",
+   "26",
+   "29.9",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2024",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_100",
+   "86.5",
+   "84.0",
+   "Bahrain's x burn 1.151 x lap share 0.844 (race 2)"
+  ],
+  [
+   "f2_2024",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_25",
+   "26",
+   "26.2",
+   "Bahrain's x burn 1.151 x lap share 0.875 (race 2)"
+  ],
+  [
+   "f2_2024",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_35",
+   "33.6",
+   "32.2",
+   "Bahrain's x burn 1.151 x lap share 0.833 (race 2)"
+  ],
+  [
+   "f2_2024",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_50",
+   "46.2",
+   "46.5",
+   "Bahrain's x burn 1.151 x lap share 0.875 (race 2)"
+  ],
+  [
+   "sprint_multiclass",
+   "TrackGeneralData_0.weekend_day",
+   "1",
+   "21",
+   "21 June: Road America's late-June daylight (R1)"
+  ],
+  [
+   "sprint_multiclass",
+   "TrackGeneralData_0.weekend_month",
+   "4",
+   "6",
+   "June"
+  ],
+  [
+   "sprint_multiclass",
+   "TrackGeneralData_0.trophyType",
+   "trophy_closed_a",
+   "trophy_open_b",
+   "as the Track row's"
+  ],
+  [
+   "sprint_multiclass",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_10",
+   "30.4",
+   "35.1",
+   "Bahrain's x burn 1.154 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_multiclass",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_15",
+   "30.4",
+   "35.1",
+   "Bahrain's x burn 1.154 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_multiclass",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_2",
+   "5.2",
+   "6.0",
+   "Bahrain's x burn 1.154 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_multiclass",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_20",
+   "30.4",
+   "35.1",
+   "Bahrain's x burn 1.154 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_multiclass",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_3",
+   "8.2",
+   "9.5",
+   "Bahrain's x burn 1.154 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_multiclass",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_5",
+   "11.9",
+   "13.7",
+   "Bahrain's x burn 1.154 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_multiclass",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_9",
+   "28.3",
+   "32.7",
+   "Bahrain's x burn 1.154 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_multiclass",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_100",
+   "106.5",
+   "99.2",
+   "Bahrain's x burn 1.154 x lap share 0.807 (race 2)"
+  ],
+  [
+   "sprint_multiclass",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_25",
+   "28.3",
+   "26.1",
+   "Bahrain's x burn 1.154 x lap share 0.800 (race 2)"
+  ],
+  [
+   "sprint_multiclass",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_35",
+   "39.2",
+   "38.4",
+   "Bahrain's x burn 1.154 x lap share 0.850 (race 2)"
+  ],
+  [
+   "sprint_multiclass",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_50",
+   "55.6",
+   "50.9",
+   "Bahrain's x burn 1.154 x lap share 0.793 (race 2)"
+  ],
+  [
+   "f2_2025_sprint",
+   "TrackGeneralData_0.weekend_day",
+   "4",
+   "21",
+   "21 June: Road America's late-June daylight (R1)"
+  ],
+  [
+   "f2_2025_sprint",
+   "TrackGeneralData_0.weekend_month",
+   "3",
+   "6",
+   "June"
+  ],
+  [
+   "f2_2025_sprint",
+   "TrackGeneralData_0.trophyType",
+   "trophy_closed_a",
+   "trophy_open_b",
+   "as the Track row's"
+  ],
+  [
+   "f2_2025_sprint",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_10",
+   "25",
+   "28.8",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2025_sprint",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_15",
+   "25",
+   "28.8",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2025_sprint",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_2",
+   "7",
+   "8.1",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2025_sprint",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_20",
+   "25",
+   "28.8",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2025_sprint",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_3",
+   "13.4",
+   "15.4",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2025_sprint",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_5",
+   "18.5",
+   "21.3",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2025_sprint",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_9",
+   "26",
+   "29.9",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2025_sprint",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_100",
+   "86.5",
+   "84.0",
+   "Bahrain's x burn 1.151 x lap share 0.844 (race 2)"
+  ],
+  [
+   "f2_2025_sprint",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_25",
+   "26",
+   "26.2",
+   "Bahrain's x burn 1.151 x lap share 0.875 (race 2)"
+  ],
+  [
+   "f2_2025_sprint",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_35",
+   "33.6",
+   "32.2",
+   "Bahrain's x burn 1.151 x lap share 0.833 (race 2)"
+  ],
+  [
+   "f2_2025_sprint",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_50",
+   "46.2",
+   "46.5",
+   "Bahrain's x burn 1.151 x lap share 0.875 (race 2)"
+  ],
+  [
+   "f2_2025",
+   "TrackGeneralData_0.weekend_day",
+   "4",
+   "21",
+   "21 June: Road America's late-June daylight (R1)"
+  ],
+  [
+   "f2_2025",
+   "TrackGeneralData_0.weekend_month",
+   "3",
+   "6",
+   "June"
+  ],
+  [
+   "f2_2025",
+   "TrackGeneralData_0.trophyType",
+   "trophy_closed_a",
+   "trophy_open_b",
+   "as the Track row's"
+  ],
+  [
+   "f2_2025",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_10",
+   "25",
+   "28.8",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2025",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_15",
+   "25",
+   "28.8",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2025",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_2",
+   "7",
+   "8.1",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2025",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_20",
+   "25",
+   "28.8",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2025",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_3",
+   "13.4",
+   "15.4",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2025",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_5",
+   "18.5",
+   "21.3",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2025",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_9",
+   "26",
+   "29.9",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2025",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_100",
+   "86.5",
+   "84.0",
+   "Bahrain's x burn 1.151 x lap share 0.844 (race 2)"
+  ],
+  [
+   "f2_2025",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_25",
+   "26",
+   "26.2",
+   "Bahrain's x burn 1.151 x lap share 0.875 (race 2)"
+  ],
+  [
+   "f2_2025",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_35",
+   "33.6",
+   "32.2",
+   "Bahrain's x burn 1.151 x lap share 0.833 (race 2)"
+  ],
+  [
+   "f2_2025",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_50",
+   "46.2",
+   "46.5",
+   "Bahrain's x burn 1.151 x lap share 0.875 (race 2)"
+  ],
+  [
+   "f1_2026",
+   "TrackGeneralData_0.weekend_day",
+   "12",
+   "21",
+   "21 June: Road America's late-June daylight (R1)"
+  ],
+  [
+   "f1_2026",
+   "TrackGeneralData_0.weekend_month",
+   "4",
+   "6",
+   "June"
+  ],
+  [
+   "f1_2026",
+   "TrackGeneralData_0.trophyType",
+   "trophy_closed_a",
+   "trophy_open_b",
+   "as the Track row's"
+  ],
+  [
+   "sprint_f1_2026",
+   "TrackGeneralData_0.weekend_day",
+   "12",
+   "21",
+   "21 June: Road America's late-June daylight (R1)"
+  ],
+  [
+   "sprint_f1_2026",
+   "TrackGeneralData_0.weekend_month",
+   "4",
+   "6",
+   "June"
+  ],
+  [
+   "sprint_f1_2026",
+   "TrackGeneralData_0.trophyType",
+   "trophy_closed_a",
+   "trophy_open_b",
+   "as the Track row's"
+  ],
+  [
+   "sprint_f1_2026",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_10",
+   "16.9",
+   "19.5",
+   "Bahrain's x burn 1.152 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2026",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_15",
+   "23.5",
+   "27.1",
+   "Bahrain's x burn 1.152 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2026",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_2",
+   "6.3",
+   "7.3",
+   "Bahrain's x burn 1.152 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2026",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_20",
+   "30.1",
+   "34.7",
+   "Bahrain's x burn 1.152 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2026",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_3",
+   "7.6",
+   "8.8",
+   "Bahrain's x burn 1.152 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2026",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_5",
+   "10.3",
+   "11.9",
+   "Bahrain's x burn 1.152 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2026",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_9",
+   "15.6",
+   "18.0",
+   "Bahrain's x burn 1.152 x lap share 1.000 (race 2)"
+  ],
+  [
+   "sprint_f1_2026",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_100",
+   "81.3",
+   "75.6",
+   "Bahrain's x burn 1.152 x lap share 0.807 (race 2)"
+  ],
+  [
+   "sprint_f1_2026",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_25",
+   "22.2",
+   "20.5",
+   "Bahrain's x burn 1.152 x lap share 0.800 (race 2)"
+  ],
+  [
+   "sprint_f1_2026",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_35",
+   "30.1",
+   "29.5",
+   "Bahrain's x burn 1.152 x lap share 0.850 (race 2)"
+  ],
+  [
+   "sprint_f1_2026",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_50",
+   "43.3",
+   "39.5",
+   "Bahrain's x burn 1.152 x lap share 0.793 (race 2)"
+  ],
+  [
+   "f2_2026_sprint",
+   "TrackGeneralData_0.weekend_day",
+   "4",
+   "21",
+   "21 June: Road America's late-June daylight (R1)"
+  ],
+  [
+   "f2_2026_sprint",
+   "TrackGeneralData_0.weekend_month",
+   "3",
+   "6",
+   "June"
+  ],
+  [
+   "f2_2026_sprint",
+   "TrackGeneralData_0.trophyType",
+   "trophy_closed_a",
+   "trophy_open_b",
+   "as the Track row's"
+  ],
+  [
+   "f2_2026_sprint",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_10",
+   "25",
+   "28.8",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2026_sprint",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_15",
+   "25",
+   "28.8",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2026_sprint",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_2",
+   "7",
+   "8.1",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2026_sprint",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_20",
+   "25",
+   "28.8",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2026_sprint",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_3",
+   "13.4",
+   "15.4",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2026_sprint",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_5",
+   "18.5",
+   "21.3",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2026_sprint",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_9",
+   "26",
+   "29.9",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2026_sprint",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_100",
+   "86.5",
+   "84.0",
+   "Bahrain's x burn 1.151 x lap share 0.844 (race 2)"
+  ],
+  [
+   "f2_2026_sprint",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_25",
+   "26",
+   "26.2",
+   "Bahrain's x burn 1.151 x lap share 0.875 (race 2)"
+  ],
+  [
+   "f2_2026_sprint",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_35",
+   "33.6",
+   "32.2",
+   "Bahrain's x burn 1.151 x lap share 0.833 (race 2)"
+  ],
+  [
+   "f2_2026_sprint",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_50",
+   "46.2",
+   "46.5",
+   "Bahrain's x burn 1.151 x lap share 0.875 (race 2)"
+  ],
+  [
+   "f2_2026",
+   "TrackGeneralData_0.weekend_day",
+   "4",
+   "21",
+   "21 June: Road America's late-June daylight (R1)"
+  ],
+  [
+   "f2_2026",
+   "TrackGeneralData_0.weekend_month",
+   "3",
+   "6",
+   "June"
+  ],
+  [
+   "f2_2026",
+   "TrackGeneralData_0.trophyType",
+   "trophy_closed_a",
+   "trophy_open_b",
+   "as the Track row's"
+  ],
+  [
+   "f2_2026",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_10",
+   "25",
+   "28.8",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2026",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_15",
+   "25",
+   "28.8",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2026",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_2",
+   "7",
+   "8.1",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2026",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_20",
+   "25",
+   "28.8",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2026",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_3",
+   "13.4",
+   "15.4",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2026",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_5",
+   "18.5",
+   "21.3",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2026",
+   "TrackFuelSettings_0.RaceFuelSettings_1.laps_9",
+   "26",
+   "29.9",
+   "Bahrain's x burn 1.151 x lap share 1.000 (race 2)"
+  ],
+  [
+   "f2_2026",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_100",
+   "86.5",
+   "84.0",
+   "Bahrain's x burn 1.151 x lap share 0.844 (race 2)"
+  ],
+  [
+   "f2_2026",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_25",
+   "26",
+   "26.2",
+   "Bahrain's x burn 1.151 x lap share 0.875 (race 2)"
+  ],
+  [
+   "f2_2026",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_35",
+   "33.6",
+   "32.2",
+   "Bahrain's x burn 1.151 x lap share 0.833 (race 2)"
+  ],
+  [
+   "f2_2026",
+   "TrackFuelSettings_0.RaceFuelSettings_1.percent_50",
+   "46.2",
+   "46.5",
+   "Bahrain's x burn 1.151 x lap share 0.875 (race 2)"
+  ]
+ ],
+ "kept": [
+  [
+   "Track",
+   "ai_track_difficulties.f1_2023_pro_vehicle_package.time",
+   "120.0",
+   "Bahrain's placeholder (no AI pace for this package; EA's 120.0)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1_classic_vehicle_package.time",
+   "120.0",
+   "Bahrain's placeholder (no AI pace for this package; EA's 120.0)"
+  ],
+  [
+   "Track",
+   "ai_track_difficulties.f1_safetycar_package.time",
+   "120.0",
+   "Bahrain's placeholder (no AI pace for this package; EA's 120.0)"
+  ],
+  [
+   "Track",
+   "TrackVideo_0.value",
+   "track_map/bahrain.bk2",
+   "no Road America map video exists; any stock one shows another circuit"
+  ],
+  [
+   "Track",
+   "statId",
+   "3",
+   "Swofty assigns the new code's own stat id at activation"
+  ],
+  [
+   "Track",
+   "Tyres_0.tyre_grip_modifier",
+   "0.963",
+   "the AI's race level was set on it (KMT H99)"
+  ],
+  [
+   "f1",
+   "TyreData_0.compound_harder",
+   "Medium",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f1",
+   "TyreData_0.compound_medium",
+   "Soft",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f1",
+   "TyreData_0.compound_softer",
+   "SuperSoft",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f2",
+   "TyreData_0.compound_harder",
+   "F2_Hard",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f2",
+   "TyreData_0.compound_medium",
+   "F2_Soft",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f1_2023",
+   "TyreData_0.compound_harder",
+   "C1",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f1_2023",
+   "TyreData_0.compound_medium",
+   "C2",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f1_2023",
+   "TyreData_0.compound_softer",
+   "C3",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "sprint_f1_2023",
+   "TyreData_0.compound_harder",
+   "C1",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "sprint_f1_2023",
+   "TyreData_0.compound_medium",
+   "C2",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "sprint_f1_2023",
+   "TyreData_0.compound_softer",
+   "C3",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f1_2024",
+   "TyreData_0.compound_harder",
+   "C1",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f1_2024",
+   "TyreData_0.compound_medium",
+   "C2",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f1_2024",
+   "TyreData_0.compound_softer",
+   "C3",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "sprint_f1_2024",
+   "TyreData_0.compound_harder",
+   "C1",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "sprint_f1_2024",
+   "TyreData_0.compound_medium",
+   "C2",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "sprint_f1_2024",
+   "TyreData_0.compound_softer",
+   "C3",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f2_2023",
+   "TyreData_0.compound_harder",
+   "F2_Hard",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f2_2023",
+   "TyreData_0.compound_medium",
+   "F2_Soft",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f1_2025",
+   "TyreData_0.compound_harder",
+   "C1",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f1_2025",
+   "TyreData_0.compound_medium",
+   "C2",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f1_2025",
+   "TyreData_0.compound_softer",
+   "C3",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "sprint_f1_2025",
+   "TyreData_0.compound_harder",
+   "C1",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "sprint_f1_2025",
+   "TyreData_0.compound_medium",
+   "C2",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "sprint_f1_2025",
+   "TyreData_0.compound_softer",
+   "C3",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f2_2024",
+   "TyreData_0.compound_harder",
+   "F2_Hard",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f2_2024",
+   "TyreData_0.compound_medium",
+   "F2_Soft",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "multiclass",
+   "TyreData_0.compound_harder",
+   "C1",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "multiclass",
+   "TyreData_0.compound_medium",
+   "C2",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "multiclass",
+   "TyreData_0.compound_softer",
+   "C3",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "sprint_multiclass",
+   "TyreData_0.compound_harder",
+   "C1",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "sprint_multiclass",
+   "TyreData_0.compound_medium",
+   "C2",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "sprint_multiclass",
+   "TyreData_0.compound_softer",
+   "C3",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f2_2025_sprint",
+   "TyreData_0.compound_harder",
+   "F2_Hard",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f2_2025_sprint",
+   "TyreData_0.compound_medium",
+   "F2_Soft",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f2_2025",
+   "TyreData_0.compound_harder",
+   "F2_Hard",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f2_2025",
+   "TyreData_0.compound_medium",
+   "F2_Soft",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f1_2026",
+   "TyreData_0.compound_harder",
+   "C1",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f1_2026",
+   "TyreData_0.compound_medium",
+   "C2",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f1_2026",
+   "TyreData_0.compound_softer",
+   "C3",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "sprint_f1_2026",
+   "TyreData_0.compound_harder",
+   "C1",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "sprint_f1_2026",
+   "TyreData_0.compound_medium",
+   "C2",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "sprint_f1_2026",
+   "TyreData_0.compound_softer",
+   "C3",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f2_2026_sprint",
+   "TyreData_0.compound_harder",
+   "F2_Hard",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f2_2026_sprint",
+   "TyreData_0.compound_medium",
+   "F2_Soft",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f2_2026",
+   "TyreData_0.compound_harder",
+   "F2_Hard",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ],
+  [
+   "f2_2026",
+   "TyreData_0.compound_medium",
+   "F2_Soft",
+   "tyres the AI's race level was set on (KMT H99); A/B with a race"
+  ]
+ ]
+}

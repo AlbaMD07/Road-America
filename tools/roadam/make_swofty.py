@@ -12,8 +12,10 @@ ops in assets/track.json, the package under track/.  "Road America - <v>_PRIVATE
 `--db-sets` adds every Track-row value, the stats and the career tables (tracks/road_america/career.json) as db.sets
 (Dubai lessons 75 / 104 / 114: Swofty may not apply track_overrides on a code that already has a row).  On a new code
 a db.set that matches no row fails Swofty's build, and the row exists only after activation: off until opcheck
-confirms them on the user's database with the row made (Delhi's rule).  No trivia: a new code has no trivia row
-(Dubai lesson 70).  Names, stats and code come from track.json ($TRACK_JSON).
+confirms them on the user's database with the row made (Delhi's rule).  R7 turns it on: KMT shipped the same db.sets
+on its own new code kuwaitm (H97-H99: Track row, career tables, trivia) and they loaded; opcheck resolves a new code's
+row on the copy slot's (cloned at activation).  With --db-sets, the package's own_ops.json (own_values_ra.py: the
+league and trivia texts and trivia steps) is appended.  Names, stats and code come from track.json ($TRACK_JSON).
 """
 from __future__ import annotations
 
@@ -135,7 +137,7 @@ def write_addon(path: Path, sw: dict, ops: list[dict], pkg: Path | None = None, 
         if pkg is not None:
             z.writestr("track/manifest.json", json.dumps(man, indent=1, ensure_ascii=False) + "\n")
             for f in sorted(pkg.rglob("*")):
-                if f.is_file() and f.name != "manifest.json":
+                if f.is_file() and f.name not in ("manifest.json", "own_ops.json", "own_values_report.json"):
                     z.write(f, "track/" + f.relative_to(pkg).as_posix())
     with zipfile.ZipFile(path) as t:
         bad = t.testzip()
@@ -159,7 +161,10 @@ def main(argv) -> int:
               "compat": {"game": "f1_25"}}
     sw = dict(common, id="track.road_america", name="Road America", operations={"assets": ["assets/track.json"]})
     made = [out / f"Road America - {sv}_PRIVATE.swoftyaddon"]
-    write_addon(made[0], sw, track_ops(src, "--db-sets" in argv), pkg, manifest(src, version))
+    ops = track_ops(src, "--db-sets" in argv)
+    if "--db-sets" in argv and (pkg / "own_ops.json").exists():     # R7: own_values_ra.py's texts and trivia
+        ops += json.loads((pkg / "own_ops.json").read_text())["ops"]
+    write_addon(made[0], sw, ops, pkg, manifest(src, version))
     for p in made:
         print(f"{p.name}: {p.stat().st_size / 2**20:.1f} MiB")
     return 0

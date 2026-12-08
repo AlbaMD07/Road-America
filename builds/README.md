@@ -2,4 +2,8 @@
 
 | Build | Question | File | sha256 | State |
 |---|---|---|---|---|
-| — | none yet: the assembly waits for the user's Autopolis 1.1.5 (docs/PLAN.md §2) | | | |
+| R5 | the ground in EA's own textures | 1.4.0 | `e379ed1c…c78e` | superseded |
+| R6 | no black slots at the road's edge | 1.5.0 | `11f6596e…e9ec` | superseded |
+| R7 | Road America's own values reach the game (db.sets, ship gates) | 1.6.0 | `6a7d8f5f…2c3d` | delivered 8 Dec |
+
+Earlier builds (R1-R4): `builds/r*/NOTES.md`.
