@@ -54,3 +54,17 @@ hear the findings before any action; on 8 Dec they approved going ahead with wha
 AI pace gate (-0.00 %), timing-line origin (-5 m), EA's car model (7 tables), fom_car, ERS caps, garages (24, facing
 ~12 deg), cameras (every count as Bahrain), podium, marshals (32), worlds (12, none missing), grid (22, 8 m), safety
 car, flags (US flag correct), kerb colours, the EA ground (R5/R6), lint 0 FAIL at 995 cells.
+
+## Pit lane against the siblings' documented issues (9 Dec 2026, R8 package, measured)
+
+| Check (source) | Road America | Verdict |
+|---|---|---|
+| Pit wall stands per mode (Brno 41, Aragón 43) | f1 10, f1_26 11, f1_26 My Team 12, f1 My Team 11, previous/story 10+1, classic 11; at the boxes (pit s 837–1000) | present |
+| Stand clearance to the fast lane (Aragón 43: EA ≥ 4 m) | lane face 4.37–4.93 m from `pit_1` | pass |
+| Stand back against the wall (Dubai 130) | back face 5.44–6.21 m; pit wall mesh face 5.87 m, collision p5 5.96 m: 6 stand models (Haas, Cadillac, Renault, My Team, Konnersport) sink 0.2–0.35 m into the wall | cosmetic, open |
+| Engineers (Brno 41) | 12 `PitWallCharacter` in one shared layer at 5.19 m, one per box incl. My Team slots 991/1000; f1 and previous modes have 10 stands, so 2 engineers stand with no stand there | open (Bahrain's layout to be compared) |
+| Lane width (Brno 40, Aragón 42) | asphalt p10 13.3 m, median 19.7 m; narrowest about 7.5 m at pit s 464 (entry) | entry under Dubai's 8 m |
+| Entry grade (Dubai blueprint ≤ 4.5 %) | 11.9 % (5-point) at pit s 423, 9.6 % at s 471, all before the boxes; box section median 2.4 % | over Dubai's mark; the real entry climbs |
+| Main zone over the lane (Brno 40) | none along the entry and boxes (s 380–1106); from s 1107 the exit runs 3–10 m beside the track and the main zone covers it to the end | to decide: real exit blend lane |
+| Lane asphalt in no zone | s 300–318 and 568–600 (lint `trackspace.reach` 67 m²) | open |
+| Garage entry/exit | F1Garage facing 11.5° (Bahrain 12°), garages 15.75 m inside the pit list, safety car 7 m off route | pass |
