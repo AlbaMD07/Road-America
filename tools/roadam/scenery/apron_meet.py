@@ -22,8 +22,13 @@ from __future__ import annotations
 import numpy as np
 
 APRON = "kwt_outfield_sand_01"
-HIS = ("ac_aragon_grass_ext", "ac_aragon_grass_mult", "ac_aragon_rock", "ac_aragon_rock_b", "ac_aragon_rock_c",
-       "ac_aragon_sand", "ac_aragon_sandbrd")
+# Lesson 36 (the user, 9 Dec 2026, from Watkins Glen's lesson 39): Aragón's names stood here through R9, so nothing
+# matched and every build skipped the join ("skipped": "no join"): LilSki's ground ended over our apron with a step, a
+# black seam in low views.  His ground as the import names it (acprops `ac_<file>_<material>`; ground_ea.py,
+# docs/reviews/RA_VISUAL_AUDIT.md): the satellite grass, the verge strips and his access roads.  OUTERLAND (the far
+# plane) is left out, as Watkins Glen leaves out its own.
+HIS = ("ac_land_grassinside", "ac_land_grassoutside", "ac_land_grasstall", "ac_land_grasstallout", "ac_land_land1",
+       "ac_land_ltroad")
 OURS_PREFIX = ("kwt_gravel", "kwt_offtrack", "kwt_track", "kwt_kerb", "kwt_pit", "kwt_paddock", "kwt_infield")
 BLEND_M = 30.0
 GRID_M = 4.0
