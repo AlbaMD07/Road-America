@@ -6,7 +6,7 @@
 R="$(cd "$(dirname "$0")/../../.." && pwd)"
 cd "$R" && . tools/roadam/env.sh
 export TRACK_JSON="${TRACK_JSON_AUDIT:-$R/tracks/road_america/track.json}"
-D="${DUBAI:-$R/../dubai-autodrome}"
+D="${DUBAI:-$R/../Dubai-Autodrome}"   # the checkout's real name: lower case is no folder on a case-sensitive disk (fleet scorecard, 9 Dec)
 K="$R/vendor/kuwait-f1-mod/tools"
 export PYTHONPATH="$PYTHONPATH:$R/tools/roadam/audit:$R/tools/roadam/dubai:$D/tools/dubai:$K/camtrack:$K/audit/community/audit:$K/telemetry:$R/tools/roadam"
 cd "$K/package" && exec "$PY" "$R/tools/roadam/kmt_run.py" "$@"
