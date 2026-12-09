@@ -61,8 +61,8 @@ car, flags (US flag correct), kerb colours, the EA ground (R5/R6), lint 0 FAIL a
 |---|---|---|
 | Pit wall stands per mode (Brno 41, Aragón 43) | f1 10, f1_26 11, f1_26 My Team 12, f1 My Team 11, previous/story 10+1, classic 11; at the boxes (pit s 837–1000) | present |
 | Stand clearance to the fast lane (Aragón 43: EA ≥ 4 m) | lane face 4.37–4.93 m from `pit_1` | pass |
-| Stand back against the wall (Dubai 130) | back face 5.44–6.21 m; pit wall mesh face 5.87 m, collision p5 5.96 m: 6 stand models (Haas, Cadillac, Renault, My Team, Konnersport) sink 0.2–0.35 m into the wall | cosmetic, open |
-| Engineers (Brno 41) | 12 `PitWallCharacter` in one shared layer at 5.19 m, one per box incl. My Team slots 991/1000; f1 and previous modes have 10 stands, so 2 engineers stand with no stand there | open (Bahrain's layout to be compared) |
+| Stand back against the wall (Dubai 130) | measured at each stand against the wall there (the wall is 5.74–6.56 m from `pit_1`, not parallel): every back 0.31–0.67 m clear. The first reading (six stands in the wall) compared with the wall's median: wrong (lesson 35) | pass, unchanged |
+| Engineers (Brno 41) | R8: 12 `PitWallCharacter` in one shared layer, 2 on no stand in the 10-stand modes. R9: one layer per mode, Bahrain's engineers, one per stand, 0.91–1.01 m from the wall | fixed in R9 |
 | Lane width (Brno 40, Aragón 42) | asphalt p10 13.3 m, median 19.7 m; narrowest about 7.5 m at pit s 464 (entry) | entry under Dubai's 8 m |
 | Entry grade (Dubai blueprint ≤ 4.5 %) | 11.9 % (5-point) at pit s 423, 9.6 % at s 471, all before the boxes; box section median 2.4 % | over Dubai's mark; the real entry climbs |
 | Main zone over the lane (Brno 40) | none along the entry and boxes (s 380–1106); from s 1107 the exit runs 3–10 m beside the track and the main zone covers it to the end | to decide: real exit blend lane |

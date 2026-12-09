@@ -1,0 +1,747 @@
+{
+ "engineer_from_wall_m": [
+  0.91,
+  1.01
+ ],
+ "wall_face_m": {
+  "at_s": [
+   826.9,
+   1010.5
+  ],
+  "lat": [
+   5.74,
+   6.56
+  ],
+  "fit_resid_max_m": 0.043
+ },
+ "engineers": {
+  "f1_26": {
+   "bahrain_mode": "f1_26",
+   "placed": 11,
+   "stands": 11,
+   "team_matched": 11
+  },
+  "f1": {
+   "bahrain_mode": "f1",
+   "placed": 10,
+   "stands": 10,
+   "team_matched": 10
+  },
+  "f1_26_myteam": {
+   "bahrain_mode": "f1_26_myteam",
+   "placed": 12,
+   "stands": 12,
+   "team_matched": 12
+  },
+  "f1_myteam": {
+   "bahrain_mode": "f1_myteam",
+   "placed": 11,
+   "stands": 11,
+   "team_matched": 11
+  },
+  "classic": {
+   "bahrain_mode": "classic",
+   "placed": 11,
+   "stands": 11,
+   "team_matched": 11
+  },
+  "f1_previous_story": {
+   "bahrain_mode": "f1_previous_story",
+   "placed": 11,
+   "stands": 11,
+   "team_matched": 11
+  }
+ },
+ "worlds": {
+  "roadame_f1.wep": "animatedcharacters_f1.layer",
+  "roadame_f1_26.wep": "animatedcharacters_f1_26.layer",
+  "roadame_f1_myteam.wep": "animatedcharacters_f1_myteam.layer",
+  "roadame_f1_26_myteam.wep": "animatedcharacters_f1_26_myteam.layer",
+  "roadame_f2.wep": "animatedcharacters_f1.layer",
+  "roadame_f2_26.wep": "animatedcharacters_f1_26.layer",
+  "roadame_classic.wep": "animatedcharacters_classic.layer",
+  "roadame_f1_story.wep": "animatedcharacters_f1.layer",
+  "roadame_f1_previous_story.wep": "animatedcharacters_f1_previous_story.layer",
+  "roadame_f2_previous.wep": "animatedcharacters_f1.layer",
+  "roadame_f1_previous_myteam.wep": "animatedcharacters_f1_myteam.layer"
+ },
+ "modes": {
+  "f1_26": {
+   "bahrain_mode": "f1_26",
+   "placed": 11,
+   "stands": 11,
+   "team_matched": 11,
+   "bahrain_on_no_stand": [
+    {
+     "name": "PitWallCharacter_11",
+     "nearest_stand_m": 16.0
+    }
+   ],
+   "rows": [
+    {
+     "name": "PitWallCharacter_0",
+     "stand": "pit_perch_next_mclaren",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 4.87,
+     "s": 836.9,
+     "from_wall_m": 0.92
+    },
+    {
+     "name": "PitWallCharacter_1",
+     "stand": "pit_perch_next_mercedes",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 4.92,
+     "s": 856.2,
+     "from_wall_m": 0.95
+    },
+    {
+     "name": "PitWallCharacter_2",
+     "stand": "pit_perch_next_red_bull",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 4.95,
+     "s": 865.8,
+     "from_wall_m": 0.96
+    },
+    {
+     "name": "PitWallCharacter_3",
+     "stand": "pit_perch_next_ferrari",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.01,
+     "s": 885.0,
+     "from_wall_m": 0.99
+    },
+    {
+     "name": "PitWallCharacter_4",
+     "stand": "pit_perch_next_williams",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.08,
+     "s": 904.3,
+     "from_wall_m": 1.01
+    },
+    {
+     "name": "PitWallCharacter_5",
+     "stand": "pit_perch_next_toro_rosso",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.15,
+     "s": 913.9,
+     "from_wall_m": 0.98
+    },
+    {
+     "name": "PitWallCharacter_6",
+     "stand": "pit_perch_next_force_india",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.23,
+     "s": 933.2,
+     "from_wall_m": 0.99
+    },
+    {
+     "name": "PitWallCharacter_7",
+     "stand": "pit_perch_next_haas",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.32,
+     "s": 942.8,
+     "from_wall_m": 0.94
+    },
+    {
+     "name": "PitWallCharacter_8",
+     "stand": "pit_perch_next_sauber",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.4,
+     "s": 962.0,
+     "from_wall_m": 0.94
+    },
+    {
+     "name": "PitWallCharacter_9",
+     "stand": "pit_perch_next_renault",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.48,
+     "s": 971.6,
+     "from_wall_m": 0.91
+    },
+    {
+     "name": "PitWallCharacter_10",
+     "stand": "pit_perch_next_cadillac",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.55,
+     "s": 990.9,
+     "from_wall_m": 0.93
+    }
+   ]
+  },
+  "f1": {
+   "bahrain_mode": "f1",
+   "placed": 10,
+   "stands": 10,
+   "team_matched": 10,
+   "bahrain_on_no_stand": [
+    {
+     "name": "PitWallCharacter_10",
+     "nearest_stand_m": 16.0
+    },
+    {
+     "name": "PitWallCharacter_11",
+     "nearest_stand_m": 31.9
+    }
+   ],
+   "rows": [
+    {
+     "name": "PitWallCharacter_0",
+     "stand": "pit_perch_current_mclaren",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 4.87,
+     "s": 836.9,
+     "from_wall_m": 0.92
+    },
+    {
+     "name": "PitWallCharacter_1",
+     "stand": "pit_perch_current_ferrari",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 4.92,
+     "s": 856.2,
+     "from_wall_m": 0.95
+    },
+    {
+     "name": "PitWallCharacter_2",
+     "stand": "pit_perch_current_red_bull",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 4.95,
+     "s": 865.8,
+     "from_wall_m": 0.96
+    },
+    {
+     "name": "PitWallCharacter_3",
+     "stand": "pit_perch_current_mercedes",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.01,
+     "s": 885.0,
+     "from_wall_m": 0.99
+    },
+    {
+     "name": "PitWallCharacter_4",
+     "stand": "pit_perch_current_force_india",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.08,
+     "s": 904.3,
+     "from_wall_m": 1.01
+    },
+    {
+     "name": "PitWallCharacter_5",
+     "stand": "pit_perch_current_renault",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.15,
+     "s": 913.9,
+     "from_wall_m": 0.98
+    },
+    {
+     "name": "PitWallCharacter_6",
+     "stand": "pit_perch_current_haas",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.23,
+     "s": 933.2,
+     "from_wall_m": 0.99
+    },
+    {
+     "name": "PitWallCharacter_7",
+     "stand": "pit_perch_current_toro_rosso",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.32,
+     "s": 942.8,
+     "from_wall_m": 0.94
+    },
+    {
+     "name": "PitWallCharacter_8",
+     "stand": "pit_perch_current_williams",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.4,
+     "s": 962.0,
+     "from_wall_m": 0.94
+    },
+    {
+     "name": "PitWallCharacter_9",
+     "stand": "pit_perch_current_sauber",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.48,
+     "s": 971.6,
+     "from_wall_m": 0.91
+    }
+   ]
+  },
+  "f1_26_myteam": {
+   "bahrain_mode": "f1_26_myteam",
+   "placed": 12,
+   "stands": 12,
+   "team_matched": 12,
+   "bahrain_on_no_stand": [],
+   "rows": [
+    {
+     "name": "PitWallCharacter_0",
+     "stand": "pit_perch_next_mclaren",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 4.87,
+     "s": 836.9,
+     "from_wall_m": 0.92
+    },
+    {
+     "name": "PitWallCharacter_1",
+     "stand": "pit_perch_next_mercedes",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 4.92,
+     "s": 856.2,
+     "from_wall_m": 0.95
+    },
+    {
+     "name": "PitWallCharacter_2",
+     "stand": "pit_perch_next_red_bull",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 4.95,
+     "s": 865.8,
+     "from_wall_m": 0.96
+    },
+    {
+     "name": "PitWallCharacter_3",
+     "stand": "pit_perch_next_ferrari",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.01,
+     "s": 885.0,
+     "from_wall_m": 0.99
+    },
+    {
+     "name": "PitWallCharacter_4",
+     "stand": "pit_perch_next_williams",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.08,
+     "s": 904.3,
+     "from_wall_m": 1.01
+    },
+    {
+     "name": "PitWallCharacter_5",
+     "stand": "pit_perch_next_toro_rosso",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.15,
+     "s": 913.9,
+     "from_wall_m": 0.98
+    },
+    {
+     "name": "PitWallCharacter_6",
+     "stand": "pit_perch_next_force_india",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.23,
+     "s": 933.2,
+     "from_wall_m": 0.99
+    },
+    {
+     "name": "PitWallCharacter_7",
+     "stand": "pit_perch_next_haas",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.32,
+     "s": 942.8,
+     "from_wall_m": 0.94
+    },
+    {
+     "name": "PitWallCharacter_8",
+     "stand": "pit_perch_next_sauber",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.4,
+     "s": 962.0,
+     "from_wall_m": 0.94
+    },
+    {
+     "name": "PitWallCharacter_9",
+     "stand": "pit_perch_next_renault",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.48,
+     "s": 971.6,
+     "from_wall_m": 0.91
+    },
+    {
+     "name": "PitWallCharacter_10",
+     "stand": "pit_perch_next_cadillac",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.55,
+     "s": 990.9,
+     "from_wall_m": 0.93
+    },
+    {
+     "name": "PitWallCharacter_11",
+     "stand": "pit_perch_current_myteam_a",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.61,
+     "s": 1000.5,
+     "from_wall_m": 0.91
+    }
+   ]
+  },
+  "f1_myteam": {
+   "bahrain_mode": "f1_myteam",
+   "placed": 11,
+   "stands": 11,
+   "team_matched": 11,
+   "bahrain_on_no_stand": [
+    {
+     "name": "PitWallCharacter_11",
+     "nearest_stand_m": 16.0
+    }
+   ],
+   "rows": [
+    {
+     "name": "PitWallCharacter_0",
+     "stand": "pit_perch_current_mclaren",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 4.87,
+     "s": 836.9,
+     "from_wall_m": 0.92
+    },
+    {
+     "name": "PitWallCharacter_1",
+     "stand": "pit_perch_current_ferrari",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 4.92,
+     "s": 856.2,
+     "from_wall_m": 0.95
+    },
+    {
+     "name": "PitWallCharacter_2",
+     "stand": "pit_perch_current_red_bull",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 4.95,
+     "s": 865.8,
+     "from_wall_m": 0.96
+    },
+    {
+     "name": "PitWallCharacter_3",
+     "stand": "pit_perch_current_mercedes",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.01,
+     "s": 885.0,
+     "from_wall_m": 0.99
+    },
+    {
+     "name": "PitWallCharacter_4",
+     "stand": "pit_perch_current_force_india",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.08,
+     "s": 904.3,
+     "from_wall_m": 1.01
+    },
+    {
+     "name": "PitWallCharacter_5",
+     "stand": "pit_perch_current_renault",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.15,
+     "s": 913.9,
+     "from_wall_m": 0.98
+    },
+    {
+     "name": "PitWallCharacter_6",
+     "stand": "pit_perch_current_haas",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.23,
+     "s": 933.2,
+     "from_wall_m": 0.99
+    },
+    {
+     "name": "PitWallCharacter_7",
+     "stand": "pit_perch_current_toro_rosso",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.32,
+     "s": 942.8,
+     "from_wall_m": 0.94
+    },
+    {
+     "name": "PitWallCharacter_8",
+     "stand": "pit_perch_current_williams",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.4,
+     "s": 962.0,
+     "from_wall_m": 0.94
+    },
+    {
+     "name": "PitWallCharacter_9",
+     "stand": "pit_perch_current_sauber",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.48,
+     "s": 971.6,
+     "from_wall_m": 0.91
+    },
+    {
+     "name": "PitWallCharacter_10",
+     "stand": "pit_perch_current_myteam_a",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.55,
+     "s": 990.9,
+     "from_wall_m": 0.93
+    }
+   ]
+  },
+  "classic": {
+   "bahrain_mode": "classic",
+   "placed": 11,
+   "stands": 11,
+   "team_matched": 11,
+   "bahrain_on_no_stand": [
+    {
+     "name": "PitWallCharacter_11",
+     "nearest_stand_m": 16.0
+    }
+   ],
+   "rows": [
+    {
+     "name": "PitWallCharacter_0",
+     "stand": "pit_perch_invite_01",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 4.87,
+     "s": 836.9,
+     "from_wall_m": 0.92
+    },
+    {
+     "name": "PitWallCharacter_1",
+     "stand": "pit_perch_invite_2",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 4.92,
+     "s": 856.2,
+     "from_wall_m": 0.95
+    },
+    {
+     "name": "PitWallCharacter_2",
+     "stand": "pit_perch_invite_3",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 4.95,
+     "s": 865.8,
+     "from_wall_m": 0.96
+    },
+    {
+     "name": "PitWallCharacter_3",
+     "stand": "pit_perch_invite_4",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.01,
+     "s": 885.0,
+     "from_wall_m": 0.99
+    },
+    {
+     "name": "PitWallCharacter_4",
+     "stand": "pit_perch_invite_5",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.08,
+     "s": 904.3,
+     "from_wall_m": 1.01
+    },
+    {
+     "name": "PitWallCharacter_5",
+     "stand": "pit_perch_invite_6",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.15,
+     "s": 913.9,
+     "from_wall_m": 0.98
+    },
+    {
+     "name": "PitWallCharacter_6",
+     "stand": "pit_perch_invite_7",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.23,
+     "s": 933.2,
+     "from_wall_m": 0.99
+    },
+    {
+     "name": "PitWallCharacter_7",
+     "stand": "pit_perch_invite_8",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.32,
+     "s": 942.8,
+     "from_wall_m": 0.94
+    },
+    {
+     "name": "PitWallCharacter_8",
+     "stand": "pit_perch_invite_9",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.4,
+     "s": 962.0,
+     "from_wall_m": 0.94
+    },
+    {
+     "name": "PitWallCharacter_9",
+     "stand": "pit_perch_invite_10",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.48,
+     "s": 971.6,
+     "from_wall_m": 0.91
+    },
+    {
+     "name": "PitWallCharacter_10",
+     "stand": "pit_perch_invite_11",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.55,
+     "s": 990.9,
+     "from_wall_m": 0.93
+    }
+   ]
+  },
+  "f1_previous_story": {
+   "bahrain_mode": "f1_previous_story",
+   "placed": 11,
+   "stands": 11,
+   "team_matched": 11,
+   "bahrain_on_no_stand": [
+    {
+     "name": "PitWallCharacter_11",
+     "nearest_stand_m": 16.0
+    }
+   ],
+   "rows": [
+    {
+     "name": "PitWallCharacter_0",
+     "stand": "pit_perch_previous_red_bull",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 4.87,
+     "s": 836.9,
+     "from_wall_m": 0.92
+    },
+    {
+     "name": "PitWallCharacter_1",
+     "stand": "pit_perch_previous_mercedes",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 4.92,
+     "s": 856.2,
+     "from_wall_m": 0.95
+    },
+    {
+     "name": "PitWallCharacter_2",
+     "stand": "pit_perch_previous_ferrari",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 4.95,
+     "s": 865.8,
+     "from_wall_m": 0.96
+    },
+    {
+     "name": "PitWallCharacter_3",
+     "stand": "pit_perch_previous_mclaren",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.01,
+     "s": 885.0,
+     "from_wall_m": 0.99
+    },
+    {
+     "name": "PitWallCharacter_4",
+     "stand": "pit_perch_previous_force_india",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.08,
+     "s": 904.3,
+     "from_wall_m": 1.01
+    },
+    {
+     "name": "PitWallCharacter_5",
+     "stand": "pit_perch_previous_renault",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.15,
+     "s": 913.9,
+     "from_wall_m": 0.98
+    },
+    {
+     "name": "PitWallCharacter_6",
+     "stand": "pit_perch_previous_williams",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.23,
+     "s": 933.2,
+     "from_wall_m": 0.99
+    },
+    {
+     "name": "PitWallCharacter_7",
+     "stand": "pit_perch_previous_toro_rosso",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.32,
+     "s": 942.8,
+     "from_wall_m": 0.94
+    },
+    {
+     "name": "PitWallCharacter_8",
+     "stand": "pit_perch_previous_sauber",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.4,
+     "s": 962.0,
+     "from_wall_m": 0.94
+    },
+    {
+     "name": "PitWallCharacter_9",
+     "stand": "pit_perch_previous_haas",
+     "team_matched": true,
+     "rel_offset_m": 0.0,
+     "lat": 5.48,
+     "s": 971.6,
+     "from_wall_m": 0.91
+    },
+    {
+     "name": "PitWallCharacter_10",
+     "stand": "pit_perch_f1_story_konnersport",
+     "team_matched": true,
+     "rel_offset_m": 0.001,
+     "lat": 5.55,
+     "s": 990.9,
+     "from_wall_m": 0.93
+    }
+   ]
+  }
+ }
+}

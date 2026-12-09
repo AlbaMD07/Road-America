@@ -315,6 +315,9 @@ PYTHONPATH="$PYTHONPATH:$R/tools/roadam/visual:$R/../Dubai-Autodrome/tools/dubai
 # and the garages' rain blockers, Bahrain's pair per garage (KMT's ambience drops Bahrain's vfx placements)
 PYTHONPATH="$PYTHONPATH:$R/tools/roadam/visual" $K rain_blockers "$H/markup/package" >> "$H/markup.log" 2>&1 \
     || { tail -3 "$H/markup.log"; exit 1; }
+# R9 (pit-lane audit, 9 Dec; Brno 41): EA's pit-wall engineers per mode, one per team stand (tools/roadam/visual/pitwall_ra.py)
+PYTHONPATH="$PYTHONPATH:$R/tools/roadam/visual" $K pitwall_ra "$H/markup/package" "$H/pitwall.json" >> "$H/markup.log" 2>&1 \
+    || { tail -3 "$H/markup.log"; exit 1; }
 prev="$H/markup/package"
 
 log "manifest: Aragón's values (route3 wrote KMT's); then the database-checked values win where both set one"
