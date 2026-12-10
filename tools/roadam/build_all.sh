@@ -318,6 +318,11 @@ PYTHONPATH="$PYTHONPATH:$R/tools/roadam/visual" $K rain_blockers "$H/markup/pack
 # R9 (pit-lane audit, 9 Dec; Brno 41): EA's pit-wall engineers per mode, one per team stand (tools/roadam/visual/pitwall_ra.py)
 PYTHONPATH="$PYTHONPATH:$R/tools/roadam/visual" $K pitwall_ra "$H/markup/package" "$H/pitwall.json" >> "$H/markup.log" 2>&1 \
     || { tail -3 "$H/markup.log"; exit 1; }
+# R11 (lesson 49; the user, 10 Dec: "make everything F1 related no other stuff"): every non-F1 print on LilSki's art
+# (boards, bridges, buildings, flags, the TV display, vans) carries F1's own, EA's adverts (tools/roadam/visual/ads_ea.py)
+log "only F1 on LilSki's branding (tools/roadam/visual/ads_ea.py)"
+PYTHONPATH="$PYTHONPATH:$R/tools/roadam/visual" $K ads_ea "$H/markup/package" > "$H/ads.json" 2> "$H/ads.log" \
+    || { tail -3 "$H/ads.log"; exit 1; }
 prev="$H/markup/package"
 
 log "manifest: Aragón's values (route3 wrote KMT's); then the database-checked values win where both set one"
