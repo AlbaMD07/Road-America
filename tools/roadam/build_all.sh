@@ -348,6 +348,9 @@ $K pace_gate "$prev/roadame.erp" "$R/tracks/road_america/ai_pace_reference.json"
 $K fom_gate "$prev/roadame.erp" > "$H/gate_fom.log" 2>&1 || G_FAIL="$G_FAIL fom"   # 0.55, lesson 48: the generic car against McLaren
 $K pkg_audit "$prev" --bahrain "$B/bahrain_common.erp" --b2 "$R/vendor/kuwait-f1-mod/game_files/decoded/b2pkg" \
     --json "$H/pkg_audit.json" > "$H/gate_pkg.log" 2>&1 || G_FAIL="$G_FAIL pkg_audit"
+# R10 (Watkins Glen lesson 37): the pit lane's driven surface has no step over 6 cm
+PYTHONPATH="$PYTHONPATH:$R/tools/roadam/qa" $K pit_smooth_gate "$prev" "$GD" > "$H/gate_pit_smooth.log" 2>&1 || G_FAIL="$G_FAIL pit_smooth"
+tail -2 "$H/gate_pit_smooth.log"
 $K origin_test "roadamerica=$prev/roadame.erp" > "$H/gate_origin.log" 2>&1
 $PY -c "import re,sys; m=re.search(r'a line\+route: median +([-+0-9]+)', open('$H/gate_origin.log').read()); sys.exit(0 if m and abs(int(m.group(1))) <= 10 else 1)" \
     || G_FAIL="$G_FAIL origin"

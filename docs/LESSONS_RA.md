@@ -76,7 +76,7 @@ Row form (constitution Part V): | n | what happened, with numbers | the rule, wi
   pit or paddock; none within 9.4 m of the road. The "sunk" / "floating" counts at the big stands (s 2,200–2,300,
   5,100) are bench planks, not faults (renders). The fault: 9 small bleachers (646 people) at least 20 % buried in
   LilSki's ground (s 2,442, 2,476, 3,235, 4,017, 5,488, 5,495, 5,854, 5,856, 5,862); the renders show people on bare
-  grass. **Rule:** a crowd placement is measured per member and the worst places rendered before it ships.
+  grass. Fix (the user agreed, 10 Dec): his ground lowered to each stand's legs, ramping back over 8 m (`scenery/bleacher_ground.py`, in tg_run after apron_meet; the build stops if it lowers nothing). And the podium crowd: all 624 were 1.1-3.9 m under the paddock (`functional.podium_onto_stage` set every zone to the forecourt's one height; the paddock rises from it); each member now stands on the ground under it (`visual/crowd_ground.py`; on R9's package: none inside anything). **Rule:** a crowd placement is measured per member and the worst places rendered before it ships.
 - **41. A ship check that measures nothing passed (WG 45; KMT H102).** `dbcheck_ship.py` now prints the code and
   how many values it checked, and fails on none (R9: `road_america`, 100 track overrides + 519 overrides,
   0 problems); `ship_gates.sh` prints "opcheck: NOT MEASURED" and fails on 0 db.sets.

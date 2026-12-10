@@ -306,6 +306,10 @@ def main(pkg, gd, out):
     res, rep = bundle(res, [new])
     rep["podium_stage"] = podium_onto_stage(res, gd)
     rep["podium_crowd"] = podium_crowd_face(res)
+    # R10 (lesson 40): every podium-crowd member's feet on the ground under it (one zone height left them 1.5-4.5 m under)
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "visual"))
+    import crowd_ground
+    rep["podium_crowd_ground"] = crowd_ground.ground_podium_crowd(e, res, CODE)
     o = Erp(e.version)
     o.resources = res
     o.write(out / f"{CODE}.erp")

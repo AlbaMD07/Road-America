@@ -374,6 +374,7 @@ def _install_one_ground():
 
 # 0.39: one ground in shape: the apron meets his ground at his height (tools/roadam/scenery/apron_meet.py)
 APRON_MEET = os.environ.get("ARAGON_APRON_MEET", "1") == "1"
+BLEACHER_GROUND = os.environ.get("RA_BLEACHER_GROUND", "1") == "1"
 
 
 def _install_apron_meet():
@@ -392,6 +393,13 @@ def _install_apron_meet():
             if out:
                 with open(out, "w") as fh:
                     json.dump(rep, fh, indent=1)
+        # R10 (lesson 40; the user, 10 Dec 2026): his ground lowered to the legs of the 9 buried bleachers
+        if BLEACHER_GROUND:
+            import bleacher_ground
+            rep = bleacher_ground.lower(materials, B.vertex_normals, B.tangents)
+            print(f"[tg_run] bleacher_ground: {json.dumps(rep)}", file=sys.stderr)
+            if rep.get("lowered_stands", 0) == 0:
+                raise SystemExit(f"bleacher_ground lowered nothing: {rep}")
         return raw(materials, base, *a, **k)
     assemble._aragon_meet = True
     B.assemble = assemble
