@@ -126,3 +126,17 @@ Row form (constitution Part V): | n | what happened, with numbers | the rule, wi
   the eye 1.5 m to the backstop, in shadow: black specks. The backstop is EA's grass since R5, so it now sits 0.25 m
   under (Watkins Glen's value). **Rule:** a seam is measured across the whole lap and weighed by whether the driver
   can see it before anything is moved; most big steps (1 m ledges 30–50 m out) are behind the rails.
+
+## 49. The boards carried the real venue's sponsors, an AC studio's advert and a dated banner (R11, 10 Dec 2026)
+
+The user, 10 Dec: "Change the ads to something more familiar from the game like Bahrain ad boards". LilSki's two
+signage atlases (21 panels) were Road America's own sponsors (Hawk, Kohler, Sargento, Gehl, Motul…), a "Kunos
+Simulazioni" board (Assetto Corsa's studio) and "SCCA Runoffs October 5-11, 2020". `pkg_audit` checks names, never
+pictures, so none of it showed. `visual/ads_ea.py` repaints each sponsor panel with one of EA's trackside adverts from
+the game's own Bahrain files (`sp_*_d`, 1024 x 256, inline at full size): the series' global partners only, never
+Bahrain's (Gulf Air, #BahrainGP) or Las Vegas's. Each advert keeps its proportions (fitted, centred, the rest of the
+panel in its own border colour); panels drawn turned in the atlas (two vertical, Motul upside down) get the advert
+turned the same way. Format and size kept (BC1 sRGB); level 0 spliced block by block, so every block outside the
+panels is byte-identical; only the two surface resources change (the tool fails otherwise). The venue's own panels
+stay (Victory Lane, Corvette Corral). **Rule:** decode every advert texture of an imported track on day 1 and list
+what it advertises; another game's studio or a dated event is replaced with EA's own adverts.

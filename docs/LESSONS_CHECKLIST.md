@@ -36,6 +36,7 @@ build follows).
 | Camtrack tile 0 not at grid cell (0, 0): crashed WG W2 on loading (WG 27) | `trackinfo_gate` (trackgates G3) | done: R10 (RA 42), 64 tiles, tile 0 at (0, 0); R1–R9 had (0, 4) |
 | Ground seams seen from the road: his ground over ours, apron over or on his, pin-holes to the backstop (RA 44–48; WG 29) | `qa/seams.py` (seen seams, coplanar m², apron over his) before and after | R11: fixes in the terrain stage (`his_meet`, apron_meet cover case, LTROAD cut, backstop 0.25 m); numbers in builds/r11 |
 | His access roads (LTROAD) coplanar with our pit lane (RA 45) | seams.py coplanar pairs with ac_land_ltroad | R11: cut under our footprint |
+| Imported adverts: the venue's sponsors, another game's studio, dated events (RA 49) | decode every advert atlas; `visual/ads_ea.py` (fails if anything but the two atlases changes) | R11: 21 panels with EA's adverts (the series' global partners); Victory Lane and Corvette Corral kept |
 
 ## AI
 
