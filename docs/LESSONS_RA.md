@@ -63,7 +63,7 @@ Row form (constitution Part V): | n | what happened, with numbers | the rule, wi
   the grass 4–5 m off the lane's edge lay 0.45–0.86 m under the lane (s 422: −0.78 m). The run-off ground falls with
   `slope_pct` × distance from the road; the lane (trackgen 0.01 / 0.005 / 0.5) hardly falls. The lane itself is smooth
   (`pit_smooth_gate.py`: 0.045 m, 33,060 points). **Rule:** the ground within 12 m of the lane is taken to the lane's
-  height, fading over 10 m, never within 2 m of the race road (`pit_height.fix_off`, a `kmt_run` trackgen hook).
+  height, fading over 10 m, never within 2 m of the race road (`pit_height.fix_off`, a `kmt_run` trackgen hook). **R10's measurement: it changed nothing.** The cross-sections of R10's collision are R9's to the centimetre (s 422 +5 m: -0.78 m; s 450: -0.80; s 480: -0.70): `ground_ac.py` (RA 0.24) then moves trackgen's off-road ground onto LilSki's by (his - ours), ramped in from 1-8 m off the road and pit lane, so whatever trackgen gives the band beside the lane, the result is his height. The step is his own landform (his grass 0.7-0.8 m under his pit apron at pit s 360-500). **Rule:** a height fix goes in the last stage that sets that height (here `ground_ac`'s field, and his drawn ground with it), and is measured on the built package before it is called done. Left for the user's call: raising his ground there (visual and collision) changes his landform beside the pit entry.
 - **38. The grass wasn't EA's grass at EA's tint (WG 38).** R5–R9: `core_grass_a_02` × a lime tint (mean sRGB
   100/122/50, saturation 0.59). EA's Bahrain: `core_grass_a_04` × (0.595, 0.708, 0.571), broad map 0.25: 67/71/32,
   saturation 0.54, an olive. Not a desaturation of the track's colours: the grass is EA's own material at EA's value
@@ -80,3 +80,10 @@ Row form (constitution Part V): | n | what happened, with numbers | the rule, wi
 - **41. A ship check that measures nothing passed (WG 45; KMT H102).** `dbcheck_ship.py` now prints the code and
   how many values it checked, and fails on none (R9: `road_america`, 100 track overrides + 519 overrides,
   0 problems); `ship_gates.sh` prints "opcheck: NOT MEASURED" and fails on 0 db.sets.
+- **42. The camtrack height field's tile 0 wasn't at (0, 0) (WG 27; trackgates G3).** R1–R10's `trackinfo` stored
+  tile 0 at grid cell (0, 4) (63 tiles on a 9 × 13 grid). EA's tracks store (0, 0) first, an empty tile where no
+  data falls; Watkins Glen's W2 (tile 0 at (0, 2)) crashed on loading. Road America's builds loaded, but the layout
+  isn't EA's. `kmt_run.py`'s `camtrack.trackinfo` hook now adds an empty (0, 0) tile and writes it first (64 tiles,
+  the limit); R10's package took the regenerated file by `trackinfo_swap.py`, which fails if any other resource
+  changes (1 of 4,097 changed; the trackinfotex is byte-identical). **Rule:** run Dubai's `trackgates.py` before the
+  zip, not only our own gates: G3 had failed silently since R1.

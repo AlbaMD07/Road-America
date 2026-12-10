@@ -30,8 +30,9 @@ build follows).
 | Placeholder menu art (Dubai 70; Aragón 41) | look at every UI texture | done: R1 (RA 13), US flags the right way round |
 | Duplicate crowd ids (Dubai 41) | unique ids, our zones ≥ 5,000,000 | done: lint crowd checks |
 | Markup type by type against EA (Dubai 132, 134) | `markup_audit` against Bahrain | done: R8 (RA 34) |
-| Collision over the game's cell limit (KMT H41) | ≤ 1,000 cells | done: lint (995 cells) |
+| Collision over the game's cell limit (KMT H41) | ≤ 1,000 cells | done: lint (R10 987 cells) |
 | Camtrack tiles over 64 (KMT) | ≤ 64 tiles | done: RA 17 |
+| Camtrack tile 0 not at grid cell (0, 0): crashed WG W2 on loading (WG 27) | `trackinfo_gate` (trackgates G3) | done: R10 (RA 42), 64 tiles, tile 0 at (0, 0); R1–R9 had (0, 4) |
 
 ## AI
 
@@ -39,7 +40,7 @@ build follows).
 |---|---|---|
 | Records laid out from gate 0 (community 1; Aragón 48) | `origin_test` ±10 m, every package including `fom_car` | done: −5 m every build; fom_gate PASS (RA 23) |
 | A calibration lost in a rebuild (Dubai 47) | `pace_gate.py` against the recorded reference | done: every build (RA 24) |
-| Spikes (Dubai 66) | no one-sample step over 40 km/h | done: 13.2 km/h |
+| Spikes (Dubai 66) | no one-sample step over 40 km/h | done: R10 13.2 km/h |
 | Slider or `lb_min_time` taken for pace levers (Dubai 116–122) | pace only through the records | rule (WG 44: the AI pace is left alone unless the user asks) |
 | A new line left the pit route on the old one (community §2) | pit gates against the line | done: lint pit checks |
 
@@ -51,18 +52,18 @@ build follows).
 | Walls across garage mouths and paths (Dubai 118, 128) | `pit_system` | done: RA 33 |
 | Pit engineers on no stand (Brno 41) | one per stand per mode | done: R9 (RA 35) |
 | A stepped pit-lane surface (WG 37) | `pit_smooth_gate.py`: max one-step bump | done: R9 0.045 m (33,060 points), PASS |
-| The ground beside the pit lane falling away from it (WG 37, 43) | cross-sections beside the lane; `pit_height.fix_off` | done: R10 (RA 37) |
-| The apron not meeting the pit and paddock edges (WG 43) | `apron_meet` moved edges | done: R10 (RA 36) |
+| The ground beside the pit lane falling away from it (WG 37, 43) | cross-sections of the built collision beside the lane | needs the user's call: R10 measured his own landform 0.70-0.80 m under the lane at pit s 360-500 (`fix_off` is overridden by `ground_ac`, RA 37) |
+| The apron not meeting the pit and paddock edges (WG 43) | `apron_meet` moved edges | done: R10, 71,901 apron triangles re-cut (RA 36) |
 
 ## Collision, ground, scenery
 
 | Mistake (source) | Check on Road America | Status |
 |---|---|---|
-| A tool matching the author's names found nothing (WG 39; RA 19) | the tool's own count, never "skipped" | done: R10 `apron_meet` (RA 36) |
+| A tool matching the author's names found nothing (WG 39; RA 19) | the tool's own count, never "skipped" | done: R10 `apron_meet` re-cut 71,901 triangles (R1-R9: "no join"); `bleacher_ground` stops the build on 0 (RA 36, 40) |
 | A grass that isn't EA's (WG 38) | EA's `core_grass_a_04` at EA's tint | done: R10 (RA 38) |
 | Rails stepping on hills (WG 40) | pieces pitched to the ground at both ends | done: R10 (RA 39) |
 | Gaps in walls behind marshal gates; bare cut ends (WG 41, 42) | set-back walls overlap the gap; EA end pieces | done: R10 (RA 39) |
-| Crowd floating, sunk, on roofs, facing away (Dubai 131; Aragón 34; RA R10) | `crowd_audit.py` per member, then renders | done: R10 (RA 40) |
+| Crowd floating, sunk, on roofs, facing away (Dubai 131; Aragón 34; RA R10) | `crowd_audit.py` per member, then renders | done: R10 (RA 40): 9 bleachers 829 / 829 on a seat (R9 485); podium crowd on the ground (R9 4.6 m under); floating 959 -> 337 |
 | A lint check passed on nothing (KMT H102) | count what each check measured | rule |
 | A probe number believed without a look (Dubai 37, 54) | lap and pit survey renders before and after | done: R10 (321 lap views + pit views) |
 | Start lights at the donor's place (Dubai 113) | ahead of pole, hung over the line | done: RA 11 |
