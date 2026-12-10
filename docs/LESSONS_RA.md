@@ -87,3 +87,12 @@ Row form (constitution Part V): | n | what happened, with numbers | the rule, wi
   the limit); R10's package took the regenerated file by `trackinfo_swap.py`, which fails if any other resource
   changes (1 of 4,097 changed; the trackinfotex is byte-identical). **Rule:** run Dubai's `trackgates.py` before the
   zip, not only our own gates: G3 had failed silently since R1.
+- **43. Lint's `scene.stand_back` measured 0 of 0 on every build (trackgates G6; KMT H102, H23, H55).** It looks
+  for EA grandstand models among `trackside_buildings`; Road America's stands are LilSki's, drawn with his scenery,
+  so the check passed on nothing from R1 to R10. `qa/stand_back.py` applies lint's own test to his stands, found by
+  their seated crowd (members within 6 m are one stand, facing the lap their crowd watches): R10 32 stands, 8 with
+  lap behind within 160 m (lint's grade: WARN). Seven see the far side of the infield 102-151 m behind them (s 2,287,
+  2,332, 2,369, 3,235, 3,237, 3,269, 5,496: his stands where the real ones are); one, s 2,640 (180 seats, 28 m off the
+  road), the lap 0.9 m behind its back row at s 2,407-2,566 (the Carousel's run round it). Not moved: stands are the
+  user's call. trackgates G6 still fails, as it should: lint's own check can't see these stands. **Rule:** a lint
+  check that measures 0 objects of a kind the track has is given its own measurement on the track's real objects.

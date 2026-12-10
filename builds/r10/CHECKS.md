@@ -42,3 +42,6 @@ says so.
   grandstand 14,479, podium 624, marshal 148.
 - r10 G25: menu pictures: no UI resource in the R9 -> R10 diff and the `ui` folder identical; the six were decoded and
   looked at in R1 (RA 13). Not looked at again this build.
+- r10 G6 (lint, all checks measuring): lint 15 pass / 5 warn / 0 fail on the R10 package; `scene.stand_back` measured
+  0 of 0 (lint sees only EA grandstand models; Road America's are LilSki's): not measured by lint, so G6 fails.
+  Measured instead by `qa/stand_back.py` on his stands by their seated crowd: 32 stands, 8 WARN (RA 43).

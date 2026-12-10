@@ -28,7 +28,8 @@ build follows).
 |---|---|---|
 | Another track's identity shipped unseen (Dubai 61) | `pkg_audit.py` | done: every build's pkg_audit gate |
 | Placeholder menu art (Dubai 70; Aragón 41) | look at every UI texture | done: R1 (RA 13), US flags the right way round |
-| Duplicate crowd ids (Dubai 41) | unique ids, our zones ≥ 5,000,000 | done: lint crowd checks |
+| Duplicate crowd ids (Dubai 41) | unique ids, our zones ≥ 5,000,000 | done: `qa/crowd_ids.py` (R10: 302 zones, 0 duplicates, largest 120; largest layer 9,599 items) |
+| A stand's back seen from the lap (KMT H23, H55); lint sees only EA's grandstand models (KMT H102) | `qa/stand_back.py` on LilSki's stands by their crowd | needs the user's call: R10 8 of 32 WARN (7 across the infield at 102-151 m; s 2,640 by the Carousel); trackgates G6 not measured by lint (RA 43) |
 | Markup type by type against EA (Dubai 132, 134) | `markup_audit` against Bahrain | done: R8 (RA 34) |
 | Collision over the game's cell limit (KMT H41) | ≤ 1,000 cells | done: lint (R10 987 cells) |
 | Camtrack tiles over 64 (KMT) | ≤ 64 tiles | done: RA 17 |
