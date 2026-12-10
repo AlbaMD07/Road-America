@@ -39,6 +39,7 @@ CELL = 0.5           # plan raster of the stands
 PAD_M = 0.75         # full depth this far past the stand's plan
 RAMP_M = 8.0         # back to his height this far out
 GRID_M = 1.0
+COARSE_M = 16.0     # the cut away from the stands (a whole number of GRID_M)
 CLEAR_M = 0.03       # the ground this far under the legs' feet
 BURIED_M = 0.15      # a stand whose ground stands less than this over its feet is left alone
 
@@ -173,22 +174,41 @@ def lower(table, vertex_normals, tangents) -> dict:
             continue
         import apron_meet as AM
         new_pos, new_bary, new_src, new_tri = [], [], [], []
+        boxes = [(lo2, lo2 + np.array(D.shape) * CELL) for lo2, D, base, c in fields]
+
+        def near(x0, z0, size):
+            return any(x0 + size >= blo[0] and x0 <= bhi[0] and z0 + size >= blo[1] and z0 <= bhi[1]
+                       for blo, bhi in boxes)
+
+        def piece(poly0, t, x0, z0, size):
+            pc = AM._clip_poly(poly0, x0, x0 + size, z0, z0 + size)
+            if len(pc) < 3:
+                return
+            base_i = len(new_pos)
+            for x, z, u, v in pc:
+                new_pos.append((x, z)); new_bary.append((1 - u - v, u, v)); new_src.append(t)
+            for k in range(1, len(pc) - 1):
+                new_tri.append((base_i, base_i + k, base_i + k + 1))
+        # two levels (the first build's one 1 m grid over whole 17-183 m triangles made 400 k apron pieces): one global
+        # COARSE_M grid, and the global GRID_M grid only inside coarse cells that reach a stand's ramp box.  Where a
+        # coarse piece meets fine ones the ground does not move (outside the ramp), so the T-junctions there are flat.
         for t in np.where(sel)[0]:
             a, b, c = T[t]
             poly0 = [(a[0], a[2], 0.0, 0.0), (b[0], b[2], 1.0, 0.0), (c[0], c[2], 0.0, 1.0)]
             xs, zs = T[t, :, 0], T[t, :, 2]
-            for gx in range(int(np.floor(xs.min() / GRID_M)), int(np.floor(xs.max() / GRID_M)) + 1):
-                for gz in range(int(np.floor(zs.min() / GRID_M)), int(np.floor(zs.max() / GRID_M)) + 1):
-                    x0, z0 = gx * GRID_M, gz * GRID_M
-                    # cells far from every stand stay whole pieces of the triangle: cut only near the stands
-                    pc = AM._clip_poly(poly0, x0, x0 + GRID_M, z0, z0 + GRID_M)
-                    if len(pc) < 3:
+            for gx in range(int(np.floor(xs.min() / COARSE_M)), int(np.floor(xs.max() / COARSE_M)) + 1):
+                for gz in range(int(np.floor(zs.min() / COARSE_M)), int(np.floor(zs.max() / COARSE_M)) + 1):
+                    X0, Z0 = gx * COARSE_M, gz * COARSE_M
+                    if not near(X0, Z0, COARSE_M):
+                        piece(poly0, t, X0, Z0, COARSE_M)
                         continue
-                    base_i = len(new_pos)
-                    for x, z, u, v in pc:
-                        new_pos.append((x, z)); new_bary.append((1 - u - v, u, v)); new_src.append(t)
-                    for k in range(1, len(pc) - 1):
-                        new_tri.append((base_i, base_i + k, base_i + k + 1))
+                    n = int(round(COARSE_M / GRID_M))
+                    for i in range(n):
+                        for j in range(n):
+                            x0, z0 = X0 + i * GRID_M, Z0 + j * GRID_M
+                            if x0 > xs.max() or x0 + GRID_M < xs.min() or z0 > zs.max() or z0 + GRID_M < zs.min():
+                                continue
+                            piece(poly0, t, x0, z0, GRID_M)
         NP, Bw, S = np.array(new_pos), np.array(new_bary), np.array(new_src)
         NT = np.array(new_tri, np.int64)
         e1 = NP[NT[:, 1]] - NP[NT[:, 0]]; e2 = NP[NT[:, 2]] - NP[NT[:, 0]]
