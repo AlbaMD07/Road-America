@@ -38,6 +38,7 @@ from kuwaitpkg.stockbundle import bundle
 
 SEG_M, FENCE_M, DEBRIS_BACK_M, TYRE_BACK_M = 4.0, 20.0, 0.5, 1.0
 FIRST_M, GAP_M, MIN_LINE_M, STEP_M = 60.0, 3.0, 6.0, 1.0
+GATE_MAX_M, GATE_SETBACK_M, GATE_BAND_M, GATE_OVERLAP_M = 50.0, 5.0, 1.5, 8.0   # WG lesson 41, RA R10 (_gates)
 # 0.49: a wall this far inside the track's edge (gamedata width) still counts.  Along the pit straight the track-side
 # wall stands 0.4-0.6 m inside it (lap s 0-218); at -0.5 m it dropped out from lap s 69 and the barrier and debris
 # fence were drawn on Fenryr's pit wall behind it, the fence 0.45 m into the pit lane, the wall the cars hit undrawn
@@ -48,6 +49,10 @@ T = f"eaid://environment_package/tracks/{CODE}/wep/"
 LAYER = "barriers_static"
 IMPACT, DEBRIS, PITWALL, TYRES = ("core_barr_impact_a_main_01", "core_barr_debris_b_main_01",
                                   "core_barr_pitwall_b_main_02", "core_barr_physical_tyres_a_main_01")
+# WG lesson 42, RA R10: EA ends every run with its end pieces, measured on Bahrain's barriers_static (108 impact runs, 70 debris
+# runs): (model, offset along the piece's own x from the first main's origin / from the last main's origin), same rotation.
+CAPS = {IMPACT: (("core_barr_impact_a_left_02", -1.741), ("core_barr_impact_a_right_02", 4.0)),
+        DEBRIS: (("core_barr_debris_b_left_01", -3.974), ("core_barr_debris_b_right_01", 3.949))}
 TYRE_MATS = {"TIRES", "TIRES.ORANGE", "WALLTIRES", "TIREWALL"}   # Road America: LilSki's tyre walls (lilski_road_america.kn5)
 
 
@@ -74,16 +79,28 @@ def frames(line, front, ground, back=0.0):
         x = p1 - p0
         if np.linalg.norm(x) < 1e-3:
             continue
-        x /= np.linalg.norm(x)
+        seg = float(np.linalg.norm(x))
+        x /= seg
         z = np.array([-x[1], x[0]])
         if np.dot(z, front(0.5 * (p0 + p1))) < 0:
             p0, x, z = p1, -x, -z
         o = p0 - z * back
-        y = ground(o + x * SEG_M * 0.5, z)
-        if y is None:
-            continue
+        # WG 1.0.6 (WG lesson 40, RA R10): each piece is pitched to the ground between its two ends, so neighbours meet at one height.
+        # Level pieces at their middle's height stepped 10-20 cm at every joint on the hills (a staircase of rails).
+        y0, y1 = ground(o, z), ground(o + x * seg, z)
+        if y0 is None or y1 is None:
+            y = ground(o + x * seg * 0.5, z)
+            if y is None:
+                continue
+            y0 = y1 = y
+        X = np.array([x[0], (y1 - y0) / seg, x[1]])
+        X /= np.linalg.norm(X)
+        Z = np.array([z[0], 0.0, z[1]])
+        Y = np.cross(Z, X)
+        if Y[1] < 0:
+            Y = -Y
         M = np.eye(4)
-        M[0, :3], M[1, :3], M[2, :3], M[3, :3] = [x[0], 0, x[1]], [0, 1, 0], [z[0], 0, z[1]], [o[0], y, o[1]]
+        M[0, :3], M[1, :3], M[2, :3], M[3, :3] = X, Y, Z, [o[0], y0, o[1]]
         out.append(M)
     return out
 
@@ -124,6 +141,61 @@ def wall_lines(obj, C, N, WL, WR, S):
             run.append((k, best[k][0]))
         if len(run) * STEP_M >= MIN_LINE_M:
             lines.append((side, np.array([r[1] for r in run])))
+    return _gates(lines, Q, i, lat, edge, S)
+
+
+def _gates(lines, Q, i, lat, edge, S):
+    """WG lesson 41, RA R10: a set-back wall seen through a gap in the near wall overlaps the gap's ends, as a marshal gate.
+
+    Per metre the first wall out is drawn, so where the near wall has a gap (a crossing, an access opening) only the
+    gap's slice of the wall behind it was drawn: a lone 10-40 m fence standing in the grass (high_04500).  The wall
+    behind is real collision and runs on behind the near wall; draw GATE_OVERLAP_M more of it past each end of the gap,
+    from its own foot points, so the opening is closed by a staggered fence that overlaps the near one, as at a real
+    circuit's marshal gate."""
+    out = []
+    by_side = {1: [], -1: []}
+    for k, (side, line) in enumerate(lines):
+        by_side[side].append(k)
+    ext = set()
+    for side, ks in by_side.items():
+        info = []
+        for k in ks:
+            line = lines[k][1]
+            _, j = cKDTree(Q).query(line)
+            info.append((float(np.median(edge[j])), np.linalg.norm(np.diff(line, axis=0), axis=1).sum(),
+                         float(S[i[j]].min()), float(S[i[j]].max())))
+        for n, k in enumerate(ks):
+            e, ln, s0, s1 = info[n]
+            if ln > GATE_MAX_M or n == 0 or n == len(ks) - 1:
+                continue
+            if e - max(info[n - 1][0], info[n + 1][0]) < GATE_SETBACK_M:
+                continue
+            line = lines[k][1]
+            sd = np.sign(lat) == side
+            ends = []
+            for end, nxt, lo, hi in ((line[0], line[1], s0 - 3 * GATE_OVERLAP_M, s0 + 1), (line[-1], line[-2], s1 - 1, s1 + 3 * GATE_OVERLAP_M)):
+                # walk on along the wall's own foot points, away from the run, one STEP_M at a time
+                m = sd & (S[i] >= lo) & (S[i] <= hi)
+                P = Q[m]
+                walk, cur, prev = [], end, nxt
+                for _ in range(int(GATE_OVERLAP_M / STEP_M) + 2):
+                    if not len(P):
+                        break
+                    d = np.linalg.norm(P - cur, axis=1)
+                    ahead = ((P - cur) @ (cur - prev)) > 0
+                    c = np.where(ahead & (d > 0.5 * STEP_M) & (d < GATE_BAND_M + STEP_M))[0]
+                    if not len(c):
+                        break
+                    q = P[c[np.argmin(np.abs(d[c] - STEP_M))]]
+                    walk.append(q)
+                    prev, cur = cur, q
+                    if sum(np.linalg.norm(np.diff(np.array([end] + walk), axis=0), axis=1)) >= GATE_OVERLAP_M:
+                        break
+                ends.append(walk)
+            if ends[0] or ends[1]:
+                lines[k] = (side, np.array(ends[0][::-1] + list(line) + ends[1]))
+                ext.add(k)
+    print(f"eabarriers: {len(ext)} set-back gate walls extended {GATE_OVERLAP_M:.0f} m past their gaps", file=sys.stderr)
     return lines
 
 
@@ -185,6 +257,9 @@ def main(pkg, gd, trn, obj, fn, out):
               DEBRIS: proto("bahrain_common__bahrain-barriers_static.layer.temp0.bin", DEBRIS),
               PITWALL: proto("bahrain_common__bahrain-barriers_static.layer.temp0.bin", PITWALL),
               TYRES: proto("bahrain_common__bahrain-barriers_dynamic.layer.temp0.bin", TYRES)}
+    for left, right in CAPS.values():
+        for m, _ in (left, right):
+            protos[m] = proto("bahrain_common__bahrain-barriers_static.layer.temp0.bin", m)
     items, rep = [], {"lines": 0, "tyre_lines": 0, "length_m": 0, "pieces": {}}
 
     def add(model, Ms, tag):
@@ -192,18 +267,36 @@ def main(pkg, gd, trn, obj, fn, out):
             items.append(TS.place(protos[model], LAYER, f"ea_{tag}_{len(items):05d}", M))
             rep["pieces"][model] = rep["pieces"].get(model, 0) + 1
 
-    for side, line in wall_lines(obj, C, N, WL, WR, S):
+    lines = wall_lines(obj, C, N, WL, WR, S)
+    ENDS = cKDTree(np.array([l[e] for _, l in lines for e in (0, -1)]))
+
+    def capped(model, line, Ms, tag):
+        """The run's pieces and EA's end piece at each open end (an end within GAP_M + 1 of another run's is a joint)."""
+        add(model, Ms, tag)
+        if model not in CAPS or not Ms:
+            return
+        for end, M in ((line[0], Ms[0]), (line[-1], Ms[-1])):
+            if len(ENDS.query_ball_point(end, GAP_M + 1.0)) > 1:
+                continue
+            o, X = M[3, :3], M[0, :3]
+            near_origin = np.linalg.norm(o[[0, 2]] - end) < np.linalg.norm((o + X * SEG_M)[[0, 2]] - end)
+            cap, off = CAPS[model][0] if near_origin else CAPS[model][1]
+            Mc = M.copy()
+            Mc[3, :3] = o + X * off
+            add(cap, [Mc], tag + "_end")
+
+    for side, line in lines:
         rep["lines"] += 1
         rep["length_m"] += int(np.linalg.norm(np.diff(line, axis=0), axis=1).sum())
         d, _ = TT.query(line)
         if (d < 2.5).mean() > 0.5:
             rep["tyre_lines"] += 1
             add(TYRES, frames(line, front, ground), "tyres")
-            add(IMPACT, frames(line, front, ground, back=TYRE_BACK_M), "impact")
+            capped(IMPACT, line, frames(line, front, ground, back=TYRE_BACK_M), "impact")
         else:
-            add(IMPACT, frames(line, front, ground), "impact")
+            capped(IMPACT, line, frames(line, front, ground), "impact")
             if np.mean([edge_dist(p) < FENCE_M for p in line]) > 0.5:
-                add(DEBRIS, frames(line, front, ground, back=DEBRIS_BACK_M), "debris")
+                capped(DEBRIS, line, frames(line, front, ground, back=DEBRIS_BACK_M), "debris")
     lane_rows = list(csv.DictReader(open(gd / "pit_lane.csv")))
     lane = np.array([[float(r["x"]), -float(r["y"])] for r in lane_rows])
     pl = pit_line(obj, lane)

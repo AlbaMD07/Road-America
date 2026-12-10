@@ -22,8 +22,11 @@ from __future__ import annotations
 import numpy as np
 
 APRON = "kwt_outfield_sand_01"
-HIS = ("ac_aragon_grass_ext", "ac_aragon_grass_mult", "ac_aragon_rock", "ac_aragon_rock_b", "ac_aragon_rock_c",
-       "ac_aragon_sand", "ac_aragon_sandbrd")
+# Road America R10 (lesson 36; Watkins Glen lesson 39): LilSki's ground (tg_run HIS_GROUND, land.kn5, imported as
+# ac_land_*) and his access roads.  Aragón's names stood here through R9: nothing matched ("skipped": "no join" in every
+# terrain log), so the apron never met his ground
+HIS = ("ac_land_grassinside", "ac_land_grassoutside", "ac_land_grasstall", "ac_land_grasstallout", "ac_land_land1",
+       "ac_land_ltroad")
 OURS_PREFIX = ("kwt_gravel", "kwt_offtrack", "kwt_track", "kwt_kerb", "kwt_pit", "kwt_paddock", "kwt_infield")
 BLEND_M = 30.0
 GRID_M = 4.0
@@ -31,6 +34,12 @@ CELL = 0.5
 UNDER_M = 0.10
 SMOOTH_ITERS = 60
 STEP_MAX_M = 10.0        # a gap over this (fading out by twice it) is a cliff or a wall, not a step
+# Watkins Glen 1.0.6 (WG lesson 43; RA R10 lesson 37): at WG pit_height.py moved the pit lane and the paddock tarmac beside it (up to 1.1 m) and the
+# apron drawn to meet them does not move, so the paddock's edge stood up to 1.1 m over a 1-2 m apron gully before his
+# land (pit s 780-880).  The apron now meets OUR surfaces at their edge height as it meets his: within MOVED_M of these
+# moved surfaces every apron triangle is re-cut, and every re-cut point blends towards whichever edge is nearer.
+MOVED = ("kwt_pit", "kwt_paddock")
+MOVED_M = 8.0
 
 
 def _smooth(t):
@@ -84,6 +93,7 @@ def meet(table, rasterise_max, vertex_normals, tangents) -> dict:
             rasterise_max(s.pos[s.tri], lo, shape, CELL, H)
         return H
     Ho, Ht, Hht, Hat = raster(ours), raster(allg), raster(his), raster([A])
+    Hmv = raster([s for k, s in surf.items() if k.startswith(MOVED)])
     # 0.39b: the target is his TOP surface at a real join: a cell where his ground is the top surface next to a cell
     # where our apron is.  (0.39's first build used his lowest surface anywhere: where his ground has two levels, a
     # walled paddock by the footbridge, the apron was pulled down into pits.)
@@ -97,6 +107,9 @@ def meet(table, rasterise_max, vertex_normals, tangents) -> dict:
     Do = ndimage.distance_transform_edt(~mo)
     Hn = Hht[ii, jj].astype(np.float64)
     Hn = ndimage.gaussian_filter(Hn, 1.0 / CELL)                # nearest-join height, smoothed along the join
+    _, (oi, oj) = ndimage.distance_transform_edt(~mo, return_indices=True)
+    Hon = ndimage.gaussian_filter(Ho[oi, oj].astype(np.float64), 1.0 / CELL)   # our nearest edge's height (lesson 43)
+    Dm = ndimage.distance_transform_edt(~np.isfinite(Hmv)) * CELL
     Dh, Do = Dh * CELL, Do * CELL
 
     def at(G, xz, order=1):
@@ -109,7 +122,8 @@ def meet(table, rasterise_max, vertex_normals, tangents) -> dict:
     top_c = at(np.where(np.isfinite(Ht), Ht, -1e9).astype(np.float64), cen[:, [0, 2]], order=0)
     under = cen[:, 1] < top_c - UNDER_M
     dmin = np.min(np.stack([at(Dh, T[:, k, [0, 2]]) for k in range(3)]), axis=0)
-    sel = (~under) & (dmin < BLEND_M + GRID_M)
+    dmv = np.min(np.stack([at(Dm, T[:, k, [0, 2]]) for k in range(3)]), axis=0)
+    sel = (~under) & ((dmin < BLEND_M + GRID_M) | (dmv < MOVED_M))
     rep = {"apron_triangles": int(len(F)), "under_another_surface": int(under.sum()), "remeshed": int(sel.sum())}
     if not sel.any():
         return rep
@@ -146,10 +160,16 @@ def meet(table, rasterise_max, vertex_normals, tangents) -> dict:
     pos = interp(A.pos)
     y0 = pos[:, 1].copy()
     xz = pos[:, [0, 2]]
-    dh, do, hn = at(Dh, xz), at(Do, xz), at(Hn, xz)
+    dh, do, hn, hon = at(Dh, xz), at(Do, xz), at(Hn, xz), at(Hon, xz)
     w = _smooth(1 - dh / BLEND_M) * _smooth(np.minimum(1.0, do / np.maximum(dh, 1.0)))
     big = np.abs(hn - y0)
     w = w * _smooth(1 - (big - STEP_MAX_M) / STEP_MAX_M)       # over STEP_MAX_M it is a cliff or a wall: left alone
+    # lesson 43: towards our nearest edge as towards his (where they meet, as drawn, hon = y0 and nothing moves)
+    wo = _smooth(1 - do / BLEND_M) * _smooth(np.minimum(1.0, dh / np.maximum(do, 1.0)))
+    wo = wo * _smooth(1 - (np.abs(hon - y0) - STEP_MAX_M) / STEP_MAX_M)
+    wo = wo * _smooth(1 - (at(Dm, xz) - MOVED_M) / MOVED_M)   # only by what pit_height moved (W10's first try: 6.8 m elsewhere)
+    tot = np.maximum(w + wo, 1.0)
+    w, wo = w / tot, wo / tot
     # no cracks: a point on an edge (or at a corner) shared with an apron triangle that is not re-cut keeps its height
     def edge_key(p, q):
         a, b = tuple(np.round(p, 3)), tuple(np.round(q, 3))
@@ -169,8 +189,11 @@ def meet(table, rasterise_max, vertex_normals, tangents) -> dict:
             i = on[0]
             fz[n_] = edge_key(T[t, (i + 1) % 3], T[t, (i + 2) % 3]) in frozen_e
     w[fz] = 0.0
+    wo[fz] = 0.0
     rep["frozen_points"] = int(fz.sum())
-    disp = (hn - y0) * w
+    disp = (hn - y0) * w + (hon - y0) * wo
+    rep["to_our_edges_m"] = {"p99": round(float(np.percentile(np.abs((hon - y0) * wo), 99)), 3),
+                             "max": round(float(np.abs((hon - y0) * wo).max()), 3)}
     # 0.39c: the lift as a smooth surface, not point by point (0.39b's test: 2-3 m pyramids where one point at a join
     # rose and its neighbours did not).  Fixed: points at a join (his height) and points with no lift (frozen edges,
     # BLEND_M out); every other point relaxes to the mean of its neighbours (Jacobi, SMOOTH_ITERS): ramps, not spikes.
@@ -182,7 +205,7 @@ def meet(table, rasterise_max, vertex_normals, tangents) -> dict:
     np.add.at(dw, wid, disp); np.add.at(cnt, wid, 1)
     dw /= np.maximum(cnt, 1)
     fixed = np.zeros(nw, bool)
-    fixed[wid[(dh < 1.0) | (w < 0.01)]] = True
+    fixed[wid[(dh < 1.0) | (do < 0.5) | (w + wo < 0.01)]] = True
     zero = np.zeros(nw, bool); zero[wid[fz]] = True
     dw[zero] = 0.0; fixed |= zero
     E = np.vstack([np.c_[wid[NT[:, a]], wid[NT[:, b]]] for a, b in ((0, 1), (1, 2), (2, 0))])

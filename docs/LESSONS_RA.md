@@ -51,3 +51,32 @@ Row form (constitution Part V): | n | what happened, with numbers | the rule, wi
   and story modes (10 stands) had two engineers on no stand. R9 (`tools/roadam/visual/pitwall_ra.py`, Brno 41) gives
   each garage layer its own `animatedcharacters_<mode>` with Bahrain's engineers, one per stand, placed relative to the
   stand as Bahrain's are; the worlds load it and the shared layer is gone. Every engineer is 0.91-1.01 m in front of the wall.
+
+## 36–41. R10 visual audit, the way Watkins Glen 1.0.7 was done (10 Dec 2026; after-numbers in `builds/r10/NOTES.md`)
+
+- **36. A tool that matched nothing passed silently (WG 39, 43).** RA had taken Aragón's `apron_meet.py` with Fenryr's
+  material names; R9's terrain log says `apron_meet: {"skipped": "no join"}` in every build, so the ground seams it
+  closes were never closed. **Rule:** a tool reading the author's materials prints its count, and a 0 is a fault.
+  `apron_meet.py` now carries LilSki's names (`ac_land_grassinside` … `ac_land_ltroad`) and WG 43's moved edges
+  (the apron meets the `kwt_pit` / `kwt_paddock` edges within 8 m).
+- **37. The ground beside the pit lane fell away from it (WG 37, 43).** Cross-sections of R9's collision: pit s 360–500
+  the grass 4–5 m off the lane's edge lay 0.45–0.86 m under the lane (s 422: −0.78 m). The run-off ground falls with
+  `slope_pct` × distance from the road; the lane (trackgen 0.01 / 0.005 / 0.5) hardly falls. The lane itself is smooth
+  (`pit_smooth_gate.py`: 0.045 m, 33,060 points). **Rule:** the ground within 12 m of the lane is taken to the lane's
+  height, fading over 10 m, never within 2 m of the race road (`pit_height.fix_off`, a `kmt_run` trackgen hook).
+- **38. The grass wasn't EA's grass at EA's tint (WG 38).** R5–R9: `core_grass_a_02` × a lime tint (mean sRGB
+  100/122/50, saturation 0.59). EA's Bahrain: `core_grass_a_04` × (0.595, 0.708, 0.571), broad map 0.25: 67/71/32,
+  saturation 0.54, an olive. Not a desaturation of the track's colours: the grass is EA's own material at EA's value
+  (`ground_ea.py`).
+- **39. Barriers (WG 40–42):** rails stair-stepped on the hills (s 2,400–2,520 L in the survey); `eabarriers.py` from
+  WG: each piece pitched to the ground at both ends, set-back walls run 8 m past marshal gaps so they overlap, and
+  EA's end pieces (Bahrain's `barriers_static`) on every cut end.
+- **40. Crowd in unusual places (`qa/crowd_audit.py`, renders).** Every one of 15,251 members measured: the surface
+  under the feet and its material, the surface over the head, distance to the road, facing. None on track, run-off,
+  pit or paddock; none within 9.4 m of the road. The "sunk" / "floating" counts at the big stands (s 2,200–2,300,
+  5,100) are bench planks, not faults (renders). The fault: 9 small bleachers (646 people) at least 20 % buried in
+  LilSki's ground (s 2,442, 2,476, 3,235, 4,017, 5,488, 5,495, 5,854, 5,856, 5,862); the renders show people on bare
+  grass. **Rule:** a crowd placement is measured per member and the worst places rendered before it ships.
+- **41. A ship check that measures nothing passed (WG 45; KMT H102).** `dbcheck_ship.py` now prints the code and
+  how many values it checked, and fails on none (R9: `road_america`, 100 track overrides + 519 overrides,
+  0 problems); `ship_gates.sh` prints "opcheck: NOT MEASURED" and fails on 0 db.sets.

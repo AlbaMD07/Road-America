@@ -28,9 +28,13 @@ His photo maps and Bahrain's two photos are then referenced by nothing and leave
 import json, shutil, sys
 from pathlib import Path
 
-GRASS = "eaid://environment_package/core_assets/shared_textures/terrain/biomes/core_grass_a_01/core_grass_a_02_{}.tif"
+# R10 (lesson 38; Watkins Glen lesson 38, the user on WG 1.0.5: "way too green ... use the grass textures of other stock
+# tracks that fit"): EA's core_grass_a_04 at EA's own grass tint (Bahrain's grass layers), not core_grass_a_02 boosted
+# to a lime green (R5's GRASS_TINT 1.33 / 2.34 / 1.15: 100/122/50, against EA's 67/71/32 olive)
+GRASS = "eaid://environment_package/core_assets/shared_textures/terrain/biomes/core_grass_a_01/core_grass_a_04_{}.tif"
 BLANK_MACRO = "eaid://environment_package/core_assets/shared_textures/default/textures/blank_macro_a_01_m.tif"
-GRASS_TINT = (1.33, 2.34, 1.15)
+GRASS_TINT = (0.595, 0.708, 0.571)     # EA's grass tint (Bahrain's bah_infield/outfield_grass layers 2, 4)
+BROAD = {"me_broadMapColourIntensity": 0.25, "me_broadMapNormalIntensity": 1.0}   # as bah_offtrack_beige_a_01 (WG 38)
 WSM = 0.032 * 2.001                     # the apron's layers: wsm_scale x uscale (1 / 15.6 m)
 HIS_GRASS = ("ac_land_grassinside", "ac_land_grassoutside", "ac_land_grasstall", "ac_land_grasstallout", "ac_land_land1")
 HIS_ROAD, PADDOCK = "ac_land_ltroad", "kwt_paddock_tarmac_a_01"
@@ -78,8 +82,10 @@ def main(pkg, out, archive="roadame.erp"):
         m.set("me_baseMapUScale", WSM); m.set("me_baseMapVScale", WSM)
         m.set("me_baseMapUOffset", 0.0); m.set("me_baseMapVOffset", 0.0)
         m.set("me_baseMapTint", GRASS_TINT)
+        for k, v in BROAD.items():
+            m.set(k, v)
         put(s, m)
-        rep["materials"][s] = {"was": short(was), "now": "core_grass_a_02 (world-mapped, GRASS_TINT)"}
+        rep["materials"][s] = {"was": short(was), "now": "core_grass_a_04 (world-mapped, EA's grass tint, broad map)"}
 
     road = res[mats[HIS_ROAD]]                  # the paddock's own material, under his road's name
     pad = res[mats[PADDOCK]]
@@ -93,6 +99,9 @@ def main(pkg, out, archive="roadame.erp"):
         m.set_texture("me_macroMap", BLANK_MACRO)
         if s in EA_GRASS_TERRAIN:
             for k in (1, 2, 3, 4):
+                m.set_texture(f"me_layer{k}_albedoMap", GRASS.format("dh"))
+                m.set_texture(f"me_layer{k}_normalMap", GRASS.format("n"))
+                m.set_texture(f"me_layer{k}_surfaceMap", GRASS.format("s"))
                 m.set(f"me_layer{k}_tint", GRASS_TINT)
         put(s, m)
         rep["materials"][s] = {"macro_was": short(was), "macro_now": "blank_macro_a_01_m",
@@ -109,7 +118,13 @@ def main(pkg, out, archive="roadame.erp"):
         m.set(f"me_{kind}WSMScale", WSM)
     m.set("me_diffuseTint", GRASS_TINT)
     put(OUTER, m)
-    rep["materials"][OUTER] = {"was": short(was), "now": "core_grass_a_02 (world-mapped, GRASS_TINT)"}
+    rep["materials"][OUTER] = {"was": short(was), "now": "core_grass_a_04 (world-mapped, EA's grass tint)"}
+
+    # EA's packages carry their own copies of the core textures their materials name (WG lesson 34): bring
+    # core_grass_a_04's from Bahrain's archives
+    from kuwaitpkg.stockbundle import bundle
+    changed = set(HIS_GRASS) | set(EA_GRASS_TERRAIN) | {OUTER}
+    res, rep["bundle"] = bundle(res, [r for r in res if r.type == "GfxMaterialRes" and short(r.name) in changed])
 
     # textures nothing references any more leave the archive (only the ones this step freed)
     refs = set()

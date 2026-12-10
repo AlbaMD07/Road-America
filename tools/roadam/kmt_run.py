@@ -197,6 +197,11 @@ EDITS: dict[str, list[tuple[str, str, object]]] = {
          "                                 s1=a + float(ins[\"to_exit_frac\"]) * (x - a)))\n"
          "                if ov.get(\"mirror_outside\", kc.get(\"mirror_outside\")):\n"
          "                    segs.append(dict(base, role=\"outside_mirror\", side=-sin, s0=segs[-1][\"s0\"], s1=segs[-1][\"s1\"], profile=kc.get(\"mirror_profile\", base[\"profile\"])))\n", 1),
+        # R10 (lesson 37; Watkins Glen 43): the run-off zones and the terrain apron beside the pit lane meet it (the pit
+        # entry's outer edge stood 0.45-0.86 m over the grass, pit s 360-500), clear of the race road's edge
+        # (tools/roadam/pit_height.py fix_off; the lane keeps trackgen's heights, smooth by qa/pit_smooth_gate.py)
+        ("        zf = lambda xy: self.ground_z(xy)\n",
+         "        zf = lambda xy: __import__('pit_height').fix_off(self, xy, self.ground_z(xy))\n", 2),
     ],
     "kuwaitpkg.dressing": [         # 0.32 (step 4b): Aragón's trees are EA's at Fenryr's tree positions (ea_trees.py), not
         ("TREE_TARGET = 600", "TREE_TARGET = 0", 1),   # dressing's palms and mesquite scattered on open ground

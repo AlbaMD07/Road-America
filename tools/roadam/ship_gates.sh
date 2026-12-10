@@ -24,6 +24,7 @@ sys.exit(1 if bad else 0)
 PY
 cat "$D/.gate_shape.log"
 rm -f "$D/.addon_joined.zip"
-grep -h '"problems"' "$D/.gate_db.log"; grep -h '"resolve"\|"db_set"\|"on_copy_slot"' "$D/.gate_op.log"
+cat "$D/.gate_db.log"; grep -h '"resolve"\|"db_set"\|"on_copy_slot"' "$D/.gate_op.log"   # R10 (WG 45): what was measured
+grep -q '"db_set": 0' "$D/.gate_op.log" && { echo "opcheck: NOT MEASURED (the addon has no db.set; KMT H102)"; ok=1; }
 if [ "$ok" != 0 ]; then echo "SHIP GATES FAILED: deliverables removed"; rm -f "$D"/"Road America - "*; exit 1; fi
 echo "ship gates PASS"
