@@ -40,6 +40,17 @@ STEP_MAX_M = 10.0        # a gap over this (fading out by twice it) is a cliff o
 # moved surfaces every apron triangle is re-cut, and every re-cut point blends towards whichever edge is nearer.
 MOVED = ("kwt_pit", "kwt_paddock")
 MOVED_M = 8.0
+# R11 (lesson 47): the apron COVERING his ground.  Only joins side by side were met: where the apron is the top surface
+# with his land under it (its 17-31 m triangles bridging his valleys, or its clipped faces' backstop), it hovered over
+# his land (R10 seam scan: 75 patches, 42,514 m2, 32,520 m2 within 60 m of the road; s 3,870, 23 m out: 3.05 m over his
+# grass, the black-edged "sunken rectangle" of the s 3,840 renders).  Now every apron triangle over his ground by more
+# than COVER_M is cut by the same grid, and every point of a cut triangle with his ground under it goes COVER_UNDER_M
+# under his lowest height within COVER_MIN_M (so the 4 m grid's straight edges stay under his valleys), fading out over
+# COVER_FADE_M towards our own drawn edges (the apron still meets our run-off as drawn).
+COVER_M = 0.3
+COVER_UNDER_M = 0.08
+COVER_MIN_M = 2.0
+COVER_FADE_M = 4.0
 
 
 def _smooth(t):
@@ -123,8 +134,21 @@ def meet(table, rasterise_max, vertex_normals, tangents) -> dict:
     under = cen[:, 1] < top_c - UNDER_M
     dmin = np.min(np.stack([at(Dh, T[:, k, [0, 2]]) for k in range(3)]), axis=0)
     dmv = np.min(np.stack([at(Dm, T[:, k, [0, 2]]) for k in range(3)]), axis=0)
-    sel = (~under) & ((dmin < BLEND_M + GRID_M) | (dmv < MOVED_M))
-    rep = {"apron_triangles": int(len(F)), "under_another_surface": int(under.sum()), "remeshed": int(sel.sum())}
+    # R11: the cover case (his ground under the apron)
+    Hcov = ndimage.minimum_filter(np.where(np.isfinite(Hht), Hht, np.inf).astype(np.float64),
+                                  size=int(round(2 * COVER_MIN_M / CELL)) + 1)
+    hcov_ok = np.isfinite(Hcov)
+    Hcov_f = np.where(hcov_ok, Hcov, 0.0)
+    gap = np.max(np.stack([T[:, k, 1] - at(np.where(np.isfinite(Hht), Hht, 1e9).astype(np.float64), T[:, k, [0, 2]], order=0)
+                           for k in range(3)] + [cen[:, 1] - at(np.where(np.isfinite(Hht), Hht, 1e9).astype(np.float64),
+                                                                cen[:, [0, 2]], order=0)]), axis=0)
+    # also where it lies ON his (within COVER_UNDER_M / 2 above or below): two surfaces a few cm apart flicker (R11 scan:
+    # 126,000 m2 of apron within 3 cm of his ground, 50,000 m2 within 30 m of the road)
+    covered = (~under) & (gap > -COVER_UNDER_M / 2)
+    rep_over = int(((~under) & (gap > COVER_M)).sum())
+    sel = (~under) & ((dmin < BLEND_M + GRID_M) | (dmv < MOVED_M) | covered)
+    rep = {"apron_triangles": int(len(F)), "under_another_surface": int(under.sum()), "remeshed": int(sel.sum()),
+           "covering_his": rep_over, "on_or_over_his": int(covered.sum())}
     if not sel.any():
         return rep
 
@@ -216,6 +240,15 @@ def meet(table, rasterise_max, vertex_normals, tangents) -> dict:
         nd = np.where(deg > 0, acc / np.maximum(deg, 1), dw)
         dw = np.where(fixed, dw, nd)
     disp = dw[wid]
+    # R11: the cover case, after the smoothing (a hard target, not a blend): points with his ground under them go under it
+    hc = at(Hcov_f, xz, order=1)
+    hc_ok = at(hcov_ok.astype(np.float64), xz, order=0) > 0.5
+    yc = y0 + disp
+    want = hc - COVER_UNDER_M
+    wc = _smooth(np.minimum(1.0, do / COVER_FADE_M))
+    cov = hc_ok & (yc > want) & ~fz & (np.abs(want - yc) < STEP_MAX_M)
+    disp = np.where(cov, disp + (want - yc) * wc, disp)
+    rep["cover"] = {"points": int(cov.sum()), "max_drop_m": round(float(np.max((yc - want)[cov] * wc[cov])) if cov.any() else 0.0, 3)}
     pos[:, 1] = y0 + disp
     import os
     if os.environ.get("ARAGON_APRON_MEET_DEBUG"):

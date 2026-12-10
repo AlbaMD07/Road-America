@@ -201,6 +201,10 @@ def _separate_boards(k):
 # unique 1.2 km colour maps, OUTERLAND the 22 km far plane; SANDTRAP is drawn by trackgen and left out)
 HIS_GROUND = {"LAND1", "GRASSInside", "GRASSOutside", "GRASSTALL", "GRASSTALLOUT", "OUTERLAND"}
 HIS_GROUND_FILE = "land.kn5"
+# R11 (lesson 45): his light access roads (LTROAD) were never cut under our drawn ground: at the pit entry his road lay
+# 1-6 cm from our pit lane and grass band (the slashes of the R9 / R10 pit renders; flicker in game).  Cut where our
+# drawn ground is, like his land, but sunk only HIS_GROUND_SINK_M (never the over-apron sink: his roads stay on top)
+HIS_CUT_ONLY = {"LTROAD"}
 HIS_GROUND_SINK_M = float(os.environ.get("ARAGON_HIS_GROUND_SINK_M", "0.05"))
 HIS_OVER_APRON_SINK_M = float(os.environ.get("ARAGON_HIS_OVER_APRON_SINK_M", "0.2"))
 OUR_FOOT_CELL_M = 0.5
@@ -255,13 +259,14 @@ def _cut_his_ground(k):
         return st
     m, apron, lo = _our_footprint()
     for node, _ in k.world_meshes():
-        if node.verts is None or k.materials[node.material].name not in HIS_GROUND:
+        mname = k.materials[node.material].name if node.verts is not None else None
+        if node.verts is None or (mname not in HIS_GROUND and mname not in HIS_CUT_ONLY):
             continue
         f = node.indices.reshape(-1, 3)
         p = node.verts["pos"].astype(np.float64)
         over = _over(m, lo, p[f].mean(1)[:, [0, 2]])
         node.indices = f[~over].reshape(-1).astype(node.indices.dtype)
-        va = _over(apron, lo, p[:, [0, 2]])
+        va = _over(apron, lo, p[:, [0, 2]]) & (mname in HIS_GROUND)
         v = node.verts.copy()
         v["pos"][:, 1] -= np.where(va, HIS_OVER_APRON_SINK_M, HIS_GROUND_SINK_M)
         node.verts = v
@@ -278,7 +283,7 @@ def _cut_his_ground(k):
 # clipped it (the user's 0.32 photos: the ground by the kerbs and on a bank).  Their alpha is set to 255 (colour
 # untouched); a texture any alpha-blended / alpha-tested material also uses is left alone.
 OPAQUE_ALPHA_MIN = 250
-OPAQUE_SALT = 3          # bump with any change to opaque_textures or _cut_his_ground's mask (the import's stage cache)
+OPAQUE_SALT = 4          # R11: LTROAD cut too.  Bump with any change to opaque_textures or _cut_his_ground's mask (the import's stage cache)
 
 
 def opaque_textures(k) -> int:
@@ -375,6 +380,7 @@ def _install_one_ground():
 # 0.39: one ground in shape: the apron meets his ground at his height (tools/roadam/scenery/apron_meet.py)
 APRON_MEET = os.environ.get("ARAGON_APRON_MEET", "1") == "1"
 BLEACHER_GROUND = os.environ.get("RA_BLEACHER_GROUND", "1") == "1"
+HIS_MEET = os.environ.get("RA_HIS_MEET", "1") == "1"
 
 
 def _install_apron_meet():
@@ -386,6 +392,13 @@ def _install_apron_meet():
     raw = B.assemble
 
     def assemble(materials, base, *a, **k):
+        # R11 (lesson 44): his ground never stands over our drawn ground (the wedges by the kerbs, s 5,226 R)
+        if HIS_MEET:
+            import his_meet
+            rep = his_meet.meet(materials, B._rasterise_max, B.vertex_normals, B.tangents)
+            print(f"[tg_run] his_meet: {json.dumps(rep)}", file=sys.stderr)
+            if rep.get("lowered_vertices", 0) == 0:
+                raise SystemExit(f"his_meet lowered nothing: {rep}")
         if any(s is not None and str(getattr(s, "material", "")).endswith(apron_meet.APRON) for _, s, _ in materials):
             rep = apron_meet.meet(materials, B._rasterise_max, B.vertex_normals, B.tangents)
             print(f"[tg_run] apron_meet: {json.dumps(rep)}", file=sys.stderr)

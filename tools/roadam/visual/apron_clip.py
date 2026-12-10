@@ -24,7 +24,11 @@ from acformats import kn5
 HIS = {"LAND1", "GRASSInside", "GRASSOutside", "GRASSTALL", "GRASSTALLOUT", "OUTERLAND", "SANDTRAP"}   # LilSki's land.kn5 ground
 SEAL_M = 0.0           # 0.42: was 0.3 (closed the hairlines between his triangles): it also clipped our ground under real gaps in his mesh, holes to the backstop; ours shows there now (his colour since 0.38)
 MIN_PIECE_M2 = 0.5     # apron slivers smaller than this go
-BACKSTOP_M = 1.5       # 0.34: what the clip removes stays, this far down (the user's 0.32 / 0.33 photos: see-through
+BACKSTOP_M = 0.25      # R11 (lesson 48; Watkins Glen lesson 29): was 1.5.  Where the top ground has a pin-hole the eye
+                       # fell 1.5 m to the backstop in shadow: R10's seam scan found ~25 single 0.5 m cells by the road
+                       # (s 762-780, 1,091-1,168, 2,301, 4,090-4,204, 5,792-5,859; pit 1,540) with a 1.5 m step to it,
+                       # black specks.  The backstop is EA's grass since R5 (ground_ea), so 0.25 m down reads as ground.
+                       # 0.34: what the clip removes stays, this far down (the user's 0.32 / 0.33 photos: see-through
                        # ground by the kerbs and on a bank, from 0.29c on: until then an opaque apron lay under all of
                        # his ground; every plan-view check found ground over every point, so the game fails to draw
                        # something there: whatever it is, the backstop shows ground behind it, not the fences)

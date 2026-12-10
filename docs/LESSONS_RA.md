@@ -96,3 +96,33 @@ Row form (constitution Part V): | n | what happened, with numbers | the rule, wi
   road), the lap 0.9 m behind its back row at s 2,407-2,566 (the Carousel's run round it). Not moved: stands are the
   user's call. trackgates G6 still fails, as it should: lint's own check can't see these stands. **Rule:** a lint
   check that measures 0 objects of a kind the track has is given its own measurement on the track's real objects.
+
+## 44–48. R11 ground seams (10 Dec 2026; numbers before and after in `builds/r11/NOTES.md`)
+
+- **44. His ground stood over our drawn ground (`scenery/his_meet.py`).** `qa/seams.py` (new: the top ground
+  rasterised at 0.5 m, a seam is two materials with a step over 0.15 m beyond the local slope, "seen" by a 1.1 m eye
+  over the centreline with the walls in the way) found LilSki's land1 over our tarmac run-off at s 5,226 R (0.43 m,
+  13.5 m long, 6.9 m off the road) and over the grass band at the road edge (4,940 L, 5,311 R, 5,357–5,379 R,
+  3,415 R): wedges of his hill poking up through ours, the "kerb steps" of the R10 renders. His ground was only cut
+  under our footprint, never pressed under where it overlapped by a little. Fix: every vertex of his ground inside our
+  drawn ground (eroded one cell; never the apron) that stands between 0.05 m under and 1.0 m over it goes 0.05 m under
+  it; normals and tangents recomputed for the touched triangles only. The build stops if it lowers nothing. Over 1.0 m
+  is left (s 1,578 L, his bridge abutment, 4.6 m: a landform, the user's call).
+- **45. His light access roads (LTROAD) were never cut (the pit-entry slashes).** Only his grass and land materials
+  were in the cut list; at the pit entry his road lay 1–6 cm from our pit tarmac and band, and the two fought (dark
+  slashes in the R10 renders at pit 325/365/445). LTROAD is now cut under our footprint and sunk as his ground is,
+  but never given the over-apron sink (it is a road, it meets our pit lane as drawn).
+- **46. Two surfaces within 3 cm (seams.py's coplanar measure).** The scan now also reports cells where his ground and
+  ours are the top two surfaces within 0.03 m: R10 had 126,000 m² (50,000 m² within 30 m of the road), mostly the
+  apron lying on his ground (apron_meet drapes it to his heights) and the band on his land1. The band case is 44's;
+  the apron case is 47's.
+- **47. The apron covering his ground, or lying on it (`scenery/apron_meet.py`, the cover case).** apron_meet only met
+  joins side by side. Where the apron was the top surface over his ground it showed as a raised sheet (s 3,870 L:
+  2,772 m², 3.05 m over his, the "s 3,840 L" fault) or, draped to his height, fought it. Now every apron triangle that
+  isn't at least 0.04 m under his is re-cut by the 4 m grid and its points go 0.08 m under his lowest height within 2 m,
+  fading out over 4 m towards our own edges (where the apron still meets our run-off as drawn).
+- **48. The backstop 1.5 m down showed through every pin-hole (WG 29; `visual/apron_clip.py`).** About 25 single 0.5 m
+  holes in the top ground by the road (s 762–780, 1,091–1,168, 2,301, 4,090–4,204, 5,792–5,859; pit 1,540) dropped
+  the eye 1.5 m to the backstop, in shadow: black specks. The backstop is EA's grass since R5, so it now sits 0.25 m
+  under (Watkins Glen's value). **Rule:** a seam is measured across the whole lap and weighed by whether the driver
+  can see it before anything is moved; most big steps (1 m ledges 30–50 m out) are behind the rails.
